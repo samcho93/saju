@@ -1,0 +1,18 @@
+{
+  "name": "다섯 갈래 운명 지도",
+  "short_name": "운명 지도",
+  "description": "태어난 때와 곳, 이름, 지금 이 순간을 엮어 선천·후천·현재·미래와 궁합을 풀이합니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f3b2e",
+  "theme_color": "#0f3b2e",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

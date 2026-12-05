@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다섯 갈래 운명 지도</title>
+<meta name="theme-color" content="#0f3b2e">
+<meta name="description" content="태어난 때와 곳, 이름, 지금 이 순간을 엮어 선천·후천·현재·미래와 궁합을 풀이합니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="운명 지도">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and personal: a reading handed to one person, calm and exact
+   IDEA a personal almanac whose cover takes the colour of the one energy this person needs most
+   PICTURE a six-axis temperament map drawn large on the cover, then a four-station route from birth to the year ahead
+   COLOUR cover = deep shade of the person's needed element with its bright twin as accent; paper white / night ink inside; 오방색 for marks
+   TYPE Nanum Myeongjo 800 display + IBM Plex Sans KR text
+   LAYOUT laptop: cover split sentence | map, route across, reading with side index; phone: cover stacked, route as swipe cards, index as a scroll row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171c,#ecebe6);--mute:light-dark(#5b5d64,#a2a4aa);--line:light-dark(#e3e2dd,#2b2d33);--soft:light-dark(#f6f5f1,#1a1b1f);
+--wood:light-dark(#1f7a57,#4fb88d);--fire:light-dark(#c4372a,#ef6a5b);--earth:light-dark(#a87a0c,#e3b43a);--metal:light-dark(#68717c,#b9c0c9);--water:light-dark(#1d3a78,#7a9be0);
+--cv:#0f3b2e;--ca:#5fd3a0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:clamp(24px,3vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.e0{--e:var(--wood)}.e1{--e:var(--fire)}.e2{--e:var(--earth)}.e3{--e:var(--metal)}.e4{--e:var(--water)}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+button{font:inherit;font-weight:600;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:9px 18px;cursor:pointer}
+button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--ca) 70%,transparent);outline-offset:2px}
+.cover{background:var(--cv);color:#f5f1e8;position:relative;padding-top:env(safe-area-inset-top,0px)}
+.dh{padding-top:max(14px,env(safe-area-inset-top,0px))!important}
+form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand{font:800 18px/1 "Nanum Myeongjo",serif;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;grid-template-columns:repeat(5,5px);gap:2px}
+.brand i b{height:16px;border-radius:2px}
+.bar .acts{display:flex;gap:8px;align-items:center}
+.cover button.solid{background:var(--ca);color:#111;border-color:var(--ca)}
+.sample{font-size:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero .who{font-size:15px;opacity:.82;display:flex;flex-wrap:wrap;gap:4px 16px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 18px}
+.hero h1 span{color:var(--ca)}
+.hero blockquote{margin:0;font:800 clamp(20px,2.3vw,26px)/1.55 "Nanum Myeongjo",serif;letter-spacing:-.015em;text-wrap:pretty}
+.hero .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips3{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips3 span{font-size:14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px}
+.chips3 b{color:var(--ca);font-weight:600}
+.radar{position:relative;aspect-ratio:1/0.92;width:100%;max-width:520px;justify-self:center}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar text{font-family:"IBM Plex Sans KR",sans-serif;fill:#f5f1e8}
+.route{padding-block:clamp(28px,4vw,56px);background:var(--soft);border-bottom:1px solid var(--line)}
+.route .head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.route .head p{color:var(--mute);margin:0}
+.nav2{display:none;gap:8px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.track::before{content:"";position:absolute;left:12%;right:12%;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);opacity:.35}
+.st{position:relative}
+.st .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);font:800 15px/1 "Nanum Myeongjo",serif;position:relative;z-index:1}
+.st.cur .dot{background:var(--cv);border-color:var(--cv);color:var(--ca);box-shadow:0 0 0 6px color-mix(in srgb,var(--cv) 22%,transparent)}
+.st .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;height:calc(100% - 58px)}
+.st.cur .card{border-color:var(--cv);border-width:2px}
+.st .card h3{font-size:21px;margin:0}
+.st .card .sub{font-size:13px;color:var(--mute);margin-bottom:10px}
+.kvs{display:grid;gap:8px;margin-bottom:12px}
+.kvs div{border-left:3px solid var(--e,var(--ink));padding-left:10px}
+.kvs small{display:block;font-size:13px;color:var(--mute)}
+.kvs b{font-weight:600;font-size:15px;line-height:1.45;display:block}
+.st .card p{font-size:15px;margin:0;padding-top:10px;border-top:1px dashed var(--line)}
+.read{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding-block:clamp(28px,4vw,56px)}
+.idx{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.idx a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500}
+.idx a:hover,.idx a.on{color:var(--ink);background:var(--soft)}
+.sec{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.sec:last-of-type{border-bottom:0}
+.lede{font-size:18px;line-height:1.7}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.meter .b{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.meter .b i{display:block;height:100%;border-radius:99px;background:var(--e)}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t)}
+.t-up{--t:var(--wood)}.t-mid{--t:var(--earth)}.t-dn{--t:var(--fire)}
+.box{background:var(--soft);border-radius:14px;padding:18px}
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font:800 clamp(44px,6vw,64px)/1 "Nanum Myeongjo",serif;color:var(--cv)}
+:root[data-theme=dark] .score b{color:var(--ca)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score b{color:var(--ca)}}
+.life{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:18px 0 8px}
+.life div{height:44px;border-radius:6px;background:color-mix(in srgb,var(--t) 70%,var(--bg));position:relative}
+.life div.now{outline:3px solid var(--ink);outline-offset:2px}
+.ages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chap{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
+.chap li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.chap li.now{font-weight:600}
+.chap li small{grid-column:2/4;color:var(--mute);font-weight:400;font-size:14px;margin-top:-4px}
+.chap .a{font-variant-numeric:tabular-nums;white-space:nowrap}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.yr{border:1px solid var(--line);border-radius:14px;padding:16px}
+.yr.now{border:2px solid var(--cv)}
+.yr .y{font:800 26px/1 "Nanum Myeongjo",serif}
+.yr p{font-size:15px;margin:8px 0 0}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.swc{border-radius:14px;padding:18px;background:color-mix(in srgb,var(--e) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--e) 35%,transparent)}
+.swc .dots{display:flex;gap:6px;margin:10px 0}
+.swc .dots i{width:26px;height:26px;border-radius:50%;background:var(--e);border:2px solid var(--bg)}
+.swc small{color:var(--mute);font-size:13px}
+.caveat{font-size:13px;color:var(--mute)}
+dialog{border:0;padding:0;width:min(520px,100vw);max-width:100vw;height:100%;max-height:100%;margin:0 0 0 auto;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,10,14,.5)}
+.dh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dh b{font:800 21px/1 "Nanum Myeongjo",serif}
+form{padding:8px 20px 28px}
+fieldset{border:0;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
+legend{font:800 17px/1.3 "Nanum Myeongjo",serif;padding:0;margin-bottom:4px}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+input,select{font:16px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0 0}
+.chk input{width:20px;min-height:20px}
+.seg{display:flex;gap:6px}.seg label{flex:1;margin:0;position:relative}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:11px;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--ca) 70%,transparent)}
+.hjrow{margin:10px 0}.hjrow b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font:20px/1 "Nanum Myeongjo",serif;min-width:42px;min-height:42px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.more{font:13px/1 "IBM Plex Sans KR",sans-serif;border-radius:8px}
+details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
+.note{font-size:13px;color:var(--mute)}
+.conv{font-size:14px;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.conv.err{background:color-mix(in srgb,var(--fire) 14%,transparent);color:var(--fire)}
+.go{width:100%;margin-top:18px;font-size:17px;border-radius:12px}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mnames{font:800 22px/1.3 "Nanum Myeongjo",serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sw2{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mdef{font:800 clamp(18px,2vw,22px)/1.6 "Nanum Myeongjo",serif;margin:14px 0 18px;text-wrap:pretty}
+.radar.mr text{fill:var(--ink)}
+.ychips{display:flex;flex-wrap:wrap;gap:6px}
+.match{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.match .head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.match .head p{margin:0;color:var(--mute)}
+.match ul{padding-left:1.2em;margin:0}.match li{margin-bottom:6px}
+@media(max-width:760px){.mtop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before{display:none}.read{grid-template-columns:minmax(0,1fr)}.idx{position:static;flex-direction:row;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:8px}.idx a{flex:none}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.radar{max-width:420px}.two{grid-template-columns:minmax(0,1fr)}.years{grid-template-columns:minmax(0,1fr)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}.st{flex:0 0 86%;scroll-snap-align:center}.nav2{display:flex}.life div{height:34px}.ages span:nth-child(even){visibility:hidden}.bar .sample{display:none}}
+@media(prefers-reduced-motion:no-preference){.radar .shape{transform-origin:center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scale(.2);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="cover" id="cover">
+ <div class="pad"><div class="wrap">
+  <div class="bar"><div class="brand"><i aria-hidden="true"><b style="background:#4fb88d"></b><b style="background:#ef6a5b"></b><b style="background:#e3b43a"></b><b style="background:#dfe5ec"></b><b style="background:#7a9be0"></b></i>운명 지도</div>
+   <div class="acts"><span class="sample" id="sampleTag">예시 풀이입니다</span><button type="button" id="openMatch">궁합 보기</button><button class="solid" type="button" id="openForm">내 정보로 풀기</button></div></div>
+  <div class="hero">
+   <div>
+    <div class="who" id="who"></div>
+    <h1 id="hname"></h1>
+    <blockquote id="sentence">계산 중…</blockquote>
+    <div class="chips3" id="chips3"></div>
+    <div class="tools"><button type="button" id="copy">문장 복사</button></div>
+   </div>
+   <div class="radar" id="radar" role="img" aria-label="기질 지도"></div>
+  </div>
+ </div></div>
+</header>
+<main>
+<section class="route pad"><div class="wrap">
+ <div class="head"><div><h2>선천에서 미래까지</h2><p>타고난 결에 이름이 기운을 더하고, 지금을 지나 다가올 시기로 이어집니다.</p></div>
+ <div class="nav2"><button type="button" id="pv" aria-label="이전">←</button><button type="button" id="nx" aria-label="다음">→</button></div></div>
+ <div class="track" id="track"></div>
+</div></section>
+<section class="match pad" id="match"><div class="wrap">
+ <div class="head"><div><h2>궁합</h2><p>두 사람의 타고난 결과 지금의 흐름을 겹쳐 봅니다. <span id="mSample">아래는 예시 상대입니다.</span></p></div><button type="button" id="editP">상대 정보 입력</button></div>
+ <div id="mbody"></div>
+</div></section>
+<div class="pad"><div class="wrap read">
+ <nav class="idx" id="idx"><a href="#nature">기질과 강점</a><a href="#work">일과 재물</a><a href="#love">관계</a><a href="#nm">이름의 힘</a><a href="#life">인생의 장</a><a href="#now">지금과 앞으로</a><a href="#tips">균형을 맞추는 법</a><a href="#match">궁합</a></nav>
+ <div>
+  <section class="sec" id="nature"></section>
+  <section class="sec" id="work"></section>
+  <section class="sec" id="love"></section>
+  <section class="sec" id="nm"></section>
+  <section class="sec" id="life"></section>
+  <section class="sec" id="now"></section>
+  <section class="sec" id="tips"></section>
+  <p class="caveat">여러 전통 해석 규칙을 한데 엮어 계산한 풀이입니다. 과학적으로 예측력이 입증된 방법이 아니므로 자신을 돌아보는 언어로 읽어 주세요. 지금의 흐름은 날마다 조금씩 달라집니다.</p>
+ </div>
+</div></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+ <div class="dh"><b id="dlgT">내 정보로 풀기</b><button type="button" id="closeForm" aria-label="닫기">닫기</button></div>
+ <form id="f" autocomplete="off">
+  <fieldset><legend>누구인가요</legend>
+   <div class="row"><div><label for="sung">성</label><input id="sung" maxlength="2" value="김"></div><div><label for="ireum">이름</label><input id="ireum" maxlength="3" value="서준"></div></div>
+   <label>성별</label>
+   <div class="seg"><label><input type="radio" name="sex" id="sexM" value="M" checked><span>남</span></label><label><input type="radio" name="sex" id="sexF" value="F"><span>여</span></label></div>
+  </fieldset>
+  <fieldset><legend>언제 태어났나요</legend>
+   <div class="seg" role="group" aria-label="달력 종류"><label><input type="radio" name="cal" id="calS" value="S" checked><span>양력</span></label><label><input type="radio" name="cal" id="calL" value="L"><span>음력</span></label></div>
+   <div class="row3"><div><label for="by">년</label><input id="by" inputmode="numeric" maxlength="4" value="1990"></div><div><label for="bm">월</label><input id="bm" inputmode="numeric" maxlength="2" value="5"></div><div><label for="bdd">일</label><input id="bdd" inputmode="numeric" maxlength="2" value="15"></div></div>
+   <label class="chk" id="leapW" hidden><input type="checkbox" id="leap"> 윤달입니다</label>
+   <p class="conv" id="conv" aria-live="polite"></p>
+   <input type="hidden" id="bd" value="1990-05-15">
+   <label for="bt">태어난 시각</label><input id="bt" type="time" value="14:30">
+   <label class="chk"><input type="checkbox" id="notime"> 태어난 시각을 모릅니다</label>
+   <p class="note" style="margin-top:8px">옛 표준시와 서머타임은 자동으로 맞춥니다.</p>
+  </fieldset>
+  <fieldset><legend>어디서 태어났나요</legend>
+   <select id="city" aria-label="태어난 곳"></select>
+   <div class="row3" id="custom" hidden><div><label for="lat">위도</label><input id="lat" inputmode="decimal" value="37.57"></div><div><label for="lon">경도</label><input id="lon" inputmode="decimal" value="126.98"></div><div><label for="utc">UTC±</label><input id="utc" inputmode="decimal" value="9"></div></div>
+  </fieldset>
+  <fieldset><legend>이름 한자 <span class="note">(선택)</span></legend><div id="hj"></div></fieldset>
+  <details><summary>세부 설정</summary>
+   <label class="chk"><input type="checkbox" id="solar" checked> 태어난 곳의 경도를 시각에 반영</label>
+   <label for="zi">밤 11시~새벽 1시 출생 처리</label>
+   <select id="zi"><option value="next">밤 11시부터 다음 날로 보기</option><option value="split">자정까지는 당일로 보기</option></select>
+   <label for="eum">이름 소리 해석 기준</label>
+   <select id="eum"><option value="m">현대 다수설</option><option value="h">훈민정음 해례본</option></select>
+  </details>
+  <button class="solid go" type="submit">풀이 보기</button>
+ </form>
+</dialog>
+<dialog id="dlg2" aria-labelledby="dlg2T">
+ <div class="dh"><b id="dlg2T">상대 정보</b><button type="button" id="closeP" aria-label="닫기">닫기</button></div>
+ <form id="fp" autocomplete="off">
+  <fieldset><legend>상대는 누구인가요</legend>
+   <div class="row"><div><label for="psung">성</label><input id="psung" maxlength="2" value="이"></div><div><label for="pireum">이름</label><input id="pireum" maxlength="3" value="지은"></div></div>
+   <label>성별</label>
+   <div class="seg"><label><input type="radio" name="psex" id="psexM" value="M"><span>남</span></label><label><input type="radio" name="psex" id="psexF" value="F" checked><span>여</span></label></div>
+  </fieldset>
+  <fieldset><legend>언제 태어났나요</legend>
+   <div class="seg" role="group" aria-label="상대 달력 종류"><label><input type="radio" name="pcal" id="pcalS" value="S" checked><span>양력</span></label><label><input type="radio" name="pcal" id="pcalL" value="L"><span>음력</span></label></div>
+   <div class="row3"><div><label for="pby">년</label><input id="pby" inputmode="numeric" maxlength="4" value="1992"></div><div><label for="pbm">월</label><input id="pbm" inputmode="numeric" maxlength="2" value="9"></div><div><label for="pbdd">일</label><input id="pbdd" inputmode="numeric" maxlength="2" value="3"></div></div>
+   <label class="chk" id="pleapW" hidden><input type="checkbox" id="pleap"> 윤달입니다</label>
+   <p class="conv" id="pconv" aria-live="polite" hidden></p>
+   <input type="hidden" id="pbd" value="1992-09-03">
+   <label for="pbt">태어난 시각</label><input id="pbt" type="time" value="08:20">
+   <label class="chk"><input type="checkbox" id="pnotime"> 태어난 시각을 모릅니다</label>
+  </fieldset>
+  <fieldset><legend>어디서 태어났나요</legend><select id="pcity" aria-label="상대가 태어난 곳"></select><p class="note" style="margin-top:8px">세부 설정은 내 정보의 설정을 함께 씁니다.</p></fieldset>
+  <button class="solid go" type="submit">궁합 보기</button>
+ </form>
+</dialog>
+
+<script>
+/* korean-lunar-calendar 0.4.0 · MIT License · Copyright (c) 2022 Jinil Lee */
+{
+//#region src/korean-lunar-data.ts
+var LUNAR_CALENDAR_DATA = {
+	KOREAN_LUNAR_MIN_VALUE: 10000101,
+	KOREAN_LUNAR_MAX_VALUE: 20501118,
+	KOREAN_SOLAR_MIN_VALUE: 10000213,
+	KOREAN_SOLAR_MAX_VALUE: 20501231,
+	KOREAN_LUNAR_BASE_YEAR: 1e3,
+	SOLAR_LUNAR_DAY_DIFF: 43,
+	LUNAR_SMALL_MONTH_DAY: 29,
+	LUNAR_BIG_MONTH_DAY: 30,
+	SOLAR_SMALL_YEAR_DAY: 365,
+	SOLAR_BIG_YEAR_DAY: 366,
+	SOLAR_DAYS: [
+		31,
+		28,
+		31,
+		30,
+		31,
+		30,
+		31,
+		31,
+		30,
+		31,
+		30,
+		31,
+		29
+	],
+	KOREAN_CHEONGAN: [
+		44049,
+		51012,
+		48337,
+		51221,
+		47924,
+		44592,
+		44221,
+		49888,
+		51076,
+		44228
+	].map((c) => String.fromCharCode(c)),
+	KOREAN_GANJI: [
+		51088,
+		52629,
+		51064,
+		47896,
+		51652,
+		49324,
+		50724,
+		48120,
+		49888,
+		50976,
+		49696,
+		54644
+	].map((c) => String.fromCharCode(c)),
+	KOREAN_GAPJA_UNIT: [
+		45380,
+		50900,
+		51068
+	].map((c) => String.fromCharCode(c)),
+	CHINESE_CHEONGAN: [
+		30002,
+		20057,
+		19993,
+		19969,
+		25098,
+		24049,
+		24218,
+		36763,
+		22764,
+		30328
+	].map((c) => String.fromCharCode(c)),
+	CHINESE_GANJI: [
+		23376,
+		19985,
+		23493,
+		21359,
+		36784,
+		24051,
+		21320,
+		26410,
+		30003,
+		37193,
+		25100,
+		20133
+	].map((c) => String.fromCharCode(c)),
+	CHINESE_GAPJA_UNIT: [
+		24180,
+		26376,
+		26085
+	].map((c) => String.fromCharCode(c)),
+	INTERCALATION_STR: [50980, 38287].map((c) => String.fromCharCode(c)),
+	KOREAN_LUNAR_DATA: [
+		2194016855,
+		2197734699,
+		2193886506,
+		2194017621,
+		3271595437,
+		2193884522,
+		2194016621,
+		2197837021,
+		3267626157,
+		2193885773,
+		2197827149,
+		2193885990,
+		3271600982,
+		2194016981,
+		2193883994,
+		2197842298,
+		3267758427,
+		2193884315,
+		2197834395,
+		2193885771,
+		3271674533,
+		2193884842,
+		2194016981,
+		2197852893,
+		3267625653,
+		2194016599,
+		2197705902,
+		2194017431,
+		3267626571,
+		2197759306,
+		2194017705,
+		2197857974,
+		3267757677,
+		2193883758,
+		2197907758,
+		2193885486,
+		3267628182,
+		2197835157,
+		2193886538,
+		2197867881,
+		3267627864,
+		2194148715,
+		2197918315,
+		2193883741,
+		3267627307,
+		2197838507,
+		2193885845,
+		2193886026,
+		3271696043,
+		2193883861,
+		2197927258,
+		2194015419,
+		3267625563,
+		2197845303,
+		2193884459,
+		2193884821,
+		3271571285,
+		2193884842,
+		2198063797,
+		2193883765,
+		3267626166,
+		2197850718,
+		2193885782,
+		2193886502,
+		3271581350,
+		2194017621,
+		2193884586,
+		2197822826,
+		3267758445,
+		2197861551,
+		2193884317,
+		2193885773,
+		3271589165,
+		2193885862,
+		2194017109,
+		2197833173,
+		3267625818,
+		2194016605,
+		2197885299,
+		2193884251,
+		3271596623,
+		2193884747,
+		2193885861,
+		2197842793,
+		3267757749,
+		2193883866,
+		2197826230,
+		2194016567,
+		3271476375,
+		2194017431,
+		2193884747,
+		2197718698,
+		3267759525,
+		2193884596,
+		2198030957,
+		2193883822,
+		3267628641,
+		2197826862,
+		2193886358,
+		2197855565,
+		2193886538,
+		2194017637,
+		2197906837,
+		2194015581,
+		3267625581,
+		2197826141,
+		2193885483,
+		2197858967,
+		3267627669,
+		2193886026,
+		2197850970,
+		2194016981,
+		3267757403,
+		2197832375,
+		2193884247,
+		2193884459,
+		3271564587,
+		2193884821,
+		2197853997,
+		2193884586,
+		3267758773,
+		2197837037,
+		2193884342,
+		2194016855,
+		3271504974,
+		2193886502,
+		2197929618,
+		2194017621,
+		3267626410,
+		2197850554,
+		2194016621,
+		2193884334,
+		3271576221,
+		2193885773,
+		2193886501,
+		2197827365,
+		3267627860,
+		2198056297,
+		2193883866,
+		2194016605,
+		3271648411,
+		2193884315,
+		2193885771,
+		2197834571,
+		3267626661,
+		2197863251,
+		2193884852,
+		2194016950,
+		3271657814,
+		2194016663,
+		2193884311,
+		2197833367,
+		3267626315,
+		2197735077,
+		2194017701,
+		2193884588,
+		3271797429,
+		2193883758,
+		2193885486,
+		2197843118,
+		3267628182,
+		2193886538,
+		2197827402,
+		2194017621,
+		3271603563,
+		2194015579,
+		2193883741,
+		2197846333,
+		3267627303,
+		2193885845,
+		2197904661,
+		2193886026,
+		3267758933,
+		2197885653,
+		2194015451,
+		2197721694,
+		3267758679,
+		2193884459,
+		2197842603,
+		2193884821,
+		3267626666,
+		2197830570,
+		2194016949,
+		2197861559,
+		3267626158,
+		2194016855,
+		2197714222,
+		2193886502,
+		3267759763,
+		2197837525,
+		2193884586,
+		2194016693,
+		3271566701,
+		2193884334,
+		2197924429,
+		2193885773,
+		3267628326,
+		2197843301,
+		2193886034,
+		2194017642,
+		3271567066,
+		2194016605,
+		2197931165,
+		2193884315,
+		3267627595,
+		2197850795,
+		2193884837,
+		2193886036,
+		3271576500,
+		2194016950,
+		2194016603,
+		2197824823,
+		3267626135,
+		2197853775,
+		2193884491,
+		2193884837,
+		3271653061,
+		2193884588,
+		2194016950,
+		2197895278,
+		3267627310,
+		2197867671,
+		2193886358,
+		2193886538,
+		3271593386,
+		2194017109,
+		2193884522,
+		2197969627,
+		3267625565,
+		2193885486,
+		2197826859,
+		2193885845,
+		3271597389,
+		2193885994,
+		2194017109,
+		2197845365,
+		3267626202,
+		2194016859,
+		2197833047,
+		2193884459,
+		3271674515,
+		2193884819,
+		2193884842,
+		2197850842,
+		3267758821,
+		2193884342,
+		2197834414,
+		2194016855,
+		3267626279,
+		2197759270,
+		2194017875,
+		2197857995,
+		3267626410,
+		2194015661,
+		2197906605,
+		2193884334,
+		3267627598,
+		2197835085,
+		2193886502,
+		2197863763,
+		3267627858,
+		2194017130,
+		2197919082,
+		2194015575,
+		3267626141,
+		2197903899,
+		2193885771,
+		2193885861,
+		3271564965,
+		2193886034,
+		2197863258,
+		2194016950,
+		3267758427,
+		2197841079,
+		2193884311,
+		2193884747,
+		3271571275,
+		2193884837,
+		2197862067,
+		2193884588,
+		3267758774,
+		2197914285,
+		2193884318,
+		2193885773,
+		3271581003,
+		2193885989,
+		2193886034,
+		2197892690,
+		3267758938,
+		2197858654,
+		2194016603,
+		2193884315,
+		3271584343,
+		2193885771,
+		2193885861,
+		2197834661,
+		3267626708,
+		2197867222,
+		2194016950,
+		2194016567,
+		2197849247,
+		2193884311,
+		2193884747,
+		2197706442,
+		3267759525,
+		2193884586,
+		2197822828,
+		2194016878,
+		3271604527,
+		2193885486,
+		2193886358,
+		2197847381,
+		3267628362,
+		2194017621,
+		2197894485,
+		2193884522,
+		3267758701,
+		2197822045,
+		2193885483,
+		2197850715,
+		3267627669,
+		2193885994,
+		2197904170,
+		2194016981,
+		3267626202,
+		2197822650,
+		2194016855,
+		2197853487,
+		3267626279,
+		2193884819,
+		2197845683,
+		2193884842,
+		3267758773,
+		2197828981,
+		2193884342,
+		2197867111,
+		3267627566,
+		2193886486,
+		2197851798,
+		2193886538,
+		3267759530,
+		2197837290,
+		2194015597,
+		2193884334,
+		3271632989,
+		2193885741,
+		2197859607,
+		2193885861,
+		3267627858,
+		2197847412,
+		2194016986,
+		2194015581,
+		3271570747,
+		2193884251,
+		2193885739,
+		2197887531,
+		3267627685,
+		2197855061,
+		2193884850,
+		2194016982,
+		3271644470,
+		2194016567,
+		2193884247,
+		2197830231,
+		3267626283,
+		2197727910,
+		2194017685,
+		2193884586,
+		3271654060,
+		2194016878,
+		2193884462,
+		2197830830,
+		3267627606,
+		2197863723,
+		2193886506,
+		2194017621,
+		3271595437,
+		2193884522,
+		2194016877,
+		2197837149,
+		3267626283,
+		2193885837,
+		2197827157,
+		2193885994,
+		3271600982,
+		2194016981,
+		2193884378,
+		2197842554,
+		3267758679,
+		2193884443,
+		2197899799,
+		2193884755,
+		3271673513,
+		2193884586,
+		2194016949,
+		2197852861,
+		3267625654,
+		2194016823,
+		2197706030,
+		2193886486,
+		2194017867,
+		2197698386,
+		2194017706,
+		2197927348,
+		3267757421,
+		2193883822,
+		2197846589,
+		2193885741,
+		3267628309,
+		2197835157,
+		2193886034,
+		2197867369,
+		3267758810,
+		2194015581,
+		2197918299,
+		2193884251,
+		3267627563,
+		2197838507,
+		2193885845,
+		2193886034,
+		3271564970,
+		2194016950,
+		2197865819,
+		2194015415,
+		3267626071,
+		2197845303,
+		2193884459,
+		2193884821,
+		3271640725,
+		2193884586,
+		2197867189,
+		2194016878,
+		3267626158,
+		2197850718,
+		2193885782,
+		2193886506,
+		3271585450,
+		2194017621,
+		2193884522,
+		2197891418,
+		3267758429,
+		2197861551,
+		2193884315,
+		2193885773,
+		3271589165,
+		2193885994,
+		2194017109,
+		2197833173,
+		3267625690,
+		2194016603,
+		2197885271,
+		2193884315,
+		3271596623,
+		2193884747,
+		2193884841,
+		2197842666,
+		3267757749,
+		2193883830,
+		2197826222,
+		2194016567,
+		3271537814,
+		2193886358,
+		2194017867,
+		2197714610,
+		3267759530,
+		2194015661,
+		2197828461,
+		2193883758,
+		3267627310,
+		2197826861,
+		2193886357,
+		2197855565,
+		3267627850,
+		2194017129,
+		2197906778,
+		2194015579,
+		3267625565,
+		2197826139,
+		2193885483,
+		2197858967,
+		3267626645,
+		2193885002,
+		2197850970,
+		2194016950,
+		3267757371,
+		2197832375,
+		2193883735,
+		2193884459,
+		3271564587,
+		2193884821,
+		2197853869,
+		2193884586,
+		3267758773,
+		2197837037,
+		2193884334,
+		2194016855,
+		3271504974,
+		2193886506,
+		2197929364,
+		2194017109,
+		2193884522,
+		2197846394,
+		2194016605,
+		2193884334,
+		3271576219,
+		2193885773,
+		2193886501,
+		2197887658,
+		3267758933,
+		2197853549,
+		2193883866,
+		2194016603,
+		3271578807,
+		2193884311,
+		2193885771,
+		2197834571,
+		3267626665,
+		2197867221,
+		2194015669,
+		2193883830,
+		3271592286,
+		2194016559,
+		2193884311,
+		2197702294,
+		3267628362,
+		2197868197,
+		2194017641,
+		2194015597,
+		3271664309,
+		2193883758,
+		2193885486,
+		2197843117,
+		3267628181,
+		2193886538,
+		2197827402,
+		2194017113,
+		3271607661,
+		2194015579,
+		2193883741,
+		2197846331,
+		3267627307,
+		2193885845,
+		2197904149,
+		2193884874,
+		3267758805,
+		2197885622,
+		2194015419,
+		2197852767,
+		3267625559,
+		2193884459,
+		2197711530,
+		2194017941,
+		3267626666,
+		2197830570,
+		2194016949,
+		2197861559,
+		3267626158,
+		2194016855,
+		2197714221,
+		2193886502,
+		3267759509,
+		2197837269,
+		2193884522,
+		2194016621,
+		3271566685,
+		2193884334,
+		2197858895,
+		2193885773,
+		3267628325,
+		2197843305,
+		2194017109,
+		2193883994,
+		3271568058,
+		2194016603,
+		2197931163,
+		2193884311,
+		3267627595,
+		2197850923,
+		2193884837,
+		2193884884,
+		3271772853,
+		2193883830,
+		2194016567,
+		2197824815,
+		3267626135,
+		2197722702,
+		2193886538,
+		2194017957,
+		3271648937,
+		2194015597,
+		2193883830,
+		2197895262,
+		3267627310,
+		2197863575,
+		2193885845,
+		2193886538,
+		3271593386,
+		2194017101,
+		2194015595,
+		2197832411,
+		3267625565,
+		2193885485,
+		2197826859,
+		2193885845,
+		3271596877,
+		2193884842,
+		2194016981,
+		2197841269,
+		3267757243,
+		2193883739,
+		2197894231,
+		2193884459,
+		3271539348,
+		2194017941,
+		2193884842,
+		2197850842,
+		3267758517,
+		2193884342,
+		2197834414,
+		2194016847,
+		3267495206,
+		2197892390,
+		2194017621,
+		2197923241,
+		3267626346,
+		2194016621,
+		2197906589,
+		2193884318,
+		3267627597,
+		2197835085,
+		2193886501,
+		2197863763,
+		3267627860,
+		2194017114,
+		2197915994,
+		2194016603,
+		3267626139,
+		2197834391,
+		2193885771,
+		2193885861,
+		3271564965,
+		2193884884,
+		2197994203,
+		2193883830,
+		3267758391,
+		2197841071,
+		2193884311,
+		2193884747,
+		3271440202,
+		2194017701,
+		2197862069,
+		2194015597,
+		3267625646,
+		2197846334,
+		2193885486,
+		2193886358,
+		3271646485,
+		2193886538,
+		2194017701,
+		2197894485,
+		3267626346,
+		2197846650,
+		2194016861,
+		2193885485,
+		3271584427,
+		2193885845,
+		2193886026,
+		2197834666,
+		3267758805,
+		2193884506,
+		2197891258,
+		2194016859,
+		3271587127,
+		2193884459,
+		2193884819,
+		2197903125,
+		3267626666,
+		2194016981,
+		2197829045,
+		2193884342,
+		3271592542,
+		2193885774,
+		2193886502,
+		2197843622,
+		3267628370,
+		2194017706,
+		2197898858,
+		2194015597,
+		3267626158,
+		2197830301,
+		2193885773,
+		2197847339,
+		3267627813,
+		2193886546,
+		2197904724,
+		2194017114,
+		3267757405,
+		2197828955,
+		2193884315,
+		2197845591,
+		2193885771,
+		2193885861,
+		2197842789,
+		2193884882,
+		3267758810,
+		2197833142,
+		2194016567,
+		2193884311,
+		3271571095,
+		2193884749,
+		2197714602,
+		2194017701,
+		3267626410,
+		2197838572,
+		2194016942,
+		2193885486,
+		3271572782,
+		2193886358,
+		2197916997,
+		2193886538,
+		3267759445,
+		2197906837,
+		2193884522,
+		2194016877,
+		3271574877,
+		2193884461,
+		2193885845,
+		2197896341,
+		3267627850,
+		2197912394,
+		2194016981,
+		2193884506,
+		3271645754,
+		2194016859,
+		2193884459,
+		2197899799,
+		3267626643,
+		2197853867,
+		2193884842,
+		2194016949,
+		3271582965,
+		2193884342,
+		2194016855,
+		2197701934,
+		3267628310,
+		2194017939,
+		2197698386,
+		2194017706,
+		3271652778,
+		2194015597,
+		2193884334,
+		2197903901,
+		3267627565,
+		2193886485,
+		2197835173,
+		2193886034,
+		3271597418,
+		2194016986,
+		2194015581,
+		2197906075,
+		3267626075,
+		2193885739,
+		2197838635,
+		2193885845,
+		3267627858,
+		2197891762,
+		2194016982,
+		2197910870,
+		3267757367,
+		2193884247,
+		2197837399,
+		2193884459,
+		3267626645,
+		2197829525,
+		2193884586,
+		2197858998,
+		3267758701,
+		2193884334,
+		2197842542,
+		2193885782,
+		3267628330,
+		2197839530,
+		2194017621,
+		2193884586,
+		3271572330,
+		2194016877,
+		2197845181,
+		2193884331,
+		3267627661,
+		2197839189,
+		2193885994,
+		2194017109,
+		3271574997,
+		2193884378,
+		2194016605,
+		2197824855,
+		3267626139,
+		2197842583,
+		2193884747,
+		2193884841,
+		2197834666,
+		2194015925,
+		2193883834,
+		2197826230,
+		3267758391,
+		2197710126,
+		2193886486,
+		2194017867,
+		3271448274,
+		2194017705,
+		2194015669,
+		2197828461,
+		3267625646,
+		2193885742,
+		2197827117,
+		2193886357,
+		3271585109,
+		2193886034,
+		2194017129,
+		2197833178,
+		3267757405,
+		2193883741,
+		2197830235,
+		2193885739,
+		3271654027,
+		2193885845,
+		2193886026,
+		2197904170,
+		3267758805,
+		2194015579,
+		2197832375,
+		2193883735,
+		3271595311,
+		2193884459,
+		2193884821,
+		2197841621,
+		3267626410,
+		2194016949,
+		2197833069,
+		2193884334,
+		3267758679,
+		2197763158,
+		2193886506,
+		2197913226,
+		3267759445,
+		2193884586,
+		2197838554,
+		2194016605,
+		3267626158,
+		2197834411,
+		2193885773,
+		2197851435,
+		3267627817,
+		2194017109,
+		2197845365,
+		2193883866,
+		3267758429,
+		2197837015,
+		2193884315,
+		2193885771,
+		3271637579,
+		2193884841,
+		2197850841,
+		2194015925,
+		3267625654,
+		2197903670,
+		2194016567,
+		2193884311,
+		3271444118,
+		2193886794,
+		2197860006,
+		2194017705,
+		3267757485,
+		2197906093,
+		2193883822,
+		2193885486,
+		3271580845,
+		2193886357,
+		2193886538,
+		2197896522,
+		3267758953,
+		2197845370,
+		2194015579,
+		2193883741,
+		3271579995,
+		2193885483,
+		2193885845,
+		2197835157,
+		3267627850,
+		2194017109,
+		2197825237,
+		2194015579,
+		3271582327,
+		2193883735,
+		2193884459,
+		2197707434,
+		3267759765,
+		2193884842,
+		2197830570,
+		2194016949,
+		2197849277,
+		2193884334,
+		2194016855,
+		2197706061,
+		3267628326,
+		2194017685,
+		2197898837,
+		2193884522,
+		3267758509,
+		2197824861,
+		2193884334,
+		2197842523,
+		3267627597,
+		2193886501,
+		2197839273,
+		2194017109,
+		3267626346,
+		2197826266,
+		2194016605,
+		2197845179,
+		3267626139,
+		2193885771,
+		2197838667,
+		2193884841,
+		3267627732,
+		2197965749,
+		2193883830,
+		2194016603,
+		3271566647,
+		2193884311,
+		2197710422,
+		2193886794,
+		3267759781,
+		2197903017,
+		2194015669,
+		2193883830,
+		3271637166,
+		2193885486,
+		2197912717,
+		2193886357,
+		3267628362,
+		2197908874,
+		2194017129,
+		2194015597,
+		3271639643,
+		2193883741,
+		2193885485,
+		2197826859,
+		3267627669,
+		2197847381,
+		2193886026,
+		2194017109,
+		3271644501,
+		2194015451,
+		2193883739,
+		2197895255,
+		3267626283,
+		2197850779,
+		2193884821,
+		2193884842,
+		3271584490,
+		2194016949,
+		2193884342,
+		2197834414,
+		3267758679,
+		2193884455,
+		2197698342,
+		2194017685,
+		3271587509,
+		2193884522,
+		2194016685,
+		2197837021,
+		3267626158,
+		2193885774,
+		2197835085,
+		2193886501,
+		3271593305,
+		2193886036,
+		2194017642,
+		2197907802,
+		3267758427,
+		2193884315,
+		2197834395,
+		2193885771,
+		3271600935,
+		2193884837,
+		2193884884,
+		2197973877,
+		3267625654,
+		2194016603,
+		2197836983,
+		2193884311,
+		3267626571,
+		2197698378,
+		2194017957,
+		2197849817,
+		3267757485,
+		2193883830,
+		2197838190,
+		2193885486,
+		3267628182,
+		2197835413,
+		2193886538,
+		2194017701,
+		3271567189,
+		2193884524,
+		2197977787,
+		2193883741,
+		3267627309,
+		2197839019,
+		2193885845,
+		2193886026,
+		3271637834,
+		2194017109,
+		2197853533,
+		2193884346,
+		3267758683,
+		2197837143,
+		2193884459,
+		2193885845,
+		3271576469,
+		2193884842,
+		2194016981,
+		2197825205,
+		3267626166,
+		2197842542,
+		2194016855,
+		2193884455,
+		3271448230,
+		2194017683,
+		2193884586,
+		2197830506,
+		3267758445,
+		2197861551,
+		2193884334,
+		2193885773,
+		3271650573,
+		2193886501,
+		2193886546,
+		2197839316,
+		3267758954,
+		2194016621,
+		2197824859,
+		2193884315,
+		3271588439,
+		2193885771,
+		2193885989,
+		2197904165,
+		3267626708,
+		2194016986,
+		2197895350
+	]
+};
+//#endregion
+//#region src/korean-lunar-calendar.ts
+var GAPJA_OFFSET = {
+	YEAR_CHEONGAN: 6,
+	YEAR_GANJI: 0,
+	MONTH_CHEONGAN: 3,
+	MONTH_GANJI: 1,
+	DAY_CHEONGAN: 4,
+	DAY_GANJI: 2
+};
+var KoreanLunarCalendar = class {
+	constructor() {
+		this.cumulativeLunarYearDays = /* @__PURE__ */ new Map();
+		this.cumulativeSolarYearDays = /* @__PURE__ */ new Map();
+		this.solarCalendar = {
+			year: 0,
+			month: 0,
+			day: 0
+		};
+		this.lunarCalendar = {
+			year: 0,
+			month: 0,
+			day: 0,
+			intercalation: false
+		};
+		const today = /* @__PURE__ */ new Date();
+		this.setSolarDate(today.getFullYear(), today.getMonth() + 1, today.getDate());
+	}
+	getLunarData(year) {
+		return LUNAR_CALENDAR_DATA.KOREAN_LUNAR_DATA[year - LUNAR_CALENDAR_DATA.KOREAN_LUNAR_BASE_YEAR];
+	}
+	getLunarIntercalationMonth(lunarData) {
+		return lunarData >> 12 & 15;
+	}
+	getLunarYearDays(year) {
+		return this.getLunarData(year) >> 17 & 511;
+	}
+	getLunarMonthDays(year, month, isIntercalation) {
+		const lunarData = this.getLunarData(year);
+		return (isIntercalation && this.getLunarIntercalationMonth(lunarData) === month ? (lunarData >> 16 & 1) > 0 : (lunarData >> 12 - month & 1) > 0) ? LUNAR_CALENDAR_DATA.LUNAR_BIG_MONTH_DAY : LUNAR_CALENDAR_DATA.LUNAR_SMALL_MONTH_DAY;
+	}
+	getLunarDaysBeforeBaseYear(year) {
+		return this.accumulateYearDays(year, this.cumulativeLunarYearDays, (y) => this.getLunarYearDays(y));
+	}
+	getLunarDaysBeforeBaseMonth(year, month, isIntercalation) {
+		let days = 0;
+		if (year >= LUNAR_CALENDAR_DATA.KOREAN_LUNAR_BASE_YEAR && month > 0) {
+			for (let baseMonth = 1; baseMonth < month + 1; baseMonth++) days += this.getLunarMonthDays(year, baseMonth, false);
+			if (isIntercalation) {
+				const intercalationMonth = this.getLunarIntercalationMonth(this.getLunarData(year));
+				if (intercalationMonth > 0 && intercalationMonth < month + 1) days += this.getLunarMonthDays(year, intercalationMonth, true);
+			}
+		}
+		return days;
+	}
+	getLunarAbsDays(year, month, day, isIntercalation) {
+		let days = this.getLunarDaysBeforeBaseYear(year - 1) + this.getLunarDaysBeforeBaseMonth(year, month - 1, true) + day;
+		if (isIntercalation && this.getLunarIntercalationMonth(this.getLunarData(year)) === month) days += this.getLunarMonthDays(year, month, false);
+		return days;
+	}
+	isSolarIntercalationYear(lunarData) {
+		return (lunarData >> 30 & 1) > 0;
+	}
+	getSolarYearDays(year) {
+		return this.isSolarIntercalationYear(this.getLunarData(year)) ? LUNAR_CALENDAR_DATA.SOLAR_BIG_YEAR_DAY : LUNAR_CALENDAR_DATA.SOLAR_SMALL_YEAR_DAY;
+	}
+	getSolarMonthDays(year, month) {
+		if (month === 2 && this.isSolarIntercalationYear(this.getLunarData(year))) return LUNAR_CALENDAR_DATA.SOLAR_DAYS[12];
+		return LUNAR_CALENDAR_DATA.SOLAR_DAYS[month - 1];
+	}
+	getSolarDaysBeforeBaseYear(year) {
+		return this.accumulateYearDays(year, this.cumulativeSolarYearDays, (y) => this.getSolarYearDays(y));
+	}
+	accumulateYearDays(year, cache, perYear) {
+		const cached = cache.get(year);
+		if (cached !== void 0) return cached;
+		const baseYear = LUNAR_CALENDAR_DATA.KOREAN_LUNAR_BASE_YEAR;
+		const previous = cache.get(year - 1);
+		let days = 0;
+		if (previous !== void 0 && year > baseYear) days = previous + perYear(year);
+		else for (let y = baseYear; y < year + 1; y++) days += perYear(y);
+		cache.set(year, days);
+		return days;
+	}
+	getSolarDaysBeforeBaseMonth(year, month) {
+		let days = 0;
+		for (let baseMonth = 1; baseMonth < month + 1; baseMonth++) days += this.getSolarMonthDays(year, baseMonth);
+		return days;
+	}
+	getSolarAbsDays(year, month, day) {
+		return this.getSolarDaysBeforeBaseYear(year - 1) + this.getSolarDaysBeforeBaseMonth(year, month - 1) + day - LUNAR_CALENDAR_DATA.SOLAR_LUNAR_DAY_DIFF;
+	}
+	setSolarDateByLunarDate(lunarYear, lunarMonth, lunarDay, isIntercalation) {
+		const absDays = this.getLunarAbsDays(lunarYear, lunarMonth, lunarDay, isIntercalation);
+		const solarYear = absDays < this.getSolarAbsDays(lunarYear + 1, 1, 1) ? lunarYear : lunarYear + 1;
+		let solarMonth = 0;
+		let solarDay = 0;
+		for (let month = 12; month > 0; month--) {
+			const absDaysByMonth = this.getSolarAbsDays(solarYear, month, 1);
+			if (absDays >= absDaysByMonth) {
+				solarMonth = month;
+				solarDay = absDays - absDaysByMonth + 1;
+				break;
+			}
+		}
+		this.solarCalendar = {
+			year: solarYear,
+			month: solarMonth,
+			day: solarDay
+		};
+	}
+	setLunarDateBySolarDate(solarYear, solarMonth, solarDay) {
+		const absDays = this.getSolarAbsDays(solarYear, solarMonth, solarDay);
+		const lunarYear = absDays >= this.getLunarAbsDays(solarYear, 1, 1, false) ? solarYear : solarYear - 1;
+		let lunarMonth = 0;
+		let lunarDay = 0;
+		let isIntercalation = false;
+		for (let month = 12; month > 0; month--) if (absDays >= this.getLunarAbsDays(lunarYear, month, 1, false)) {
+			lunarMonth = month;
+			if (this.getLunarIntercalationMonth(this.getLunarData(lunarYear)) === month) isIntercalation = absDays >= this.getLunarAbsDays(lunarYear, month, 1, true);
+			lunarDay = absDays - this.getLunarAbsDays(lunarYear, lunarMonth, 1, isIntercalation) + 1;
+			break;
+		}
+		this.lunarCalendar = {
+			year: lunarYear,
+			month: lunarMonth,
+			day: lunarDay,
+			intercalation: isIntercalation
+		};
+	}
+	checkValidDate(isLunar, isIntercalation, year, month, day) {
+		let isValid = false;
+		if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+		const dateValue = year * 1e4 + month * 100 + day;
+		if ((isLunar ? LUNAR_CALENDAR_DATA.KOREAN_LUNAR_MIN_VALUE : LUNAR_CALENDAR_DATA.KOREAN_SOLAR_MIN_VALUE) <= dateValue && (isLunar ? LUNAR_CALENDAR_DATA.KOREAN_LUNAR_MAX_VALUE : LUNAR_CALENDAR_DATA.KOREAN_SOLAR_MAX_VALUE) >= dateValue) {
+			if (month > 0 && month < 13 && day > 0) {
+				if (isLunar && isIntercalation && this.getLunarIntercalationMonth(this.getLunarData(year)) !== month) return false;
+				const dayLimit = isLunar ? this.getLunarMonthDays(year, month, isIntercalation) : this.getSolarMonthDays(year, month);
+				if (!isLunar && year === 1582 && month === 10 && day > 4 && day < 15) return false;
+				if (day <= dayLimit) isValid = true;
+			}
+		}
+		return isValid;
+	}
+	setLunarDate(lunarYear, lunarMonth, lunarDay, isIntercalation) {
+		let isValid = false;
+		if (this.checkValidDate(true, isIntercalation, lunarYear, lunarMonth, lunarDay)) {
+			this.lunarCalendar = {
+				year: lunarYear,
+				month: lunarMonth,
+				day: lunarDay,
+				intercalation: isIntercalation && this.getLunarIntercalationMonth(this.getLunarData(lunarYear)) === lunarMonth
+			};
+			this.setSolarDateByLunarDate(lunarYear, lunarMonth, lunarDay, isIntercalation);
+			isValid = true;
+		}
+		return isValid;
+	}
+	setSolarDate(solarYear, solarMonth, solarDay) {
+		let isValid = false;
+		if (this.checkValidDate(false, false, solarYear, solarMonth, solarDay)) {
+			this.solarCalendar = {
+				year: solarYear,
+				month: solarMonth,
+				day: solarDay
+			};
+			this.setLunarDateBySolarDate(solarYear, solarMonth, solarDay);
+			isValid = true;
+		}
+		return isValid;
+	}
+	computeGapJa() {
+		const lunar = this.lunarCalendar;
+		const absDays = this.getLunarAbsDays(lunar.year, lunar.month, lunar.day, !!lunar.intercalation);
+		if (absDays <= 0) return {
+			cheongan: {
+				year: 0,
+				month: 0,
+				day: 0
+			},
+			ganji: {
+				year: 0,
+				month: 0,
+				day: 0
+			}
+		};
+		const baseYear = LUNAR_CALENDAR_DATA.KOREAN_LUNAR_BASE_YEAR;
+		const cheonganLen = LUNAR_CALENDAR_DATA.KOREAN_CHEONGAN.length;
+		const ganjiLen = LUNAR_CALENDAR_DATA.KOREAN_GANJI.length;
+		const monthCount = lunar.month + 12 * (lunar.year - baseYear);
+		return {
+			cheongan: {
+				year: (lunar.year + GAPJA_OFFSET.YEAR_CHEONGAN - baseYear) % cheonganLen,
+				month: (monthCount + GAPJA_OFFSET.MONTH_CHEONGAN) % cheonganLen,
+				day: (absDays + GAPJA_OFFSET.DAY_CHEONGAN) % cheonganLen
+			},
+			ganji: {
+				year: (lunar.year + GAPJA_OFFSET.YEAR_GANJI - baseYear) % ganjiLen,
+				month: (monthCount + GAPJA_OFFSET.MONTH_GANJI) % ganjiLen,
+				day: (absDays + GAPJA_OFFSET.DAY_GANJI) % ganjiLen
+			}
+		};
+	}
+	getGapJaIndex() {
+		return this.computeGapJa();
+	}
+	getGapja(isChinese) {
+		const inx = this.getGapJaIndex();
+		const cheongan = !isChinese ? LUNAR_CALENDAR_DATA.KOREAN_CHEONGAN : LUNAR_CALENDAR_DATA.CHINESE_CHEONGAN;
+		const ganji = !isChinese ? LUNAR_CALENDAR_DATA.KOREAN_GANJI : LUNAR_CALENDAR_DATA.CHINESE_GANJI;
+		const unit = !isChinese ? LUNAR_CALENDAR_DATA.KOREAN_GAPJA_UNIT : LUNAR_CALENDAR_DATA.CHINESE_GAPJA_UNIT;
+		const intercalationStr = !isChinese ? `${LUNAR_CALENDAR_DATA.INTERCALATION_STR[0]}${LUNAR_CALENDAR_DATA.KOREAN_GAPJA_UNIT[1]}` : `${LUNAR_CALENDAR_DATA.INTERCALATION_STR[1]}${LUNAR_CALENDAR_DATA.CHINESE_GAPJA_UNIT[1]}`;
+		return {
+			year: `${cheongan[inx.cheongan.year]}${ganji[inx.ganji.year]}${unit[0]}`,
+			month: `${cheongan[inx.cheongan.month]}${ganji[inx.ganji.month]}${unit[1]}`,
+			day: `${cheongan[inx.cheongan.day]}${ganji[inx.ganji.day]}${unit[2]}`,
+			intercalation: this.lunarCalendar.intercalation ? intercalationStr : ""
+		};
+	}
+	getKoreanGapja() {
+		return this.getGapja();
+	}
+	getChineseGapja() {
+		return this.getGapja(true);
+	}
+	getLunarCalendar() {
+		return { ...this.lunarCalendar };
+	}
+	getSolarCalendar() {
+		return { ...this.solarCalendar };
+	}
+};
+//#endregion
+window.KLC = KoreanLunarCalendar;
+
+
+}
+</script>
+<script>
+const HANJA={"i":{"상":"上想相常象像狀爽商詳傷賞床桑祥翔嘗箱廂喪湘裳橡霜償觴尙牀峠庠孀","하":"下何河夏賀荷廈瑕蝦遐霞昰厦鰕","부":"不否部父夫付府負復附婦符副浮富賦咐斧扶赴俯芙剖埠傅腐孵敷膚簿缶孚阜訃釜趺復鳧莩艀腑溥駙賻","불":"不佛弗彿拂不","일":"一日逸壹溢佚佾馹鎰","승":"升承勝昇乘丞僧繩蠅陞","정":"定正政情程整停精靜丁井廷征訂貞庭偵挺頂晶淨睛靖鄭汀呈亭釘鼎艇禎霆町玎姃穽炡柾酊旌幀晸淀珽湞綎鉦碇楨渟鋌諪錠檉瀞","중":"中重衆仲","주":"主住走做周奏注酒註週朱舟州宙洲珠駐籌侏柱株晝蛛誅湊廚疇躊鑄呪姝炷紂酎胄紬嗾綢輳澍","칠":"七漆柒","지":"之地知支至持指識止志紙智池址枝誌遲旨祉咫肢芝芷趾脂蜘摯漬只沚枳祗砥贄識","사":"士四死些似使事社思師寫謝司史射斯詞私沙舍砂邪絲捨莎獅賜辭巳乍仕寺伺俟唆祠紗娑赦梭徙斜蛇詐奢肆渣飼篩瀉祀柶査泗裟嗣僿駟蓑麝","호":"好乎號呼虎湖護戶互狐浩毫胡豪糊弧芦皓壺瑚蝴葫滸昊岵祜扈瓠晧淏琥蒿澔縞壕濠濩鎬顥頀灝","핍":"乏逼","구":"口久求究區球句具九狗救構舊仇俱邱溝歐龜購驅懼勾丘臼灸玖咎拘垢矩苟寇舅鳩鉤嘔毆駒軀鷗坵枸柩耉毬絿廐嶇逑銶瞿謳衢","걸":"傑乞杰桀","야":"也耶若夜野椰惹爺冶倻若揶","갈":"喝葛渴竭褐乫曷碣蝎鞨","돌":"突乭","건":"件建鍵健乾巾虔愆楗腱蹇騫","만":"萬滿灣慢漫蠻曼彎挽瞞蔓饅鰻巒万卍娩晩輓","이":"以而二已李利理裡里易異爾離尼伊耳泥怡移莉夷吏姨狸梨貳履餌璃罹釐鯉籬吏弛利里李易泥厘俚唎珥悧梨痍苡犁浬貽異理痢荑痢裏肄裡裏飴履彛罹羸離邇","우":"又友尤牛右雨遇優于宇羽偶愚郵憂佑芋禹祐迂寓虞隅旴盂玗紆釪雩禑瑀藕","장":"章長將張場裝狀丈壯帳掌莊蔣牆障藏仗匠庄杖葬樟漿腸璋醬薔贓臟狀粧奬臧暲獐墻檣欌","아":"我兒阿亞牙雅鵝俄峨娥芽啞訝蛾鴉餓莪衙","삼":"三參森杉衫渗芟參蔘","축":"祝逐築縮丑竺畜軸筑蓄蹙蹴","차":"且此次車差借茶叉磋蹉遮侘茶嗟嵯箚","비":"比非飛備費悲批秘肥鼻菲匕丕妃庇卑沸泌匪扉斐琵碑痺脾翡憊鄙臂譬枇毘砒泌毗秕毖粃婢蜚緋裨榧誹","세":"說世細歲勢洗稅笹貰說","병":"兵病丙秉柄炳幷昞昺倂竝屛棅甁輧餠騈","곶":"串","관":"管關觀官館灌串冠貫款慣寬棺罐串琯菅瓘","환":"還換歡環丸幻桓患喚煥奐紈宦晥渙鰥驩","단":"但單段團斷丹旦蛋短端袒壇檀鍛彖亶湍緞簞鄲","란":"亂爛蘭丹欄卵瀾欒丹鸞","난":"難亂爛蘭丹暖欄卵瀾欒丹卵煖亂欄爛蘭鸞鸞","예":"例預禮藝銳譽曳倪裔詣睿叡豫霓穢乂刈汭例芮猊隷澧隸濊禮醴醴蘂","내":"來內乃奈耐萊來柰徠崍","괴":"怪塊壞乖拐傀愧魁槐","을":"乙","유":"有由流留類油維劉遊幼柳柔幽悠唯猶游裕愉愈瑜儒遺攸乳柚紐琉惟硫誘溜榴瘤蹂諭逾孺癒謬瀏酉侑臾杻杻柳宥兪紐流留洧琉硫喩庾釉猷楢楡旒揄溜萸劉瑠踰諛鍮濡類","볼":"乶","살":"殺煞薩撒乷","료":"了料聊廖鬧療瞭僚寮遼燎蓼","요":"了要料樂聊搖廖腰鬧遙療瞭繞擾耀邀夭凹妖尿姚拗窈堯僥寥僚窯瑤寮撓謠曜燿遼饒了尿料僚樂嶢寮燎燎橈療繇蓼蓼蟯遼","여":"如女與慮麗予呂汝余旅黎餘勵侶茹輿廬濾儷蠣驢女呂戾旅艅黎閭閭勵礖歟櫚璵麗廬濾礪礪藜轝驪驪","울":"鬱蔚亐","운":"運雲云韻耘暈隕芸暈熉殞澐橒蕓","오":"五午吳惡嗚誤伍吾烏悟奧傲娛梧蜈塢熬懊澳汚旿俉敖晤惡筽寤獒墺鰲鼇","긍":"肯矜兢亘","망":"望網忙忘亡茫妄芒罔莽邙輞","항":"行項抗巷缸航港降亢杭肛伉行沆姮桁恒降嫦","교":"交校較巧咬喬僑橋翹狡絞郊嬌餃膠矯轎驕攪敎皎蛟嶠鮫蕎","해":"孩海解該害蟹亥咳奚偕楷骸駭諧懈邂垓瀣","역":"力亦易歷役域逆譯靂疫曆繹瀝驛力曆歷礫轢轢","형":"兄形型螢亨衡刑炯荊瑩馨泂邢珩逈滎熒鎣瀅灐","향":"向享香響嚮饗珦餉鄕","경":"更經竟景硬境輕警京勁徑敬傾慶擎鏡競驚庚耿耕頃卿莖逕頸憬璟鯨瓊炅坰俓倞勍烱梗絅涇痙脛儆暻磬璥","양":"兩量樣讓良亮洋楊養陽羊梁揚輛諒佯倆粱粮樑襄糧壤攘釀良兩亮凉凉恙梁痒敭量煬暘瘍諒糧瀁孃穰禳","량":"兩量良亮梁輛諒倆粱粮樑糧凉","인":"人因引認仁印吝忍刃姻咽蚓寅茵藺麟鱗躪吝靭絪湮靷潾燐燐璘璘隣隣藺鱗麟","십":"什十拾拾","집":"什執集輯緝什潗鏶","측":"測側仄厠惻","금":"今金琴禁錦禽擒襟妗金昑衾芩衿檎","개":"個改開介皆豈盖凱蓋芥慨愷鎧价疥豈塏愾箇漑槪","잉":"仍剩孕芿","자":"子自字者資仔磁刺姿紫滋慈藉炙咨疵恣瓷煮雌諮蔗孜姉玆茨","타":"他打妥拖陀墮唾舵惰駝朶咤馱楕","선":"先線選宣善仙扇旋船禪鮮羨渲煽瑄嬋腺璇蟬繕膳璿琁僊跣詵銑敾鐥饍癬蘚","동":"同東動冬洞疼童仝凍桐棟銅董憧瞳胴潼","천":"天千穿薦川泉淺賤遷闡仟喘踐擅舛玔釧阡韆","대":"大對代帶臺隊待袋戴岱貸黛垈坮玳擡","령":"令領靈玲零鈴寧嶺齡伶羚翎聆逞囹岺怜笭寧","영":"英影永令迎領榮營靈映泳玲零鈴寧嶺齡伶盈羚翎聆詠瑛逞瑩穎嶸瀛令囹囹岺怜怜玲羚笭聆鈴零寗煐渶楹塋暎寧寧領瑩潁鍈嶺霙濚獰瀯瓔纓靈","앙":"央仰殃鴦昻怏秧","임":"任林臨恁淋琳霖壬妊林姙荏淋稔賃臨","급":"及級給急汲伋扱","기":"機己其奇起氣記基期幾器技紀寄騎企忌汽豈欺棋棄琪旗岐妓祁沂肌祈祇崎飢淇祺琦畸嗜綺冀磯騏麒譏饑羈伎圻杞玘耆埼旣朞碁箕畿錡錤璂璣耭夔驥","복":"服復福複覆卜伏僕腹輻蔔宓匐茯輹馥鰒","백":"白百伯柏佰魄帛栢","가":"可家加呵歌價佳架哥假街嘉駕伽柯枷茄苛迦訶暇賈嫁痂珂袈軻跏稼","위":"爲位委威偉衛謂危圍慰違韋胃尉暐萎瑋葦緯魏渭僞褘蝟蔿","저":"這著低底姐抵佇咀沮狙渚詛儲躇杵疽紵苧邸猪貯雎楮菹樗箸齟藷","작":"作昨炸爵灼酌雀綽鵲嚼勺芍斫","전":"前電全專傳戰錢轉田典展剪箭甸奠殿詮煎箋銓澱輾纏顫佃佺畑栓悛筌琠塡鈿塼廛篆氈餞顚鐫癲","광":"光狂廣匡洸曠炚侊珖胱筐壙鑛","례":"例禮隷澧醴","시":"是時市始視試示施猜詩尸矢侍屍柴屎翅恃匙嘶豕枾豺媤弑蓍諡蒔","공":"工公功共空攻供恐控孔恭貢拱蚣鞏珙","의":"意義議依宜疑醫衣矣倚椅儀毅誼擬蟻懿薏艤","벌":"罰伐閥筏","휴":"休虧烋畦携","반":"反般班半伴盼飯搬盤拌叛畔返絆斑頒槃潘攀泮磐瘢磻蟠礬","신":"信訊新身神申伸辛迅晨薪臣辰呻紳莘腎燼辰侁宸娠蜃愼藎","포":"布包抱暴佈泡怖砲捕胞飽咆哺袍浦葡鋪褒蒲鮑抛匍圃疱苞匏脯逋暴","좌":"左坐座佐挫","패":"敗牌貝佩沛唄浿悖狽稗覇","길":"吉桔佶拮","간":"看間幹簡干刊奸杆侃肝竿姦桿揀墾艱懇艮柬稈諫澗磵癎","질":"質跌秩疾窒嫉叱侄帙姪桎迭蛭膣瓆","래":"來萊徠崍","치":"治致置恥痴齒癡侈峙痔嗤稚馳幟緻熾値蚩梔淄雉緇輜穉","륜":"倫輪侖崙淪綸","윤":"允倫輪尹侖崙閏淪綸潤玧倫胤崙鈗淪奫輪贇","모":"毛母某模矛姆冒耗帽貌摸慕謀牟牡侮眸茅募暮摹芼瑁謨","후":"後候后侯厚朽吼喉煦逅嗅珝帿","침":"沈侵針寢枕浸砧琛鍼","려":"慮麗呂旅黎勵侶廬濾儷蠣驢戾閭櫚礪藜驪","변":"便邊變辨辯卞弁便","편":"片便扁編篇偏遍騙翩鞭","계":"系界計係繼戒屆季契械溪階癸桂悸誡稽繫啓堺棨磎谿鷄","촉":"促觸蜀燭囑矗","준":"俊準准峻竣雋樽駿遵蠢埈焌晙浚畯逡儁寯濬","조":"組造早助條鳥照趙調租祖釣粗措朝阻潮糟操遭弔爪兆蚤凋曹窕眺詔稠肇嘲槽雕燥躁藻俎曺晁祚彫棗漕璪繰","용":"用容龍勇庸冗俑湧傭墉榕溶熔蓉聳鎔甬埇涌茸慂踊瑢龍鏞","현":"現見顯玄弦賢縣炫眩絃絢懸見俔泫峴玹晛衒舷睍鉉","속":"速續屬束俗贖涑粟謖","리":"李利理裡里異離莉吏狸梨履璃罹鯉釐籬厘俚唎悧犁浬異痢裏羸","보":"保報步普補寶輔菩譜甫堡洑珤湺褓潽","협":"協夾俠峽挾狹脅頰浹脇莢鋏","수":"水手收受修需數誰雖守首授須睡樹輸隨秀帥殊羞愁壽獸囚垂岫袖茱琇嫂酬搜嗽粹瘦漱蒐遂穗繡邃隧鬚髓戍峀洙狩脩竪綏銖綬銹蓚隋燧璲藪讐","배":"北拜配背排杯盃倍培輩陪胚徘裴賠北俳焙湃裵褙","표":"表標票漂飄彪豹瓢杓俵剽慓飇驃","봉":"鳳封棒逢奉峰蜂鋒烽捧蓬縫俸峯琫熢","엄":"嚴奄俺掩淹儼","나":"那拿羅奈喇懶邏娜裸螺懦蘿奈拏拏喇裸螺懶羅癩癩儺蘿邏","연":"年然連聯軟演練緣戀延沿捐煙憐燃蓮衍娟宴涓淵鉛煉漣燕鍊年沇秊秊姸烟挻硏涎硯堧筵椽煉鳶連輦練輦漣撚璉璉撚憐鍊蓮縯聯嚥攣戀","창":"唱創廠昌滄彰槍漲蒼昶倉倡猖敞愴脹暢瘡艙娼窓菖","왜":"娃歪矮倭","혼":"昏婚混魂渾琿","미":"未美迷味微米尾眉彌媚湄楣謎靡薇梶嵋渼黴","원":"元員原遠援園源院願怨圓垣洹袁苑阮媛愿猿鴛轅沅爰寃阮湲嫄瑗","낭":"浪娘朗狼廊螂囊朗浪狼琅廊郎郞瑯","취":"就取趣吹臭脆聚醉嘴炊娶翠驟鷲","루":"樓壘累淚漏陋屢縷婁瘻褸蔞鏤","누":"樓壘累淚漏陋屢縷婁累淚陋屢樓漏瘻褸縷蔞壘鏤","파":"把破巴波派罷播坡爬婆頗擺芭跛琶杷","완":"完玩頑碗緩宛婉阮腕梡浣琓椀脘莞琬翫豌","매":"每買妹梅賣罵媒魅邁枚昧埋寐煤","혐":"嫌","적":"的適吊赤寂笛迪跡滴摘敵積績蹟籍炙狄賊荻翟炙迹勣嫡謫鏑","눈":"嫩","빈":"彬賓頻貧斌檳濱瀕牝玭浜嬪殯嚬","효":"效孝曉梟淆酵爻哮肴涍嚆斅驍","맹":"孟猛盟盲氓萌","화":"和化花話華火貨禍禾靴樺畵嬅譁","손":"孫損遜飡巽蓀","얼":"孼蘖","송":"送宋松訟頌誦悚淞","굉":"宏轟肱紘","희":"希喜犧姬稀熙嬉羲噫熹禧曦晞僖戱熺憘凞憙囍","폐":"閉廢幣吠肺弊斃蔽陛嬖","혈":"血頁穴孑","존":"存尊","고":"考告故高古苦顧姑孤固股庫鼓稿叩呱枯羔拷辜雇賈敲膏蠱尻攷沽苽皐袴賈痼睾暠菰槁誥錮藁","숙":"宿叔淑熟夙孰肅塾琡菽潚璹","잔":"殘棧盞孱潺","학":"學虐鶴壑謔","댁":"宅","택":"擇澤宅宅","안":"安案眼按岸晏雁鞍鮟顔","탕":"湯糖蕩帑宕糖","횡":"橫宖鐄","종":"從種宗終鐘綜縱鍾棕琮腫倧悰淙慫踪踵","객":"客喀","실":"失室實悉","성":"成性星城聲省誠聖姓盛醒惺猩腥宬晟珹筬","궁":"穹宮窮弓躬芎","재":"在才再載災材哉財裁齋栽宰梓渽滓縡齎","소":"小所少笑訴素消紹召昭掃疏銷燒蕭騷蘇沼宵巢梳邵甦塑溯搔韶逍嘯篠蔬簫瀟炤疎瘙遡","채":"彩采採菜蔡釵債砦埰寀綵寨","밀":"密蜜謐","한":"限漢恨閒寒韓汗旱罕悍閑翰瀚澣","식":"式識息食植飾拭殖軾熄蝕埴寔湜篒","녕":"寧寗","막":"莫幕寞漠膜邈","찰":"察擦札紮刹","과":"果過科課瓜誇顆鍋戈跨寡菓","심":"心甚深尋沈審沁芯沈諶瀋","총":"總聰塚蔥叢寵悤銃摠憁","촌":"村寸忖邨","도":"到道都度掉圖刀倒跳導島徒挑桃盜屠渡逃塗途賭濤淘堵悼萄睹搗滔稻陶蹈鍍韜禱棹嶋覩燾櫂","척":"隻尺刺斥拓剔戚脊擲刺倜滌慽陟瘠蹠","니":"尼泥","뇨":"尿","옥":"玉屋獄鈺沃","둔":"屯鈍遁臀芚遯","첨":"簽尖沾添詹諂瞻籤甛僉","방":"方放房旁防妨芳訪邦榜坊彷肪紡傍磅膀謗龐尨昉枋舫蚌倣幇滂蒡","국":"國局菊鞠鞫麴","거":"去車居據巨拒距炬鉅渠鋸車祛倨据踞擧遽","굴":"屈掘窟堀","설":"說設洩雪舌泄屑褻薛卨渫楔齧","층":"層","산":"山算産刪散酸珊傘蒜汕疝霰","흘":"吃屹紇訖","잠":"暫潛蠶岑箴簪","강":"講江剛康降綱鋼岡姜崗腔慷疆薑羌舡堈絳强畺彊糠襁鱇","암":"暗岩癌闇巖庵唵菴","갑":"甲匣岬胛閘鉀","악":"樂惡握岳愕嶽堊幄渥鄂鍔顎鰐齷","민":"民敏悶旻玟閔憫旼岷泯珉愍緡","점":"点點店漸占粘岾霑鮎","감":"感敢甘堪減監憾鑑坎勘橄鑒柑疳紺嵌邯戡瞰龕","외":"外畏巍嵬猥","숭":"崇嵩崧","등":"等登燈藤橙鄧騰嶝謄","곤":"困坤滾昆崑棍琨袞梱鯤","최":"最崔催","애":"愛艾哀涯碍埃崖曖隘靄厓","붕":"朋棚崩繃鵬硼","남":"男南藍嵐濫籃覽楠攬欖纜枏嵐湳濫擥藍襤襤","람":"藍嵐濫籃覽欖攬纜擥襤","업":"業嶪","서":"西書序徐暑舒鼠署誓瑞逝抒恕胥庶絮棲犀墅嶼曙薯栖敍黍捿壻筮緖鋤","순":"純順盾巡詢旬殉淳循筍舜馴醇瞬徇恂洵栒珣荀楯脣諄錞橓蓴蕣","무":"无無務武舞巫霧毋戊拇茂貿誣撫繆懋鵡蕪畝珷楙憮","제":"提弟制第除題帝製諸濟際梯齊祭堤啼蹄劑悌醍薺臍霽","석":"石惜釋夕析席碩汐昔錫淅晳奭蓆潟","황":"凰黃況皇荒恍晃徨惶幌煌慌遑璜隍簧晄湟愰榥滉蝗篁潢","범":"凡犯範氾帆汎泛范梵","첩":"貼捷帖妾輒諜疊堞睫牒","폭":"暴幅爆輻瀑曝輻","번":"煩番繁樊蕃藩幡燔磻磻飜","당":"當黨堂唐撞棠塘幢糖螳戇","평":"平評坪萍枰","년":"年秊撚","행":"行幸杏倖荇","탁":"度托託卓拓啄濁濯鐸坼拓度柝倬晫琸琢擢","렴":"廉斂簾殮濂","염":"念炎染廉厭拈恬焰閻斂簾鹽念苒捻捻廉琰髥殮濂殮簾艶","랑":"浪朗狼廊螂琅郞瑯","곽":"郭廓槨藿","확":"確擴廓穫廓碻攫","묘":"妙描卯苗渺墓廟杳昴竗猫錨","청":"請聽晴廳菁靑淸鯖","회":"會回懷灰恢悔繪徊晦淮匯賄誨廻蛔茴澮檜獪膾","필":"必畢筆匹疋泌珌苾弼馝","농":"弄農濃壟朧瓏聾籠弄壟膿瀧籠聾","롱":"弄壟朧瓏聾籠瀧","팽":"彭烹澎膨","피":"被皮彼披避疲陂","률":"律率栗慄率","율":"律率聿栗慄律栗率率慄","홍":"紅弘洪鴻汞哄虹泓烘訌","노":"老路努怒勞魯爐露奴弩虜盧撈擄蘆鷺老怒鹵勞虜路輅瑙魯駑盧潞擄櫓櫓爐瀘露蘆鷺","약":"若約弱略躍藥掠略掠葯蒻","탄":"彈坦誕嘆炭綻歎憚灘呑","혜":"慧兮惠鞋彗蕙暳蹊醯","휘":"揮輝彙暉諱徽煇麾","언":"言焉諺彦偃堰","욱":"旭昱煜郁栯彧勖頊稶","왕":"王往汪旺枉","득":"得","어":"於語魚御瘀漁禦圄馭齬","징":"徵澄懲","덕":"德悳","철":"鐵哲徹凸綴澈撤轍喆輟","충":"充忠沖衝蟲衷","쾌":"快","념":"念拈恬捻","홀":"忽惚笏","분":"分奔粉芬紛噴奮吩扮忿盆焚墳憤糞昐汾雰賁","추":"推追秋抽樞醜趨酋椎皺墜錐鄒雛鎚芻湫楸萩諏錘鰍騶","낙":"樂絡落洛諾烙酪駱烙洛珞珞酪樂樂落諾駱","락":"樂絡落洛諾烙酪駱珞樂諾","억":"憶億抑臆檍","초":"超初招草楚抄秒稍焦礎艸炒肖哨梢貂椒硝剿醋樵憔礁蕉苕酢醮","박":"博拍迫薄朴泊珀剝搏駁箔樸撲縛璞粕舶雹膊","귤":"橘","격":"格擊激隔覡膈檄","벽":"碧壁霹僻劈璧癖闢檗擘蘗","검":"劍檢儉鈐劒黔瞼","함":"含函涵喊陷艦咸銜檻鹹啣緘","궤":"軌机詭潰櫃饋","로":"老路怒勞魯爐露虜盧撈擄蘆鷺怒鹵輅潞櫓瀘","즐":"櫛","헌":"軒憲獻櫶","앵":"櫻鶯鸚罌","권":"權卷拳圈捲勸券倦眷淃","흠":"欽欠歆","몰":"沒歿","흔":"欣痕昕炘","욕":"欲辱慾浴褥縟","헐":"歇","력":"力歷靂曆瀝礫轢","귀":"句鬼貴歸龜句晷龜","진":"進陳盡陣秦珍振塵震辰唇津晉疹晋診嗔瞋臻殄眞畛袗桭軫溱賑搢榛瑨縝縉璡蔯鎭","태":"太台態泰胎兌汰殆怠苔跆颱笞邰","섬":"閃蟾殲纖剡陝暹贍","은":"恩銀隱垠殷慇誾","쇄":"殺刷碎鎖灑殺","각":"各覺角刻殼閣却恪珏脚慤","훼":"卉喙毁","독":"獨讀毒督禿篤瀆牘犢纛","육":"六肉育陸堉毓戮六戮陸","씨":"氏","결":"決結缺潔抉訣","돈":"敦頓沌豚旽惇焞墩暾燉","빙":"憑聘騁氷","즙":"汁楫葺","골":"骨滑汨滑","문":"文們問門聞吻汶蚊紋紊雯刎","목":"目木牧沐睦穆鶩","답":"答踏沓畓遝","면":"面免勉眠麵冕棉綿緬沔眄","물":"物勿沕","말":"末抹沫茉襪唜靺","법":"法琺","읍":"泣揖邑","렬":"列烈裂劣冽洌","열":"說列熱烈悅裂閱劣咽涅劣列冽咽洌烈裂說","통":"統通痛洞桶筒慟洞","활":"活滑闊豁猾","흡":"吸恰洽翕","흉":"兇胸凶匈洶","류":"留流類劉柳琉硫溜榴瘤謬瀏旒瑠","절":"切節折截竊浙絶癤","섭":"葉涉攝葉燮","체":"體切替剃涕締滯逮諦遞切","액":"液額厄扼掖腋縊","림":"林臨淋琳霖","담":"談擔淡膽湛潭曇譚坍啖聃覃痰錟憺澹蕁","음":"音吟陰淫蔭飮","명":"名命明銘鳴冥茗皿椧酩溟暝瞑蓂螟","발":"發拔髮撥勃跋潑渤鉢魃醱","와":"瓦臥蛙窩訛渦蝸窪","온":"溫穩瘟蘊瑥縕","닉":"匿溺","익":"益翼匿翊溺翌匿溺謚瀷","멸":"滅蔑","린":"吝藺鱗麟躪潾燐璘隣","련":"連聯練戀憐蓮煉漣鍊輦璉攣","삽":"鈒揷颯澁","찬":"餐贊讚撰燦竄鑽粲澯簒璨纂饌瓚纘","달":"達疸撻澾獺","습":"習拾濕襲褶","능":"能凌陵稜楞綾菱凌稜菱綾陵","릉":"凌陵楞稜綾菱","품":"品稟","직":"直職織稙稷","칭":"稱秤","곡":"曲谷哭穀斛梏鵠","색":"色索塞嗇塞穡","착":"錯窄捉鑿着搾齪","군":"軍君群窘裙郡","규":"叫規圭糾奎閨葵窺竅赳珪硅揆逵槻","두":"頭讀斗豆杜兜痘荳逗竇枓讀","립":"立粒笠砬","입":"入立笠粒卄立砬粒笠","참":"站參慘斬塹懺僭慙讒讖","죽":"竹粥","근":"近根筋僅勤斤芹瑾謹劤菫槿懃覲饉","쟁":"爭箏錚諍","겸":"兼鉗謙箝慊鎌","생":"生省牲笙省甥","책":"責策冊柵","균":"均龜勻鈞筠菌畇龜","족":"足族簇鏃","갱":"更坑羹更粳","납":"拉納蠟臘拉衲蠟臘","뉴":"紐杻","삭":"數索削朔索數","융":"融隆絨戎隆瀜","견":"見肩堅牽犬甄遣鵑繭譴絹","녹":"錄鹿綠碌祿麓鹿碌祿菉綠菉錄","록":"錄鹿綠碌祿麓菉","긴":"緊","증":"曾增證贈拯症蒸憎烝甑繒","죄":"罪","괘":"掛卦罫","라":"羅喇懶邏裸螺蘿拏拏癩","옹":"翁擁雍瓮邕壅甕饔癰","토":"討土吐兎","훈":"訓勛暈勳薰焄塤熏壎燻","눌":"訥","허":"許虛噓墟","힐":"詰","논":"論論","론":"論","풍":"風楓馮諷豊","알":"軋斡閼謁","휼":"恤譎鷸","맥":"麥脈陌驀貊","판":"板版辦判販鈑阪瓣坂","탐":"貪探耽眈","폄":"貶","뇌":"腦雷惱賴牢磊儡瀨牢雷賂賂磊賚","뢰":"雷賴牢磊儡瀨賂賚","새":"賽塞璽","췌":"悴萃贅膵","혁":"革奕赫爀","월":"月越鉞","궐":"厥闕獗蕨蹶","할":"割轄","랄":"辣剌","날":"捏辣剌捺","술":"術述戌鉥","겁":"劫怯迲","험":"驗險","투":"投套透妬偸鬪","마":"馬麻碼魔瑪摩磨痲","별":"別瞥鱉鼈","압":"壓押鴨狎","응":"應凝鷹膺","흑":"黑","묵":"墨默","출":"出朮黜","룡":"龍","멱":"覓冪","냉":"冷冷","랭":"冷","처":"處妻悽凄","늠":"凜凜","름":"凜","핵":"核劾","칙":"則勅飭","늑":"勒肋肋勒","륵":"勒肋","팔":"八叭捌","합":"合哈盒蛤閤陜闔","훤":"喧萱煊暄","끽":"喫","혹":"或惑酷","게":"偈揭憩","랍":"拉蠟臘","졸":"卒拙猝","괄":"括刮恝适","략":"略掠","접":"接蝶摺","촬":"撮","엽":"葉曄獵燁獵","왈":"曰","극":"克極劇剋棘隙戟","탑":"塔搭榻","퇴":"堆退腿槌褪頹","훙":"薨","칩":"蟄","친":"親","갹":"醵","김":"金","쇠":"衰釗","틈":"闖","웅":"雄熊","쌍":"雙","잡":"雜","륙":"六陸戮","즉":"卽","다":"多茶","탈":"脫奪","퍅":"愎","특":"特慝","짐":"朕斟","본":"本","춘":"春椿瑃","슬":"瑟膝蝨","올":"兀","엔":"円","획":"劃獲","북":"北","몽":"夢蒙朦","글":"契契","녀":"女","탱":"撑","터":"攄","렵":"獵","솔":"率","흥":"興","줄":"茁","몌":"袂","륭":"隆"},"s":"上3_下3_不4_一1_丞6_丁2_中4_主5_七7_之4_乍5_乎5_乏5_九9_乞3_也3_乫6_乭6_乾;_万3_事8_二2_于3_丈3_些7_亞8_三3_丑4_且5_丕5_世5_丘5_丙5_串7_丸3_丹4_乂2_乃2_久3_乖8_乘:_乙1_乳8_乶8_乷8_亂=_了2_予4_亐3_云4_互4_五5_井4_亘6_亡3_亢4_交6_亥6_亦6_亨7_享8_京8_亭9_亮9_亶=_人2_什4_仁4_仄4_仇4_今4_介4_仍4_仔5_仕5_他5_仗5_付5_仙5_仝5_仟5_代5_令5_以5_仰6_仲6_件6_价6_任6_伊6_伋6_伍6_伎6_伏6_企6_伯7_伺7_似7_伽7_位7_低7_住7_佚7_佛7_作7_佯8_佺8_佾8_使8_侊8_例8_侍8_侏8_供8_依8_伉6_伐6_休6_伴7_伶7_伸7_佃7_但7_佇7_佈7_佐7_佑7_何7_余7_佩8_佰8_佳8_佶8_侁8_侃8_侄8_來8_侈8_侑8_侖8_侘8_侮9_侯9_侵9_侶9_便9_係9_促9_俄9_俉9_俊9_俎9_俑9_俓9_俔9_俗9_俚9_保9_俟9_俠9_信9_修:_俯:_俱:_俳:_俵:_俸:_俺:_娛:_娜:_娟:_威9_娼;_娃9_婚;_媚<_媛<_娑:_娘:_娠:_娥:_娩:_娶;_婁;_婆;_婉;_婢;_婦;_媒<_媤<_嫁=_嫂=_嫄=_嫉=_嫌=_嫡>_嫦>_嫩>_嬋?_嬌?_嬪A_孚7水孜7水孝7水孟8水嬅?_孫:水孺A水孼C水宋7_完7_宏7_定8_宛8_宜8_嬉?_嬖@_孀D_孃D_子3水孑3水孔4水孕5水字6水存6水季8水孤8水孩9水孰;水孱<水孵>水學@水宅6_宇6_守6_安6_宓8_宕8_宖8_宗8_官8_宙8_客9_宣9_室9_宥9_宦9_宬:_宮:_宰:_害:_宴:_宵:_家:_宸:_容:_宿;_寀;_寂;_寃;_寄;_寅;_密;_寇;_富<_寐<_寒<_寓<_寔<_寗=_寞>_察>_寡>_寢>_寤>_寥>_實>_寧>_寨>_審?_寫?_寬?_寮?_寯@_寵C_寶D_寸3_寺6_尊<_尋<_對>_導?_小3_封9_尺4_尻5_尼5_尾7_尿7_屋9_屍9_屎9_射:_屛;_屬E_屯4_將;_專;_尉;_少4_尖6_尙8_尤4_尨7_就<_尸3_尹4_局7_居8_屆8_屈8_屑:_展:_屠<_屢>_層?_履?_山3土屹6土岐7土岑7土岡8土岩8土岫8土岬8土岱8土岳8土岵8土岷8土岸8土岺8土岾8土峀8土峙9土峠9土峨:土峯:土峰:土峴:土島:土峻:土峽:土崍;土崎;土嵋<土嵌<土嵬=土嵯=土崇;土嶋>土嶝?土崑;土崔;土崖;土崗;土崙;土崧;土崩;土嵐<土嵩=土嶇>土嶠?土嶢?土嶪@土嶸A土嶺A土嶼A土嶽A土巍E土巒F土巖G土川3水州6水巡:_巢;水工3_左5_巧5_巨5_巫7_差:_己3_已3_巳3_巴4_巷9_巽<_巾3_希7_帛8_帝9_師:_席:_市5_帽<_帿<_布5_幌=_幟?_帆6_幻4_幼5_幽9_幾<_床7土序7土庚8土府8土帑8_帖8_帙8_帥9_帳;_帶;_常;_幀<_幄<_幅<_幇<_幕>_幡?_幢?_幣?_干3_平5_年6_幷8_幸8_幹=_庄6土庇7土底8土店8土庠9土度9土座:土庫:土庭:土庵;土庶;土康;土庸;土庾<土廂<土廈=土廉=土廊<土廐>土廓>土廖>土廚?土廛?土廟?土廠?土廢?土廣?土廬C土廳I土延7_廷7_建9_廻9_弊?_式6_弛6_弟7_弁5_强<_弼<_彊@_彌A_彎F_弄7_彛@_彪9_彫;_彬;_彭<_彼8_彿8_徊9_律9_後9_從;_弑<_弓3_弔4_引4_弗5_弘5_弦8_弧8_弩8_弱:_張;_彈?_彖9_彗;_彙=_形7_彦9_彧:_彩;_彰>_影?_彷7_役7_往8_征8_待9_徇9_徐:_徑:_徒:_得;_徘;_徙;_徠;_御;_徨<_復<_循<_微=_徵?_德?_徹?_徽A_心4火必5火忌7火忍7火忖7火志7火忘7火忙7火忠8火快8火念8火忽8火忿8火樊?木樞?木樟?木樂?木樺@木樽@木橋@木機@木橫@木檍A木檎A木檜A木樑?木樓?木樗?木標?木模?木樣?木樵@木樸@木樹@木橄@木橈@木橒@木橓@木橘@木橙@木橡@木檀A木檄A木檉A木檗A木檢A木檣A木檳B木檻B木櫂B木櫃B木櫓C木櫚C木櫛C木櫶D木櫻E木權F木欌E木欺<_欽<_款<_歌>_歎?_欄E木歟B_歪9_死6_歿8_殊:_殞>_欒G木欖I木欠4_次6_欣8_欲;_歆=_歇=_歐?_歡F_止4_正5_此6_步7_武8_歲=_歷@_歸B_殃9_殄9_殆9_殉:_殖<_殘<_殮A_殯B_殲E_段9_殷:_殺;_殼<_殿=_毁=_毅?_毆?_毋4土母5土每7土毒8土毓=土比4_毖9_毗9_毘9_毛4_毫;_毬;_氏4_氾6水汎7水汚7水汝7水汞7水江7水汪8水汭8水決8水汽8水汾8水沌8水氈A_沚8水沛8水民5_氓8_氣:_水4水氷5水永5水汀6水汁6水求6水汐7水汕7水汗7水池7水汨8水汰8水汲8水汶8水沁8水沂8水沃8水沅8水沆8水沇8水沈8水沐8水沒8水沓8水沔8水沕8水沖8水沙8水沫9水沮9水河9水沸9水油9水治9水沼9水沽9水沾9水沿9水況9水泂9水泄9水泉9水泊9水泌9水泓9水法9水泗9水泛9水泡9水波9水泣9水泥9水注9水泫9水泮9水泯9水泰9水泳9水洋:水洌:水洛:水洞:水洪:水活:水洽:水派:水浚;水浜;水浪;水浬;水浮;水浿;水涌;水涍;水涎;水洑:水洗:水洙:水津:水洧:水洩:水洲:水洵:水洶:水洸:水洹:水流:水浙;水浣;水浦;水浩;水浴;水海;水浸;水浹;水涅;水涇;水消;水涉;水涑;水涓;水涕;水涯<水液<水涵<水淀<水淃<水淄<水淅<水淆<水淇<水淋<水淏<水淑<水淘<水淙<水淚<水淞<水淡<水淨<水淪<水淫<水淮<水深<水淳<水淵<水混<水淸<水淹<水淺<水添<水渚<水減=水渟=水渫=水測=水渭=水港=水渺=水渼=水渽=水渾=水湊=水湍=水湛=水湜=水湞=水湟=水湫=水湮=水湯=水湺=水溜>水溝>水溟>水渗<水渙=水渠=水渡=水渣=水渤=水渥=水渦=水渲=水渴=水渶=水游=水湃=水湄=水湖=水湘=水湧=水湲=水湳=水源>水準>水溢>水溥>水溪>水溫>水溯>水溱>水溶>水溺>水滂>水滄>水滅>水滉>水滋=水滌?水滎>水滑>水滓>水滔>水滯?水滴?水滸?水滾?水滿?水漏?水漁?水漫?水漬?水漂?水漿?水潚@水潛@水潞@水潟@水潭@水潮@水漆?水潺@水潼@水潽@水潾@水澍@水澎@水漑?水演?水漕?水漠?水漢?水漣?水漱?水漲?水漸?水潁?水潑@水潔@水潗@水潘@水潢@水潤@水潰@水澁@水澄@水澈@水澐@水澔@水澗@水澣A水澤A水澧A水澮A水澯A水澱A水澳A水澹A水澾A水激A水濁A水濂A水濃A水濊A水濕B水濚B水濟B水濠B水濡B水濤B水濩B水濫B水濬B水濯B水濱B水濾C水程<木稍<木稀<木稚=木稜=木稟=木種>木稻?木稼?木稽?木稿?木積@木穎@木稅<木穫C木空8_穽9_穿9_稈<木窟=_稔=木稗=木稙=木稠=木稱>木稶?木稷?木穀?木穆@木穉A木穗A木穡B木穢B木穩C木穰F木穴5_究7_穹8_突9_窄:_窈:_窒;_窓;_窕;_窘<_窩>_窪>_窮?_窯?_窺@_竄B_竅B_竇D_竊F_立5_竗9_站:_竝:_竟;_章;_竣<_童<_竪=_竭>_端>_競D_竹6木竺8木竿9木笏:木笛;木笞;木第;木笭;木筋<木筌<木筍<木筏<木筬=木筮=木筽=木箋>木箏>木箚>木箝>木笑:木笙;木笠;木符;木笹;木筆<木等<木筐<木筑<木筒<木答<木策<木筠=木筵=木箇>木箔>木箕>木算>木管>木箭?木箱?木箴?木箸?木節=木篁?木範?木篆?木篇?木築@木篒?木篠@木篤@木篩@木簞B木簪B木簫B木簽C木簾C木簿C木籌D木籍D木籬I木簇A木粟<木簒A木簡B木簧B木籃D木籠F木籤G木米6木粃:木粉:木粒;木粕;木粗;木粘;木粥<木粧<木粮=木粱=木粲=木粳=木粹>木精>木糊?木糖@木糞A木糟A木糠A木糧B木系7木糾8木紊:木紋:木納:木紀9木級:木紛:木紫;木紬;木紮;木累;木紂9木紺;木約9木絞<木紅9木絪<木絮<木紆9木絿=木紇9木綎=木綏=木紈9木綜>木紐:木純:木紗:木紘:木紙:木素:木紡:木索:木細;木紳;木紵;木紹;木終;木絃;木組;木絅;木絆;木結<木絡<木絢<木給<木絨<木統<木絲<木絳<木絶<木絹=木經=木綠>木綢>木綬>木維>木綱>木網>木綴>木綵>木綸>木綺>木綻>木綽>木綾>木綿>木緇>木緊>木緋>木緖?木緘?木線?木緝?木緞?木締?木緡?木緣?木編?木緩?木緬?木緯?木練?木緻?木縊@木縛@木縝@木縞@木縟@木縫A木縮A木縯A木總A木績A木繞B木繪C木繫C木繭C木繼D木續E木纏E木纛I木纜K木縉@木縕@木縡@木縣@木縱A木縷A木繁A木繃A木繆A木繇A木繒B木織B木繕B木繡B木繩C木繰C木繹C木纂D木纓G木纖G木纘I木缺:_罌D_罪>_罫>_置>_羊6_羌8_美9_羚;_羞;_缶6_缸9_罐H_罔9_罕9_罰?_署>_罵@_罷@_罹A_羅D_羈I_羔:_群=_羨=_義=_羲@_羸C_羹C_羽6_翁:_翅:_翊;_翌;_翎;_習;_翔<_翕<_翟>_翠>_翡>_翩?_翫?_翰@_翹B_翼A_訊:_訌:_討:_言7_訛;_訝;_訟;_訪;_設;_訂9_診<_註<_訃9_詛<_詞<_詭=_詮=_誌>_認>_計9_語>_訓:_訖:_託:_記:_訣;_訥;_許;_訴<_訶<_詐<_詔<_評<_詠<_詢=_詣=_試=_詩=_詰=_話=_該=_詳=_詵=_詹=_誅=_誇=_誓>_誕>_誘>_誠=_誡>_誣>_誤>_誥>_誦>_誨>_說>_誰?_課?_誹?_誼?_誾?_調?_諂?_諄?_談?_請?_諍?_諏?_諒?_論?_諛@_諜@_諡@_諦@_諧@_諪@_諫@_諭@_諮@_諱@_諶@_諷@_諸@_諺@_諾@_謎A_謀@_謚A_講A_謝A_謁@_謫B_謬B_謂@_譎C_譏C_謄A_譚C_譜C_譬D_譯D_譽E_變G_讚J_謐A_謔A_謖A_謗A_謙A_謠A_謨B_謳B_謹B_譁C_證C_識C_警D_議D_譴E_護E_讀F_讐G_讒H_讓H_讖H_谿A_豊=_豌?_豚;_豪>_豫@_豺:_貊=_貌>_貝7金貞9金谷7_豁A_豆7_豈:_豕7_象<_豹:_貂<_負9金財:金貢:金貧;金貨;金販;金貪;金貫;金責;金貯<金貰<金貳<金貴<金貶<金買<金貸<金費<金貼<金貽<金貿<金賀<金賁<金賂=金賃=金賄=金資=金賈=金賊=金賑>金賓>金賚?金賜?金賞?金賠?金賢?金賣?金賤?金賦?金質?金賭@金賴@金賻A金購A金賽A金贊C金贍D金贄B金贅B金赫>火贇C金越<_贈C金贓E金贖F金赤7火赦;火走7_赳9_赴9_起:_超<_趙>_趣?_趨A_足7_趺;_趾;_跆<_跋<_跌<_跏<_跛<_距<_跡=_跣=_跨=_路=_跳=_踊>_踏?_踞?_踪?_蹊A_蹟B_躊E_躍E_踐?_踰@_踵@_蹂@_蹄@_蹇A_蹈A_蹉A_蹙B_蹠B_蹴C_蹶C_躁D_躇D_躪K_身7_躬:_軀B_車7_軋8_軌9_軍9_軒:_軟;_軫<_軸<_軻<_軾=_輛?_輜?_輝?_輞?_輟?_輪?_輯@_輻@_輾A_輿A_較=_轍C_轎C_轝E_轟E_輅=_辛7_辜<_載=_輒>_輓>_輔>_輕>_輦?_輧?_輩?_輳@_輸@_輹@_轄A_轅A_轉B_轢F_辣>_辦@_辨@_辭C_辯E_辰7_辱:_農=_迂:_迅:_迎;_近;_返;_迦<_迪<_迫<_迭<_述<_迲<_迷=_迹=_追=_騎B_騏B_騁A_騫D_驍F_驚G_驛G_驟H_驪M_騈B_騙C_騰D_騶D_騷D_驀E_驃E_驅E_驕F_驗G_驢J_驥K_驩L_骨:_骸@_髓G_體G_高:_髥>_髮?_鬚F_鬪D_鬼:_魏B_魚;水魯?水鮎@水鮟A水鬧?_鬱M_魁>_魂>_魃?_魄?_魅?_魔E_鮑@水鮫A水鮮A水鯉B水鯖C水鯤C水鯨C水鰍D水鰻F水鰐D水鰒D水鰕D水鰥E水鰲F水鱇F水鱉G水鱗G水鳥;_鳧=_鳩=_鳳>_鳴>_鳶>_鴛@_鴻A_鵝B_鵬C_鴉?_鴦@_鴨@_鵑B_鵠B_鵡B_鵲C_鶩D_鶯E_鶴E_鷄E_鷗F_鷲G_鷸G_鷹H_鷺G_鸚L_鸞N_鹽H_鹿;_麝E_麟G_鹵;_鹹D_麒C_麓C_麗C_麥;木麴C木麵D木麻;木麾?木黃<土黍<木黎?木黑<水黔@水默@水黛A水黜A水點A水黨D水黴G水鼎=_鼻>_齊>_齋A_齎E_齟D_齪F_齬F_鼇G_龍@_鼈I_龜@水鼓=_鼠=_齒?_齡D_齧E_齷H_龐C土龕F_催=_傭=_傲=_傳=_債=_傷=_傾=_僅=_僉=_僊=_像>_僑>_僕>_僖>_僚>_僞>_僥>_僧>_僭>_價?_僻?_僿?_冠9_冥:_冪@_冬5水冶7水冷7水冽8水凄:水准:水凉:水凋:水凌:水凍:水凜?水凝@水凞@水凡3_凰;_凱<_凶4_凸5_凹5_出5_函8_加5_劣6_劤6_助7_努7_劫7_劾8_勁9_勃9_勅9_勇9_勉9_勍:_勒;_動;_勖;_勘;_務;_勛<_勝<_勞<_募=_勢=_勣=_勤=_勳@_勵A_勸D_勺3_勻4_勾4_勿4_厠;土厥<土厦<土厭>土去5_參;_又2_叉3_及4_友4_反4_叔8_取8_受8_叛9_叡@_叢B_口3_古5_句5_叩5_只5_叫5_召5_叭5_可5_台5_叱5_史5_右5_司5_咤9_咨9_咫9_咬9_咳9_咸9_咽9_哀9_品9_哄9_哈9_哉9_員:_哥:_哨:_哭:_哮:_哲:_哺:_喧<_喩<_喪<_喫<_喬<_單<_嗅=_嗇=_嗔=_嗚=_嗜=_嗟=_嗣=_嗤=_嗽>_嗾>_嚥C_嚬C_嚮C_嚴D_嚼E_囊F_囍E_囑H_囚5_四4_回6_因6_困7_囹8_固8_垠9土垢9土垣9土埃:土埇:土埈:土埋:土城9土域;土埠;土埰;土埴;土執;土培;土基;土埼;土墨?水墩?土墮?土墳?土墺@土墻@土墾@土壁@土壅@土壇@土壎A土壑A土壓A土壕A土壘B土壙B土壞C土壟C土壤D土士3_壬4_壯7_壹<_壺<_壻<_壽>_妥7_妨7_妬8_妹8_妻8_妾8_姃8_姆8_姉8_始8_姐8_姑8_姓8_委8_姙9_姚9_姜9_姝9_姦9_姨9_姪9_姬:_姮9_姸9_姻9_姿9_悠;火患;火悤;火悧;火悰<火悲<火悳<火悴<火悶<火悸<火悼<火悽<火情<火惇<火惑<火惚<火惜<火惟<火惠<火惡<火惰=火惱=火想=火惶=火惹=火惺=火惻=火憤@火憧@火憩@火憫@火憬@火憮@火憲@火憶A火憺A火憾A火懃A火懇A火懈A火應A火懊A火懋A火懦B火懲C火懶D火懷D火懸D火懺E火懼F火懿F火披9_抱9_抵9_抹9_押9_抽9_拂9_拇9_拈9_拉9_拌9_拍9_拏9_拐9_拒9_拓9_拔9_拖9_拗9_拘9_拙9_招9_拜9_括:_拭:_拮:_拯:_拱:_拳:_拷:_拾:_拿:_掠<_採<_探<_接<_控<_推<_掩<_措<_揀=_揄=_揆=_描=_提=_揖=_揚=_換=_握=_揭=_揮=_援=_揶=_揷=_撤@_撥@_撫@_播@_撮@_撰@_撲@_撻A_擁A_擄A_擅A_擇A_擊A_操A_擎A_擒A_擔A_擘A_據A_擡B_擢B_擥C_擦B_擧B_擬B_擲C_擴C_擺C_擾C_斡>_斤4金斥5金斧8金斫9金斬;金斯<金新=金斷B金方4_於8_施9_旁:_旅:_旋;_旌;_族;_旒=_旗>_无4_旣;_日4火旦5火旨6火早6火旬6火旭6火旱7火旴7火旺8火旻8火旼8火旽8火旿8火暠>火暢>火暫?火暮?火暲?火暳?火暴?火暹@火暻@火暾@火曄@火曆@火曇@火曉@火曖A火曙B火曜B火曝C火曠C火曦D火曰4_曲6_曳6_更7_曷9_書:_曹;_曺:_曼;_曾<_替<_枯9木枰9木枳9木架9木枷9木枸9木枾9木柄9木柏9木某9木柑9木柒9木染9木柔9木柚9木柝9木柩9木柬9木柯9木柰9木柱9木柳9木柴9木柵9木柶9木査9木柾9木梡;木梢;木梧;木梨;木梭;木梯;木械;木梱;木梳;木梵;木梶;木棄<木棅<木棉<木棋<木棍<木棒<木棕<木棗<木棘<木棚<木棟<木棠<木棧<木棨<木森<木棲<木棹<木棺<木榥>木榧>木榮>木榴>木榻>木槁>木槃>木構>木槌>木槍>木槐>木槨?木槪?木槻?木槽?木槿?木炡9火炤9火炫9火炬9火炭9火炯9火炳9火炷9火炸9火点9火烈:火烋:火烏:火烘:火烙:火烝:火烟:火烱;火烹;火烽;火熢?火熬?火熱?火熹@火熺@火熾@火燁@火燃@火燈@火燉@火燎@火燐@火燒@火燔@火燕@火營A火燥A火燦A火燧A火燭A火燮A火燻B火燼B火燾B火燿B火犢C_犧D_犬4_犯6_狀8_狂8_狄8_狎9_狐9_狗9_狙9_狡:_狩:_狸;_狹;_狼;_狽;_玧9金玩9金玭9金玲:金玳:金玹:金珀:金珂:金珉:金珊:金珌:金珍:金珏:金珖;金珙;金珝;金珞;金珠;金珣;金珤;金珥;金珦;金珩;金珪;金班;金珷=金珹<金珽<金現<金璡A金璣A金璥B金璧B金璨B金璪B金環B金璲B金璵C金璹C金璽C金璿C金瓆D金瓊D金瓏E金瓔F金瓘G金瓚H金瓜5木瓠;木瓢@木瓣C木瓦5_瓮9_瓷;_疥9_疫9_疱:_疲:_疳:_疵:_疸:_疹:_疼:_疽:_疾:_痂:_病:_症:_痍;_痒;_痔;_痕;_痘<_痙<_痛<_痢<_痰=_痲=_痴=_痺=_痼=_皮5_皺?_皿5金盂8金盃9金盆9金盈9金益:金盒;金盖;金盛;金盜<金盞=金盟=金盡>金監>金盤?金盧@金目5火盲8火直8火相9火盼9火盾9火瞥A火瞬A火瞭A火瞰A火瞳A火瞻B火瞼B火瞿B火矗H火矛5_矜9_矢5_矣7_知8_矩:_短<_矮=_矯A_石5金碣>金碧>金碩>金確?金碻?金碼?金磁>金磅?金磊?金磋?金磎?金磐?金磨@金磬@金磯A金磵A金磻A金禦@_禧A_禪A_禮B_禱C_禳F_禹9_禽=_禾5木禿7木秀7木私7木秉8木秊8木秋9木科9木秒9木秕9木秘:木租:木秤:木秦:木秧:木秩:木移;木股:_肢:_肥:_肩:_肪:_肯:_肱:_育:_肴:_肺:_胃;_胄;_背;_胎;_胚;_胛;_胞;_胡;_胤;_胥;_胱<_胴<_胸<_能<_膠A_膣A_膨B_膳B_膵B_膺C_膽C_膾C_膿C_臀C_臂C_臆C_臍D_臘E_臟H_臣6_臥8_臧>_臨A_自6_臭:_至6_致9_臺>_臻@_臼6_臾8_芥:木芦:木芩:木芬:木芭:木芮:木芯:木花:木芳:木芷:木芸:木芹:木芻:木芼:木芽:木芿;木苑;木苒;木苔;木苕;木苗;木苛;木苞;木苟;木苡;木若;木苦;木苧;木英;木苽;木苾;木莢=木莩=木莪=木莫=木莽=木菁>木菅>木菉>木菊>木菌>木菓>木菖>木菜>木菩>木菫>木華>木菰>木菱>木菲>木菴>木菹>木菽>木蒡@木蒲@木蒸>火蒻@木蒼@木蒿@木蓀@木蓂@木蓄@木蓆@木蓉@木蓋@木蓍@木蓑@木蓚@木蓬A木蓮A木蓴A木蓼A木薦C木薨C木薩D木薪C木薯D木薰D木薺D木藁D木藉D木藍D木藎D木藏D木藕E木藜E木藝E木藤E木藥E木藩E木藪E木藷F木藺F木藻F木藿F木蚣:_蚤:_蚩:_蛇;_蛋;_蛔<_蛙<_蛛<_蛟<_蛤<_蛭<_蛾=_螢@_螳A_螺A_蟄A_蟠B_蟬B_蟯B_蟲B_蟹C_蟻C_蟾C_被;_袴<_裁<_裂<_裏=_裔=_裕=_裙=_補=_裝=_裟=_裡=_裨>_裳>_裴>_裵>_裸>_製>_覡>火覩@火親@火覲B火覺D火覽E火觀I火角7_解=_觴B_觸D_邢;土那;土邦;土邨;土邪;土邯<土邰<土邱<土邵<土邸<土郁=土郊=土郞>土郡>土部?土郭?土郵?土都@土醫B金醬B金醮C金醯C金醱C金醴D金醵D金釀H金采8_釉<_釋D_里7土重9土野;土量<土釐B土金8金釗:金釘:金釜:金針:金釣;金釧;金釪;金釵;金銳?金銶?金銷?金銹?金鋌?金鋏?金鋒?金鋤?金鋪?金鋸@金鋼@金鎣B金鎧B金鎬B金鎭B金鎰B金鏃C金鏑C金鏞C金鏡C金鏤C金鏶D金閣>_閤>_閥>_閨>_閭?_閱?_閻@_閼@_闇A_闊A_闔B_闕B_闖B_關C_闡D_闢E_隣D土隧E土隨E土險E土隱F土隷@_隻:_雀;_雁<_雄<_雅<_集<_雇<_雉=_雋=_雌=_雍=_雎=_雕@_雖A_雙B_雛B_雜B_離C_難C_雨8水雩;水雪;水雯<水雰<水雲<水零=水雷=水雹=水電=水鞠A_鞨B_鞫B_鞭B_韆H_韋9_韓A_韜C_音9_韶>_韻C_響D_風9_颯>_颱>_飄D_飇E_飛9_飜E_食9_飡;_飢;_飭=_飮=_飯=_飴>_飼>_飽>_飾>_馥B_馨D_馬:_馭<_馮<_馱=_馳=_馴=_馹>_駁>_駐?_駑?_駒?_駕?_駙?_駝?_駟?_駭@_駱@_駿A_個:_倍:_倚:_倜:_倞:_借:_倪:_倫:_倬:_倭:_倻:_偏;_做;_停;_傍<_償A_優A_儺E_儼F_克7火兌7火免7火兎7火兜;火兪9_八8_公4_六6_兮4_兼:_冊5_再6_刊5金刎6金初7金刪7金刮8金刺8金刻8金削9金剋9金剌9金前9金剛:金剝:金剪;金副;金剽=金剿=金劍?金力2_功5_匍9_匏;_匪:_匯=_匿;_半5_卍6_博<_卜2_卞4_卯5_卽9_卿;_厚9土原:土吊6_同6_名6_后6_吏6_君7_吝7_吟7_含7_吻7_吼7_吾7_告7_呪8_呻8_呼8_命8_和8_咎8_唎:_唜:_唯;_唾;_問;_啞;_啼<_喊<_喚<_喜<_喝<_嘯?_噫@_國;_圍<_土3土圭6土圻7土坊7土坍7土坎7土坪8土坮8土坼8土型9土堊;土堞<土堪<土堯<土堺<土塊=土塋=土塏=土塚=土塞=土塼>土塾>土墜?土增?土墟?土夏:_多6_夜8_太4_夫4_夭4_央5_夾7_奎9_奏9_奚:_奪>_奫>_奬>_奭?_奮@_好6_妊7_怏9火怜9火思9火怪9火怯9火恍:火恝:火恪:火恬:火恭:火息:火悌;火悍;火悚;火悛;火悟;火愍=火愎=火意=火愚=火愛=火感=火愼>火愾>火愿>火慊>火態>火慌>火慝?火慟?火慫?火慮?火慽?火慾?火憊@火憎@火憚@火戊5金戌6金戍6金戎6金戚;金戟<金截>金戮?金戾8_房8_手4_才4_扮8_扼8_承8_把8_抛8_挫;_振;_挺;_挻;_挽;_挾;_捌;_捏;_据<_捺<_捻<_捿<_掌<_掛<_損>_搏>_搜>_搬>_搭>_携>_搾>_摯?_摺?_撚@_撞@_攝F_攪H_攫H_攬I_支4_攻7_放8_政8_敍;_敎;_敏;_敞<_敬=_敭<_敾@_斌;_斛;_斜;_斟=_昊8火昌8火明8火昏8火昞9火星9火昭9火是9火昺9火昻9火晋:火晏:火晛;火晝;火晞;火晟;火晫<火普<火景<火智<火暎=火暝>火朋8水服8水望;水朝<水朞<水期<水未5木末5木本5木札5木朮5木机6木朽6木李7木杏7木杜7木杞7木束7木杭8木杯8木杻8木松8木板8木枋8木枏8木枚8木果8木枝8木株:木栯:木格:木栽:木桎:木桭;木桿;木梏;木條;木梟;木植<木椎<木椽=木椿=木楊=木楚=木楞=木楫=木業=木楮=木楯=木榛>木榜>木瀋C水瀏C水瀚D水瀛D水瀜D水瀝D水瀞D水瀟D水瀯E水瀾E水灌F水灝I水火4火灼7火災7火炊8火炎8火炚8火焌;火焚<火焞<火煊=火煌=火煎=火煜=火煞=火煬=火煮<火煽>火熊>火熏>火熟?火爛E火爪4_爬8_爭8_爺=_爻4_爽;_爾>_牌<木牛4_牝6_牟6_牽;_猊<_猛<_猜<_猝<_猪<_猫<_猾>_猿>_獪A_獺D_獻D_王4金玎7金玟9金琛=金琪=金琫=金琬=金琮=金琯=金琺=金琿>金瑋>金瑚>金瑛>金瑜>金瑞>金瑟>金瑪?金瑯?金瑾@金璋@金璜A金璞A金璟A金甚9_甛;_生5木甫7_甬7_町7土界9土畏9土畛:土畜:土畝:土番<土畯<土畺=土畿?土疊F土疋5_疎<_疏<_疝8_瘍>_瘟>_瘻@_癌A_癎A_癬F_登<_發<_白5金百6金皎;金看9火眞:火眺;火眼;火睍<火睛=火睫=火睾>火睿>火瞋?火瞞@火砬:金硏;金硝<金硫<金硬<金硯<金硼=金碌=金碍=金碎=金礎B金礪D金礫D金礬D金示5_社8_祚:_祛:_祜:_祝:_神:_祭;_祺=_祿=_禍>_禎>_福>_而6_耭B_耽:_耿:_聊;_聚>_聞>_聯A_聽F_聾F_聿6_肋8_肌8_肛9_肝9_脊<_脚=_脛=_脫=_脯=_脾>_腋>_腎>_腫?_腺?_腿@_膊@_膏@_膚A_膜A_膝A_舊B_舌6_舍8_舛6_舜<_舞>_舟6_航:_舫:_般:_艮6_良7_艾8木芋9木芍9木芎9木芚:木芝:木芟:木茫<木茯<木荊<木荏<木荻=木莊=木莎=木莞=木萊>木萌>木萍>木萎>木萬?_落?木葛?木葫?木葬?木葯?木葺?木蒜@木蔚A木蔞A木蔬A木蔭A木蔯A木蔽B木蔿B木蕎B木蕪B木蕭B木薏C木薛C木蘊F木蘚G木蘭G木蘿I木虎8_虛<_虜<_虞=_號=_蚊:_蚌:_蜚>_蜜>_蝎?_蝟?_融@_螟@_蠟E_蠻I_行6_衍9_衛?_衝?_衫9_衾:_衿:_袋;_袍;_袞;_褪@_褻A_襟C_襪E_西6_見7火規;火逋>_逍>_透>_通>_逝>_逞>_速>_逮?_逼@_逾@_遊@_運@_遍@_過@_遜A_遝A_遞A_遭B_遮B_遯B_遺C_遼C_遽D_避D_邊F_邏J_鄭C土酊9金酋9金酌:金配:金酎:金酪=金酬=金醋?金醍@金醜A金鈍<金鈞<金鈺=金鈿=金鉛=金鉞=金銜>金錚@金錞@金錟@金錫@金錮@金錯@金鍊A金鍋A金鍍A金鍛A金鍮A金鍼A金鍾A金鎌B金鎚B金鐫E金鑛G金鑽K金鑿K金開<_閏<_阜8土阪<土阮<土阻=土阿=土陋>土陌>土降>土陛?土陜?土陝?土陞?土陟?土陪@土陽A土隊A土隋A土隍A土階A土際C土障C土霜A水霞A水霽F水靜@_非8_靭<_靺>_鞋?_鞍?_鞏?_頊=_頌=_頭@_頻@_題B_額B_顎B_顚C_類C_顫F_顯G_養?_餌?_餞A_饋E_饌E_饍E_馝>_倂:_倆:_倉:_們:_倒:_倖:_候:_倡:_倣:_値:_倦:_倧:_倨:_偃;_假;_偈;_偉;_偕;_健;_側;_偵;_偶;_偸;_傀<_傅<_傑<_傘<_備<_儀?_儁?_億?_儆?_儉?_儒@_儡A_儲B_儷E_兀3火允4火元4火兄5火充6火兆6火兇6火先6火光6火兒8火兢>火入2_內4_全6_兩8_共6_兵7_其8_具8_典8_冀@_円4_冒9_冕;_冗4_刀2金刃3金分4金切4金刈4金刑6金列6金判7金別7金利7金到8金制8金刷8金券8金刹8金剃9金則9金剔:金剖:金剡:金剩<金割<金創<金劃>金劇?金劈?金劉?金劑@金劒@金包5_匈6_匐;_匕2_化4_北5_匙;_匠6_匡6_匣7_匹4_區;_十:_千3_卄3_升4_午4_卉5_卑8_卒8_卓8_協8_南9_占5_卦8_卨;_印6_危6_却7_卵7_卷8_厄4土厓8土厘9土吃6_各6_合6_吉6_吐6_向6_吠7_否7_吩7_吳7_吸7_吹7_呂7_呈7_呑7_周8_呱8_味8_呵8_咀8_咆8_咐8_唄:_唆:_唇:_唐:_唱;_唵;_啄;_商;_啓;_啖;_啣;_喀<_善<_喆<_喇<_喉<_喘<_喙<_嘆>_嘉>_嘔>_嘗>_嘲?_嘴?_嘶?_噓>_器@_噴?_嚆A_圃:_圄:_圈;_園=_圓=_圖>_團>_在6土地6土址7土坂7土均7土坐7土坑7土坡8土坤8土坦8土坰8土坵8土垂8土垈8土垓9土堀;土堂;土堅;土堆;土堈;土堉;土堡<土堤<土堧<土堰<土報<土場<土堵<土塑=土塔=土塗=土塘=土塡=土塢=土塤=土塵>土塹>土境>土墅>土墉>土墓>土夔F_夕3_外5_夙6_夢>_大3_天4_失5_夷6_奄8_奇8_奈8_奉8_奐9_契9_奔9_奕9_套:_奠<_奢<_奧=_女3_奴5_奸6_如6_妃6_妄6_妓7_妖7_妗7_妙7_怒9火怖9火怠9火怡9火急9火性9火怨9火恁:火恂:火恃:火恐:火恒:火恕:火恙:火恢:火恣:火恤:火恥:火恨:火恩:火恰:火悅;火悉;火悔;火悖;火愁=火愆=火愈=火愉=火愕=火愧>火愰>火愴>火愷>火慂>火慄>火慇>火慈>火慓?火慕?火慘?火慙?火慢?火慣?火慤?火慧?火慨=火慰?火慶?火慷?火憁?火憂?火憐@火憑@火憔@火憘@火憙@火戀G火戇L火戈4金成6金我7金戒7金或8金戡=金戰@金戱?金戴A金戶4_所8_扁9_扇:_扈;_扉<_打6_托7_扱8_扶8_批8_技8_抄8_抉8_抑8_抒8_投8_抗8_折8_持:_指:_按:_挑:_捉;_捐;_捕;_捧<_捨<_捲<_捷<_掃<_授<_掉<_排<_掖<_掘<_搔>_搖>_搗>_搢>_摘?_摠?_摩?_摸?_摹?_撈@_撑@_撒@_撓@_攀C_攄C_攘E_攣G_收6_攷6_攸7_改7_故9_效:_救;_敖;_敗;_敢<_散<_敦<_敲>_整?_敵?_敷?_數?_斂A_斃B_斅D_文4_斐<_斑<_斗4_料:_昆8火昇8火昉8火昐8火昑8火易8火昔8火昕8火映9火春9火昧9火昨9火昰9火昱9火昴9火昶9火晁:火時:火晃:火晄:火晉:火晙;火晤;火晥;火晦;火晧;火晨;火晩;火晳<火晴<火晶<火晷<火晸<火暄=火暇=火暈=火暉=火暐=火暑<火暖=火暗=火暘=火最<_會=_月4水有6水朔:水朕:水朗;水朦B水朧D水木4木朱6木朴6木朶6木杆7木杉7木材7木村7木杓7木杖7木杰8木東8木杳8木杵8木杷8木枇8木枉8木析8木枓8木枕8木林8木栒:木栓:木栖:木栗:木校:木栢:木核:木根:木桀:木桁:木桂:木桃:木案:木桐:木桑:木桓:木桔:木桶;木梁;木梅;木梓;木梔;木梗;木椀<木椅<木椒<木椧<木椰=木楓=木楔=木楕=木楗=木楙=木楠=木楡=木楢=木楣=木楨=木極=木楷=木楸=木楹=木榕>木瀁C水瀅C水瀆C水瀉C水瀑C水瀕D水瀘D水瀣D水瀧D水瀨D水瀷E水灐F水灑G水灘G水灣J水灰6火灸7火炅8火炒8火炘8火炙8火焄;火焉;火焙<火無<火焦<火焰<火然<火煇=火煉=火煐=火煖=火煙=火煤=火煥=火煦=火照=火煩=火熄>火熉>火熒>火熔>火熙>火爀B火爆C火爐D火爰9_爲<_爵B_父4_牀8木牆A木片4木版8木牒=木牘C木牙4_牡7_牢7_牧8_物8_牲9_特:_犀<_犁;_猖<_猥=_猩=_猶=_猷=_獄?_獅>_獐?_獒?_獗@_獨A_獰B_獲B_獵C_獸C_玄5_玆:_率;_玉5金玔8金玖8金玗8金玘8金琁<金球<金琅<金理<金琇<金琉;金琓<金琠=金琡=金琢=金琥=金琦=金琨=金琰=金琳=金琴=金琵=金琶=金琸=金瑀>金瑁>金瑃>金瑄>金瑕>金瑗>金瑙>金瑠?金瑢?金瑤?金瑥?金瑨?金瑩?金璂@金璃@金璇@金璉@金璘A金甁=_甄>_甑A_甕B_甘5_産;木甥<木甦<木用5_田5土由5土甲5土申5土男7土甸7土畇9土畑9土畓9土畔:土留:土畢;土略;土畦;土異;土畵=土當=土畸=土疆C土疇C土疑>_瘀=_瘙?_瘠?_瘡?_瘢?_瘤?_瘦?_療A_癒B_癖B_癡C_癤D_癩E_癰G_癲H_癸9_的8金皆9金皇9金皐;金皓<金省9火眄9火眈9火眉9火眠:火眩:火眷;火眸;火着<火睡>火督=火睦=火睹>火瞑?火砂9金砒9金砥:金砦:金砧:金砲:金破:金硅;金碁=金碇=金碑=金碗=金礁A金礖B金祀8_祁8_祇9_祈9_祉9_祐:_祖:_祗:_祠:_祥;_票;_禁=_禑>_耀D_老6_考6_者:_耆:_耉;_耐9_耕:_耗:_耘:_耳6_耶9_聃;_聆;_聖=_聘=_聰A_聲A_聳A_職B_肄=_肅=_肆=_肇>_肉6_肖9_脂<_脅<_脆<_脇<_脈<_脘=_脣=_脩=_脹>_腐>_腑>_腔>_腕>_腥?_腦?_腰?_腱?_腸?_腹?_膀@_膈@_舅=_與>_興?_舒<_舡9_舵;_舶;_舷;_船;_艀=_艅=_艇=_艙@_艤C_艦D_艱A_色6_艶C_艸6木芒9木芙:木茁;木茂;木范;木茄;木茅;木茉;木茗<木茨<木茱<木茴<木茵<木茶<木茸<木茹<木荀<木荇<木草<木荑<木荒<木荳=木荷=木莉=木莖=木莘=木萃>木萄>木萩?木萱?木萸?木葉?木著>木葡?木董?木葦?木葵?木蒐@木蒔@木蒙@木蔑A木蔓A木蔔A木蔗A木蔘A木蔡A木蔣A木蔥A木蕁B木蕃B木蕉B木蕓B木蕙B木蕣B木蕨B木蕩B木薄C木薇C木薑C木薔C木蘂F木蘆F木蘇F木蘖G木蘗G木虐9_虔:_處;_虧A_虹9_蚓:_蜀=_蜂=_蜃=_蜈=_蜘>_蝕?_蝗?_蝦?_蝨?_蝴?_蝶?_蝸?_螂@_蠅C_蠢E_蠣E_蠱G_蠶H_血6_衆<_衒;_術;_街<_衙=_衡@_衢H_衣6_表9_衰:_衲:_衷:_袁:_袂:_袈;_袒;_袖;_袗;_複?_褐?_褒?_褓?_褘?_褙?_褥@_褶A_褸A_襁A_襄A_襤D_襲F_要9_覃<_覆B_覇C_覓;火視<_退=_送=_适=_逃=_逅=_逆=_逈=_逐>_逑>_途>_逕>_逗>_這>_造>_逡>_逢>_連>_週?_進?_逵?_逸?_遁@_遂@_遇@_遐@_遑@_道@_達@_違@_遙A_遠A_遡A_遣A_適B_遲C_遵C_遷C_選C_邀D_邁D_邂D_邃D_還D_邇E_邈E_邑7土邕:土邙:土鄂@土鄒A土鄕A土鄙B土鄧C土鄲C土酉7金酒:金酢<金酩=金酵>金酷>金酸>金醇?金醉?金醒@金鈐<金鈑<金鈒<金鈗<金鈴=金鉀=金鉅=金鉉=金鉗=金鉢=金鉤=金鉥=金鉦=金銀>金銃>金銅>金銑>金銓>金銖>金銘>金錄@金錐@金錘@金錠@金錡@金錢@金錤@金錦@金錨A金鍈@金鍔A金鍵A金鎔B金鎖B金鐄D金鐘D金鐥D金鐵E金鐸E金鑄F金鑑F金鑒F金長8_門8_閃:_閉;_閑<_閒<_間<_閔<_閘=_阡;土防<土陀=土陂=土附=土限>土院?土陣?土除?土陰@土陳@土陵@土陶@土陷@土陸@土隅A土隆A土隔B土隕B土隘B土隙B土需>水霆?水震?水霑@水霓@水霖@水霙A水霧C水霰D水露D水霹E水靂H水靄H水靈H水靑8_靖=_靡C_面9_革9_靴=_靷=_頀G_頁9_頂;_頃;_項<_順<_須<_預=_頑=_頒=_頓=_頗>_領>_頰@_頸@_頹@_顆A_顔B_願C_顥E_顧E_餃?_餉?_餐@_餓@_餘@_餠A_館A_饅D_饉D_饑E_饒E_饔F_饗F_首9_香9_裂<_說>_廉=土念8火捻<_殮A_簾C木獵C_令5_囹8_寧>_嶺A土怜9火玲:金瑩?金羚;_聆;_鈴=金零=水靈H水領>_例8_禮B_醴D金隸A_惡<火了2_僚>_寮?_尿7_料:_樂?木燎@火療A_蓼A木遼C_龍@_暈=火阮<土劉?金杻8木柳9木流:水溜>水琉;金留:土硫<金紐:木類C_六4_戮?金陸@土倫:_崙;土淪<水輪?_律9_慄>火栗:木率;_隆A土利7金吏6_履?_易8火李7木梨;木泥9水理<金痢<_罹A_裏=_裡=_里7土離C_匿;_溺>水吝7_燐@火璘A金藺F木隣D土鱗G水麟G_林8木淋<水臨A_立5_笠;木粒;木狀8_炙8火識C_什4_茶<木刺8金金8金喇<_奈8_懶D火癩E_羅D_駱@_亂=_卵7_欄E木爛E火蘭G木浪;水狼;_郎=土來8_冷7水勞<_鷺G_碌=金祿=_綠>木菉>木錄@金壘B土屢>_樓?木淚<水漏?水累;木讀F_拏9_樂?木諾@_丹4_寧>_索:木參;_塞=土省9火葉?木說>_梁;木糧B木良7_諒?_量<土勵A_力2_曆@火歷@_轢F_年6_憐@火連>_鍊A金列6金劣6_咽9_烈:火豈:_更7_車7_賈=金滑>水串7_句5_龜@水龜@水契9_蘿I木螺A_裸>_邏J_樂?木洛:水烙:火珞;金落?木酪=金鸞N_嵐<土濫B水藍D木襤D_拉9_臘E_蠟E_廊<土朗;水擄A_櫓C木爐D火盧@金老6_蘆F木虜<_路=_露D水魯?水鹿;_論?_壟C土弄7_籠F木聾F_牢7_磊?金賂=金雷=水縷A木陋>土勒;_肋8_凜?水凌:水稜=木綾>木菱>木陵@土怒9火率;_異<土北5_磻A金便9_復<_不4_泌9水數?_殺;_辰7_沈8水拾:_若;木掠<_略;土亮9_兩8_凉:水呂7_女3_廬C土旅:_濾C水礪D金閭?_驪M_麗C_黎?木戀G火撚@_漣?水煉=火璉@金秊8木練?木聯A_輦?_蓮A木見7火廓>土切4金度9土拓9_糖@木宅6_洞:水暴?火輻@_行6_降>土"};
+</script>
+<script id="core">
+{
+const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',STK='갑을병정무기경신임계',BRK='자축인묘진사오미신유술해';
+const EL='木火土金水',ELK=['목','화','토','금','수'],BEL=[4,2,0,0,2,1,1,2,3,3,2,4],BMAIN=[9,5,0,1,4,2,3,5,6,7,4,8];
+const R=Math.PI/180,n360=x=>((x%360)+360)%360,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R);
+const jdOf=ms=>ms/864e5+2440587.5;
+function sunLon(jd){const T=(jd-2451545)/36525,L0=280.46646+36000.76983*T+.0003032*T*T,M=357.52911+35999.05029*T-.0001537*T*T;
+ const C=(1.914602-.004817*T-.000014*T*T)*sin(M)+(.019993-.000101*T)*sin(2*M)+.000289*sin(3*M);return n360(L0+C-.00569-.00478*sin(125.04-1934.136*T))}
+function findSun(target,jd){for(let i=0;i<10;i++){let d=n360(target-sunLon(jd));if(d>180)d-=360;jd+=d/360*365.2422}return jd}
+function moonLon(jd){const T=(jd-2451545)/36525,L=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+ return n360(L+6.289*sin(Mp)+1.274*sin(2*D-Mp)+.658*sin(2*D)+.214*sin(2*Mp)-.186*sin(M)-.059*sin(2*D-2*Mp)-.057*sin(2*D-M-Mp)+.053*sin(2*D+Mp)+.046*sin(2*D-M)+.041*sin(M-Mp)-.035*sin(D)-.031*sin(M+Mp)-.015*sin(2*F-2*D)+.011*sin(Mp-4*D))}
+const KEP={me:[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,3.7e-7,1.906e-5,-.00594749,149472.67411175,.16047689,-.12534081],
+ve:[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,3.9e-6,-4.107e-5,-.0007889,58517.81538729,.00268329,-.27769418],
+ea:[1.00000261,.01671123,-1.531e-5,100.46457166,102.93768193,0,5.62e-6,-4.392e-5,-.01294668,35999.37244981,.32327364,0],
+ma:[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891,1.847e-5,7.882e-5,-.00813131,19140.30268499,.44441088,-.29257343],
+ju:[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],
+sa:[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794]};
+function helio(k,T){const p=KEP[k],a=p[0]+p[6]*T,e=p[1]+p[7]*T,I=p[2]+p[8]*T,L=p[3]+p[9]*T,w=p[4]+p[10]*T,O=p[5]+p[11]*T,om=w-O;
+ const M=n360(L-w)*R;let E=M;for(let i=0;i<8;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E);
+ return[(cos(om)*cos(O)-sin(om)*sin(O)*cos(I))*x+(-sin(om)*cos(O)-cos(om)*sin(O)*cos(I))*y,(cos(om)*sin(O)+sin(om)*cos(O)*cos(I))*x+(-sin(om)*sin(O)+cos(om)*cos(O)*cos(I))*y]}
+function planetLon(k,jd){const T=(jd-2451545)/36525,p=helio(k,T),e=helio('ea',T);return n360(Math.atan2(p[1]-e[1],p[0]-e[0])/R+1.3969713*T)}
+function bodyLon(k,jd){return k==='su'?sunLon(jd):k==='mo'?moonLon(jd):planetLon(k,jd)}
+function angles(jd,lat,lon){const T=(jd-2451545)/36525,th=n360(280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T+lon),ep=23.4392911-.0130042*T;
+ return{asc:n360(Math.atan2(cos(th),-(sin(th)*cos(ep)+Math.tan(lat*R)*sin(ep)))/R),mc:n360(Math.atan2(sin(th),cos(th)*cos(ep))/R)}}
+const DST=[[1948,'06-01','09-13'],[1949,'04-03','09-11'],[1950,'04-01','09-10'],[1951,'05-06','09-09'],[1955,'05-05','09-09'],[1956,'05-20','09-30'],[1957,'05-05','09-22'],[1958,'05-04','09-21'],[1959,'05-03','09-20'],[1960,'05-01','09-18'],[1987,'05-10','10-11'],[1988,'05-08','10-09']];
+function koOffset(y,m,d){const s=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;let o=(s>='1954-03-21'&&s<'1961-08-10')||(s>='1908-04-01'&&s<'1912-01-01')?8.5:9;
+ for(const[yy,a,b]of DST)if(y===yy&&s>=`${y}-${a}`&&s<`${y}-${b}`)o+=1;return o}
+function eot(ms){const d=new Date(ms),N=(ms-Date.UTC(d.getUTCFullYear(),0,0))/864e5,B=360*(N-81)/365;return 9.87*sin(2*B)-7.53*cos(B)-1.5*sin(B)}
+const gz=i=>ST[i%10]+BR[i%12],gzk=i=>STK[i%10]+BRK[i%12],idx60=(s,b)=>((6*s-5*b)%60+60)%60;
+function tenGod(d,s){const r=((Math.floor(s/2)-Math.floor(d/2))%5+5)%5,same=d%2===s%2;return[['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']][r][same?0:1]}
+function rel(a,b){if(a===b)return['비화',0];if((a+1)%5===b)return['상생',1];if((b+1)%5===a)return['상생',1];return['상극',-1]}
+function saju(o){
+ const off=o.utc,ms=Date.UTC(o.y,o.m-1,o.d,o.hh,o.mi)-off*36e5,jd=jdOf(ms),lam=sunLon(jd);
+ let Y=o.y;if(o.m<=2&&lam<315&&lam>=250)Y--;
+ const yi=((Y-4)%60+60)%60,ys=yi%10,yb=yi%12,mi=Math.floor(n360(lam-315)/30),mb=(mi+2)%12,ms_=((ys%5)*2+2+mi)%10;
+ let lt=ms+off*36e5,corr=0;if(o.solar&&!o.notime){lt=ms+o.lon*24e4+eot(ms)*6e4;corr=(lt-(ms+off*36e5))/6e4}
+ let dj=Math.floor(lt/864e5)+2440588,h=new Date(lt).getUTCHours()+new Date(lt).getUTCMinutes()/60;
+ let di=(dj+49)%60,hb=null,hs=null;
+ if(!o.notime){hb=Math.floor((h+1)/2)%12;let base=di;if(h>=23){if(o.zi==='next'){di=(di+1)%60;base=di}else base=(di+1)%60}hs=((base%10%5)*2+hb)%10}
+ const ds=di%10,db=di%12;
+ const P=[{k:'년주',s:ys,b:yb,w:[1,1]},{k:'월주',s:ms_,b:mb,w:[1,3]},{k:'일주',s:ds,b:db,w:[0,1.5]}];
+ if(hs!==null)P.push({k:'시주',s:hs,b:hb,w:[1,1]});
+ const cnt=[0,0,0,0,0],wt=[0,0,0,0,0];
+ for(const p of P){cnt[Math.floor(p.s/2)]++;cnt[BEL[p.b]]++;wt[Math.floor(p.s/2)]+=p.w[0];wt[BEL[p.b]]+=p.w[1]}
+ const de=Math.floor(ds/2),G={bi:de,in:(de+4)%5,sik:(de+1)%5,jae:(de+2)%5,gwan:(de+3)%5};
+ const tot=wt.reduce((a,b)=>a+b,0),sup=wt[G.bi]+wt[G.in],ratio=sup/tot,strong=ratio>=.5;
+ let yong;
+ if(strong){yong=wt[G.in]>wt[G.bi]?G.jae:(wt[G.gwan]>0?G.gwan:G.sik)}
+ else{const dr=[[G.gwan,wt[G.gwan]],[G.sik,wt[G.sik]],[G.jae,wt[G.jae]]].sort((a,b)=>b[1]-a[1]);yong=dr[0][0]===G.jae?G.bi:G.in}
+ let johu=null;if([5,6,7].includes(mb)&&cnt[4]===0)johu=4;if([11,0,1].includes(mb)&&cnt[1]===0)johu=1;
+ const forward=(ys%2===0)===(o.sex==='M');
+ const nT=n360(315+30*(mi+1)),pT=n360(315+30*mi);
+ const jn=findSun(nT,jd+n360(nT-lam)/360*365.2422),jp=findSun(pT,jd-n360(lam-pT)/360*365.2422);
+ const days=forward?jn-jd:jd-jp,start=days/3,m60=idx60(ms_,mb);
+ const dae=[];for(let k=1;k<=9;k++){const i=((m60+(forward?k:-k))%60+60)%60;dae.push({age:start+10*(k-1),i})}
+ const grp=b=>[0,4,8].includes(b)?0:[2,6,10].includes(b)?1:[5,9,1].includes(b)?2:3;
+ const sh=[];const brs=P.map(p=>p.b);
+ for(const[nm,tb]of[['도화',[9,3,6,0]],['역마',[2,8,11,5]],['화개',[4,10,1,7]]]){const hit=new Set();for(const base of[yb,db]){const t=tb[grp(base)];P.forEach(p=>{if(p.b===t)hit.add(p.k)})}if(hit.size)sh.push([nm,[...hit]])}
+ return{ms,jd,lam,P,ds,de,cnt,wt,tot,ratio,strong,yong,hee:(yong+4)%5,gi:(yong+3)%5,johu,forward,start,dae,sh,corr,Y,days}}
+const SIGNS=['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+function astro(o,sj){const jd=sj.jd,b={};for(const k of['su','mo','me','ve','ma','ju','sa']){const l=bodyLon(k,jd);b[k]={l,s:Math.floor(l/30),r:k!=='su'&&k!=='mo'&&n360(bodyLon(k,jd+1)-l+180)-180<0}}
+ const an=o.notime?null:angles(jd,o.lat,o.lon);return{b,an}}
+window.CORE={ST,BR,STK,BRK,EL,ELK,BEL,BMAIN,gz,gzk,tenGod,rel,saju,astro,koOffset,bodyLon,jdOf,n360,SIGNS,sunLon,moonLon};
+}
+</script>
+<script>
+{
+const C=window.CORE,{ST,EL,ELK,BEL,BMAIN,tenGod,rel,n360}=C;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J=(w,p)=>{const c=w.charCodeAt(w.length-1)-0xAC00,jo=c>=0&&c<11172?c%28:0;const[a,b]=p.split('/');if(p==='으로/로')return w+(jo===0||jo===8?'로':'으로');return w+(jo?a:b)};
+const cl=x=>Math.max(0,Math.min(1,x));
+const CITIES=[['서울',37.57,126.98],['부산',35.18,129.08],['대구',35.87,128.6],['인천',37.46,126.71],['광주',35.16,126.85],['대전',36.35,127.38],['울산',35.54,129.31],['세종',36.48,127.29],['수원',37.26,127.03],['춘천',37.88,127.73],['강릉',37.75,128.88],['청주',36.64,127.49],['전주',35.82,127.15],['목포',34.81,126.39],['포항',36.02,129.34],['창원',35.23,128.68],['안동',36.57,128.73],['제주',33.5,126.53],['평양',39.02,125.75],['기타 (위도·경도·시간대 직접 입력)',null,null]];
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const DM=[['곧게 뻗는 큰 나무','원칙이 분명하고 앞장서서 길을 내는'],['휘어도 꺾이지 않는 덩굴','부드럽지만 끝내 뻗어 나가는'],['주변을 데우는 한낮의 태양','밝고 숨김없이 열정을 드러내는'],['어둠을 밝히는 촛불','섬세하고 한곳에 깊이 몰입하는'],['흔들리지 않는 큰 산','묵직하게 믿음을 주는'],['무엇이든 길러 내는 밭','실속 있고 사람을 키워 내는'],['단련될수록 강해지는 강철','결단이 빠르고 의리가 깊은'],['정교하게 세공된 보석','기준이 높고 완성도를 끝까지 추구하는'],['모든 물길을 품는 바다','넓게 보고 흐름을 읽는'],['조용히 스며드는 빗물','직관이 깊고 조용히 스며드는']];
+const SK=['개척과 용기','안정과 감각','호기심과 말솜씨','보살핌과 정','당당한 자기표현','꼼꼼한 분석','조화와 균형 감각','깊은 집중과 집요함','자유로운 이상','책임감과 성취욕','독창적인 시선','넓은 공감과 상상력'];
+const ELM=[['성장, 기획, 교육','청록색과 초록','동쪽','봄','산책과 식물 가꾸기, 새로운 공부'],['표현, 열정, 드러냄','붉은색과 주황','남쪽','여름','햇볕 쬐기, 발표와 공연, 운동으로 땀 내기'],['신뢰, 중재, 안정','노란색과 흙빛','중앙','환절기','규칙적인 식사와 잠, 정리 정돈, 흙을 밟는 시간'],['결단, 정리, 원칙','흰색과 은색','서쪽','가을','버리고 정리하기, 악기·공예처럼 손을 다듬는 일'],['지혜, 유연함, 휴식','검정과 남색','북쪽','겨울','충분한 휴식과 수분, 명상, 물가 산책']];
+const JOBS=['교육, 기획, 출판, 상담, 환경','미디어, 디자인, 강연, 마케팅, 요리','부동산, 중개, 관리, 행정, 컨설팅','금융, 법, 공학, 의료, 정밀 기술','연구, 유통, 무역, 심리, 데이터'];
+const DOM={self:'나 자신과 독립',expr:'표현과 창작',money:'돈과 현실 기반',work:'일과 사회적 자리',learn:'배움과 내면 다지기',rel:'사람과 관계',home:'집과 가족',change:'변화와 이동'};
+const TGD={'비견':'self','겁재':'self','식신':'expr','상관':'expr','편재':'money','정재':'money','편관':'work','정관':'work','편인':'learn','정인':'learn'};
+const HD=['self','money','learn','home','expr','work','rel','change','learn','work','rel','learn'];
+const MAJ=[['새 출발과 자유','무모함과 망설임','change'],['의지와 실행력','흩어지는 재능','work'],['직관과 내면의 지혜','감춰진 진실','learn'],['풍요와 창조','의존과 정체','money'],['구조와 권위','경직과 통제욕','work'],['전통과 가르침','고정관념','learn'],['선택과 사랑','흔들리는 선택','rel'],['전진과 승리','방향 상실','change'],['부드러운 용기','자기 의심','self'],['성찰과 탐구','고립','learn'],['전환점과 행운','흐름의 지연','change'],['균형과 책임','불공정과 회피','work'],['관점의 전환','헛된 희생','learn'],['끝과 새로운 시작','변화에 대한 미련','change'],['조화와 중용','과잉과 불균형','self'],['집착과 욕망','속박에서 벗어남','money'],['급변과 각성','미뤄진 붕괴','change'],['희망과 치유','낙담','self'],['불안과 무의식','혼란이 걷힘','learn'],['성공과 기쁨','잠시의 그늘','expr'],['부활과 결단','자기비판과 미룸','change'],['완성과 통합','마지막 한 걸음','self']];
+const SUITS=[['일',1,'work'],['관계',4,'rel'],['생각',3,'learn'],['현실',2,'money']];
+const RANKS=[['새로운 씨앗','막힌 시작'],['선택과 균형','결정의 지연'],['첫 성과와 협력','어긋난 협력'],['안정과 휴식','정체'],['갈등과 상실','회복의 시작'],['회복과 나눔','과거에 대한 집착'],['시험과 버팀','지침'],['빠른 진행','지연과 제약'],['거의 다 온 성취','불안과 과로'],['정점과 마무리','과부하'],['새 소식과 배움','미숙함'],['행동과 돌진','성급함'],['성숙한 돌봄','감정 기복'],['통솔과 완숙','독선']];
+const DECK=[...MAJ.map((m,i)=>({u:m[0],r:m[1],d:m[2],e:[1,4,4,2,1,2,3,1,1,2,3,3,4,4,4,2,1,3,4,1,1,2][i]})),...SUITS.flatMap(s=>RANKS.map(r=>({u:`${s[0]}에서의 ${r[0]}`,r:`${s[0]}에서의 ${r[1]}`,d:s[2],e:s[1]})))];
+const S81G=new Set([1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,38,39,41,45,47,48,52,57,58,61,63,65,67,68,71,73,75,81]);
+const HI={};for(let i=0;i<HANJA.s.length;i+=3)HI[HANJA.s[i]]={st:HANJA.s.charCodeAt(i+1)-48,el:HANJA.s[i+2]==='_'?null:EL.indexOf(HANJA.s[i+2])};
+const hjEl=c=>{const h=HI[c];return h.el!=null?h.el:[0,0,1,1,2,2,3,3,4,4][(h.st+9)%10]};
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+let state={hj:['金','瑞','俊']},saved=false;
+try{const s=JSON.parse(localStorage.getItem('fate5')||'null');if(s&&s.f){for(const[k,v]of Object.entries(s.f)){const el=$(k);if(!el)continue;if(el.type==='checkbox'||el.type==='radio')el.checked=v;else el.value=v}state.hj=s.hj||state.hj;saved=true;if(!s.f.by&&s.f.bd){const[a,b,c]=s.f.bd.split('-');$('by').value=+a;$('bm').value=+b;$('bdd').value=+c}}}catch(e){}
+function syl(){return[...($('sung').value.trim()+$('ireum').value.trim())].filter(c=>/[가-힣]/.test(c))}
+const chipB=(i,ch)=>`<button type="button" class="chip${state.hj[i]===ch?' on':''}" data-i="${i}" data-c="${ch}" aria-pressed="${state.hj[i]===ch}">${ch}</button>`;
+function renderHJ(){const s=syl(),sl=[...$('sung').value.trim()].length;state.hj=s.map((c,i)=>state.hj[i]&&(HANJA.i[c]||'').includes(state.hj[i])?state.hj[i]:'');
+ $('hj').innerHTML='<p class="note" style="margin:0">이름의 힘을 시기별로 보려면 글자마다 한자를 고르세요.</p>'+s.map((c,i)=>{const cand=HANJA.i[c]||'',rest=cand.slice(12);
+ return`<div class="hjrow"><b>${esc(c)}</b> <span class="note">${i<sl?'성':'이름'}${state.hj[i]?' · '+state.hj[i]:''}</span><div class="chips">${[...cand.slice(0,12)].map(ch=>chipB(i,ch)).join('')}${rest?`<button type="button" class="chip more" data-more="${i}">+${rest.length}자</button>`:''}${cand?'':'<span class="note">등록된 한자가 없습니다</span>'}</div></div>`}).join('')}
+$('hj').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){const i=+b.dataset.more;b.outerHTML=[...(HANJA.i[syl()[i]]||'').slice(12)].map(ch=>chipB(i,ch)).join('');return}
+ const i=+b.dataset.i;state.hj[i]=state.hj[i]===b.dataset.c?'':b.dataset.c;renderHJ()});
+['sung','ireum'].forEach(id=>$(id).addEventListener('input',renderHJ));
+const syncCity=()=>{$('custom').hidden=+$('city').value!==CITIES.length-1};$('city').addEventListener('change',syncCity);syncCity();
+const klc=window.KLC?new window.KLC():null,pad=n=>String(n).padStart(2,'0');
+function toSolar(pre=''){const g=id=>$(pre+id),lunar=g('calL').checked,y=+g('by').value,m=+g('bm').value,d=+g('bdd').value,lp=g('leap').checked,cv=g('conv');g('leapW').hidden=!lunar;
+ let sy,sm,sd,ok=false,msg='';
+ if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d)||y<1900||y>2050){msg='1900년부터 2050년 사이의 날짜를 숫자로 넣어 주세요.'}
+ else if(lunar){if(!klc)msg='음력 변환을 불러오지 못했습니다.';else if(klc.setLunarDate(y,m,d,lp)){const r=klc.getSolarCalendar();[sy,sm,sd]=[r.year,r.month,r.day];ok=true;msg=`양력으로는 ${sy}년 ${sm}월 ${sd}일입니다.`}else msg=lp?`음력 ${y}년에는 ${m}월 윤달이 없거나, 그 달에 ${d}일이 없습니다.`:`음력 ${y}년 ${m}월에는 ${d}일이 없습니다.`}
+ else{const t=new Date(Date.UTC(y,m-1,d));if(t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d){[sy,sm,sd]=[y,m,d];ok=true;if(klc&&klc.setSolarDate(y,m,d)){const l=klc.getLunarCalendar();msg=`음력으로는 ${l.year}년 ${l.intercalation?'윤':''}${l.month}월 ${l.day}일입니다.`}}else msg=`${y}년 ${m}월에는 ${d}일이 없습니다.`}
+ cv.textContent=msg;cv.classList.toggle('err',!ok);cv.hidden=!msg;
+ if(ok)g('bd').value=`${sy}-${pad(sm)}-${pad(sd)}`;return ok}
+['calS','calL','by','bm','bdd','leap'].forEach(id=>$(id).addEventListener(id.startsWith('cal')||id==='leap'?'change':'input',()=>toSolar()));
+function readForm(){const[y,m,d]=$('bd').value.split('-').map(Number),nt=$('notime').checked,[hh,mi]=nt?[12,0]:($('bt').value||'12:00').split(':').map(Number);const ci=CITIES[+$('city').value];
+ const custom=ci[1]==null,lat=custom?parseFloat($('lat').value):ci[1],lon=custom?parseFloat($('lon').value):ci[2],utc=custom?parseFloat($('utc').value):C.koOffset(y,m,d);
+ return{y,m,d,hh,mi,notime:nt,lat:isFinite(lat)?lat:37.57,lon:isFinite(lon)?lon:126.98,utc:isFinite(utc)?utc:9,solar:$('solar').checked,zi:$('zi').value,sex:$('sexF').checked?'F':'M',sung:$('sung').value.trim(),ireum:$('ireum').value.trim(),city:ci[0],eum:$('eum').value}}
+const CHO_M=[0,0,1,1,1,1,4,4,4,3,3,2,3,3,3,0,1,4,2],CHO_H=CHO_M.map((v,i)=>[6,7,8,17].includes(i)?2:[11,18].includes(i)?4:v);
+const W2E=[1,2,0,4];// 불→火, 흙→土, 바람→木, 물→水
+const THEMES=[['추진력과 주도성','앞에 서서 판을 여는 힘','남이 정한 길을 따르기보다 스스로 방향을 정할 때 힘이 납니다.','앞에 나서기보다 받쳐 주는 자리에서 실력이 드러납니다.'],
+['표현과 창의','생각을 말과 작품으로 꺼내는 힘','머릿속 생각을 말, 글, 작품으로 꺼낼 때 운이 열립니다.','말보다 행동과 결과로 보여 주는 편입니다.'],
+['실속과 안정','현실을 단단히 쌓는 힘','돈과 시간을 차곡차곡 쌓는 감각이 좋아 오래 갈수록 강해집니다.','당장의 안정보다 의미와 가능성을 먼저 봅니다.'],
+['감성과 직관','보이지 않는 것을 읽는 힘','사람과 상황의 속뜻을 먼저 알아채고, 직감이 자주 맞습니다.','감정보다 사실과 논리로 판단하는 편입니다.'],
+['관계와 조화','사람을 잇고 맞추는 힘','사람 사이에서 균형을 잡고, 인연이 곧 기회가 됩니다.','넓은 관계보다 깊고 좁은 관계를 택합니다.'],
+['변화와 모험','낯선 곳으로 움직이는 힘','이동, 여행, 새 분야처럼 변화가 생길수록 활력이 붙습니다.','익숙한 자리를 지키며 깊이를 더하는 쪽이 맞습니다.']];
+function themeVals(o,sj,as){const de=sj.de;
+ const B=as.b,ks=Object.keys(B),ascS=as.an?Math.floor(as.an.asc/30):B.su.s,houseOf=l=>((Math.floor(l/30)-ascS+12)%12)+1;
+ const tot=sj.tot,G={bi:de,in:(de+4)%5,sik:(de+1)%5,jae:(de+2)%5,gwan:(de+3)%5},r=k=>sj.wt[G[k]]/tot;
+ const signs=[...ks.map(k=>B[k].s),...(as.an?[ascS]:[])],n=signs.length,el4=[0,1,2,3].map(e=>signs.filter(s=>s%4===e).length/n),md=[0,1,2].map(m=>signs.filter(s=>s%3===m).length/n);
+ const inH=h=>ks.filter(k=>houseOf(B[k].l)===h).length,has=nm=>sj.sh.some(x=>x[0]===nm);
+ const east=[cl((r('bi')+r('gwan')*.7)/.55),cl(r('sik')/.3+(has('화개')?.1:0)),cl((r('jae')+sj.cnt[2]/8*.5)/.4),cl((r('in')+sj.cnt[4]/8*.5)/.4),cl((o.sex==='M'?r('jae'):r('gwan'))/.3+(has('도화')?.25:0)),cl((has('역마')?.45:0)+r('sik')*.8+sj.cnt[0]/8*.3)];
+ const west=[cl(el4[0]*1.1+md[0]*.7+(B.ma.s%4===0?.1:0)),cl((el4[0]+el4[2])*.6+(inH(3)+inH(5))*.12+(B.me.s%4===2?.15:0)),cl(el4[1]*1.6+md[1]*.4),cl(el4[3]*1.6+(B.mo.s%4===3?.2:0)),cl(el4[2]*.7+inH(7)*.2+([1,6].includes(B.ve.s)?.25:0)+signs.filter(s=>s===6).length*.12),cl(md[2]*1.1+inH(9)*.15+(B.ju.s%3===2?.1:0))];
+ const th=THEMES.map((t,i)=>({i,t,v:(east[i]+west[i])/2,gap:Math.abs(east[i]-west[i])}));
+ return{B,ks,ascS,houseOf,tot,G,r,signs,n,el4,md,inH,has,east,west,th}}
+function compute(){
+ if(!toSolar())return false;const o=readForm();if(!o.y)return false;o.lunar=$('calL').checked?`음력 ${+$('by').value}. ${$('leap').checked?'윤':''}${+$('bm').value}. ${+$('bdd').value}.`:'';
+ const sj=C.saju(o),as=C.astro(o,sj),now=new Date(),age=(now-sj.ms)/(365.2425*864e5),thisY=now.getFullYear(),ds=sj.ds,de=sj.de,dm=DM[ds];
+ const{B,ks,ascS,houseOf,tot,G,r,signs,n,el4,md,inH,has,th}=themeVals(o,sj,as);
+ const srt=[...th].sort((a,b)=>b.v-a.v),top=srt.slice(0,2),low=srt[5],split=[...th].filter(x=>x!==top[0]&&x!==top[1]&&x!==low).sort((a,b)=>b.gap-a.gap)[0];
+ // name
+ const S=syl(),sl=Math.min([...o.sung].length,S.length),hj=state.hj,hasHJ=S.length>1&&hj.slice(0,S.length).every(Boolean),CH=o.eum==='h'?CHO_H:CHO_M;
+ const snd=S.map(c=>CH[Math.floor((c.charCodeAt(0)-0xAC00)/588)]),chain=snd.slice(1).map((e,i)=>rel(snd[i],e)[1]),flow=chain.reduce((a,b)=>a+b,0);
+ let gk=null,hel=[];if(hasHJ){const st=hj.slice(0,S.length).map(c=>HI[c].st),sN=st.slice(0,sl).reduce((a,b)=>a+b,0),nm=st.slice(sl),r81=x=>{while(x>81)x-=80;return x},won=nm.reduce((a,b)=>a+b,0);
+  gk=[won,sN+nm[0],nm.length>1?sN+nm[nm.length-1]:sN,sN+won].map(v=>S81G.has(r81(v)));hel=hj.slice(0,S.length).map(hjEl)}
+ const nameEls=[...snd,...hel],helpN=nameEls.filter(e=>e===sj.yong||e===sj.hee).length,giN=nameEls.filter(e=>e===sj.gi).length;
+ // combined element balance (born)
+ const vec=[0,1,2,3,4].map(e=>sj.cnt[e]);el4.forEach((v,i)=>vec[W2E[i]]+=v*n*.5);
+ const after=vec.map((v,e)=>v+nameEls.filter(x=>x===e).length*.5);
+ const lackE=vec.indexOf(Math.min(...vec)),fills=nameEls.includes(lackE)||nameEls.includes(sj.yong);
+ const fillLack=lackE!==sj.yong&&nameEls.includes(lackE),nameScore=Math.round(cl(.35+helpN*.12+(fillLack?.15:0)-giN*.1+flow*.08+(gk?gk.filter(Boolean).length*.06-.12:0))*100);
+ // tarot: same person, same day
+ const today=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`,rnd=seeded(o.sung+o.ireum+$('bd').value+$('bt').value+today),pk=[];
+ while(pk.length<3){const i=Math.floor(rnd()*78);if(!pk.some(p=>p.i===i))pk.push({i,rev:rnd()<.3})}
+ const tc=pk.map(p=>({...DECK[p.i],rev:p.rev})),kw=c=>c.rev?c.r:c.u;
+ // timing
+ let cur=-1;sj.dae.forEach((d,k)=>{if(age>=d.age)cur=k});
+ const dInfo=k=>{if(k<0||k>=sj.dae.length)return null;const d=sj.dae[k],i=d.i,ts=tenGod(ds,i%10),tb=tenGod(ds,BMAIN[i%12]),a=[Math.floor(i%10/2),BEL[i%12]];return{age:d.age,ts,tb,e:a[0],fit:a.includes(sj.yong)||a.includes(sj.hee)?1:a.includes(sj.gi)?-1:0}};
+ const year=Y=>{const i=((Y-4)%60+60)%60,a=[Math.floor(i%10/2),BEL[i%12]];return{Y,ts:tenGod(ds,i%10),tb:tenGod(ds,BMAIN[i%12]),e:a[0],fit:a.includes(sj.yong)||a.includes(sj.hee)?1:a.includes(sj.gi)?-1:0}};
+ const jd=ms=>C.jdOf(ms),nowMs=now.getTime(),nxt=nowMs+365.25*864e5;
+ const tj=houseOf(C.bodyLon('ju',jd(nowMs))),ts_=houseOf(C.bodyLon('sa',jd(nowMs))),tjN=houseOf(C.bodyLon('ju',jd(nxt))),tsN=houseOf(C.bodyLon('sa',jd(nxt)));
+ const vote=(list)=>{const c={};list.forEach(([d,w])=>c[d]=(c[d]||0)+w);return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+ const dNow=dInfo(cur),dNext=dInfo(cur+1),y0=year(thisY),y1=year(thisY+1);
+ const vNow=vote([...(dNow?[[TGD[dNow.ts],1.2]]:[]),[TGD[y0.ts],1],[TGD[y0.tb],.6],[HD[tj-1],.9],[HD[ts_-1],.7],[tc[1].d,.8]]);
+ const vNext=vote([...(dNext&&dNext.age-age<3?[[TGD[dNext.ts],1.1]]:dNow?[[TGD[dNow.ts],.6]]:[]),[TGD[y1.ts],1],[TGD[y1.tb],.6],[HD[tjN-1],.9],[HD[tsN-1],.7],[tc[2].d,.8]]);
+ const toneNow=(dNow?dNow.fit*.8:0)+y0.fit+(tc[1].rev?-.7:.7)+(HD[tj-1]===vNow[0][0]?.4:0)-(HD[ts_-1]===vNow[0][0]?.3:0);
+ const toneNext=(dNext&&dNext.age-age<3?dNext.fit*.8:dNow?dNow.fit*.5:0)+y1.fit+(tc[2].rev?-.7:.7)+(HD[tjN-1]===vNext[0][0]?.4:0);
+ const tone=t=>t>1?['순풍','밀어주는 힘이 커서 벌이기 좋은 때']:t<-.5?['조정','무리하게 넓히기보다 다듬고 지킬 때']:['다지기','기회와 숙제가 함께 오니 차분히 쌓을 때'];
+ const [tn,tnD]=tone(toneNow),[tx,txD]=tone(toneNext);
+ const outer=as.an?SK[ascS]:SK[B.su.s],core=SK[B.su.s],inner=SK[B.mo.s];
+ // ---- render
+ const COVER=[['#0f3b2e','#5fd3a0'],['#4a1611','#ff8a6e'],['#3a2a07','#f2c14e'],['#23272e','#dfe6ee'],['#0c1a3a','#8fb0ff']][sj.yong];
+ document.documentElement.style.setProperty('--cv',COVER[0]);document.querySelector('meta[name=theme-color]')?.setAttribute('content',COVER[0]);document.documentElement.style.setProperty('--ca',COVER[1]);
+ const nameBit=fills?`이름이 ${J(ELM[nameEls.includes(lackE)?lackE:sj.yong][0].split(', ')[0],'을/를')} 더해 균형을 잡아 주며`:`이름에서 ${ELM[sj.yong][0].split(', ')[0]}의 기운을 더 채워야 하며`;
+ const sentence=`${dm[0]}처럼 ${dm[1]} 사람으로, ${top[0].t[1]}과 ${J(top[1].t[1],'을/를')} 타고났고, ${nameBit}, ${vNow[0][0]===vNext[0][0]?`지금 무르익는 ${DOM[vNow[0][0]]}의 흐름을 1년 뒤까지 이어 간다.`:`지금은 ${DOM[vNow[0][0]]}의 시기를 지나 ${J(DOM[vNext[0][0]],'으로/로')} 나아간다.`}`;
+ $('hname').innerHTML=`${esc(o.sung+o.ireum)} 님은 <span>${dm[0]}</span>`;
+ $('sentence').textContent=sentence;
+ $('who').innerHTML=`${o.lunar?`<span>${o.lunar}</span>`:''}<span>${o.lunar?'양력 ':''}${o.y}. ${o.m}. ${o.d}. ${o.notime?'시각 모름':String(o.hh).padStart(2,'0')+':'+String(o.mi).padStart(2,'0')}</span><span>${esc(o.city)}</span><span>만 ${Math.floor(age)}세</span>`;
+ const tcls=t=>t==='순풍'?'t-up':t==='조정'?'t-dn':'t-mid';
+ $('chips3').innerHTML=`<span>가장 큰 힘 <b>${top[0].t[0]}</b></span><span>필요한 기운 <b>${ELM[sj.yong][0].split(', ')[0]}</b></span><span>지금의 흐름 <b>${tn}</b></span>`;
+ // radar
+ radarData=th;drawRadar();
+ // route
+ const kv=(e,h,t)=>`<div class="e${e}"><small>${h}</small><b>${t}</b></div>`;
+ const st=(dot,t,s,kvs,read,cur)=>`<div class="st${cur?' cur':''}"><div class="dot">${dot}</div><div class="card"><h3>${t}</h3><div class="sub">${s}</div><div class="kvs">${kvs.join('')}</div><p>${read}</p></div></div>`;
+ const pre=`겉으로는 ${J(outer,'이/가')} 먼저 보이고, 속에는 ${J(inner,'이/가')} 흐릅니다. 삶의 균형추는 ${ELM[sj.yong][0]}의 기운이고, 마음 깊은 곳의 주제는 ${kw(tc[0])}입니다.`;
+ const post=`이름은 타고난 결에 ${fills?`부족한 ${J(ELM[nameEls.includes(lackE)?lackE:sj.yong][0].split(', ')[0],'을/를')} 보태 줍니다`:'큰 보탬이 되지는 않아 생활 습관으로 균형을 채우는 편이 좋습니다'}. 부를 때 소리는 ${flow>0?'부드럽게 서로를 살려 줍니다':flow<0?'조금 부딪쳐 단단한 인상을 줍니다':'무난하게 이어집니다'}.`;
+ const nowR=`${tnD}입니다. 그다음 화두는 ${vNow[1]?DOM[vNow[1][0]]:'-'}이고, 마음에 비친 주제는 ${kw(tc[1])}입니다.`;
+ const nxtR=`${txD}입니다. ${dNext?`만 ${Math.round(dNext.age)}세 무렵 인생의 장이 바뀝니다. `:''}다가오는 주제는 ${kw(tc[2])}입니다.`;
+ $('track').innerHTML=st('先','선천','타고난 결',[kv(de,'핵심 기질',dm[0]),kv([1,2,0,4][B.su.s%4],'겉과 속',`${outer} / ${inner}`),kv([1,0,2,4,3,0][top[0].i],'가장 큰 힘',`${top[0].t[0]}, ${top[1].t[0]}`)],pre)
+  +st('後','후천','이름이 더하는 것',[kv(nameEls[0]??sj.yong,'이름의 기운',[...new Set(nameEls)].map(e=>ELM[e][0].split(', ')[0]).join(', ')),kv(snd[0]??0,'부르는 소리',flow>0?'서로 살리는 흐름':flow<0?'긴장 있는 흐름':'무난한 흐름'),kv(sj.yong,'균형 보완',`${fills?'채워 줌':'더 필요함'} · ${nameScore}점`)],post)
+  +st('今','현재',`${thisY}년 지금`,[kv(y0.e,'지금의 화두',DOM[vNow[0][0]]),kv(y0.e,'흐름',tn),kv(tc[1].e,'마음에 비친 주제',kw(tc[1]))],nowR,1)
+  +st('來','미래','1년 뒤와 그 너머',[kv(y1.e,'1년 뒤 화두',DOM[vNext[0][0]]),kv(y1.e,'흐름',tx),kv(dNext?dNext.e:y1.e,'다음 인생의 장',dNext?`만 ${Math.round(dNext.age)}세부터 ${DOM[TGD[dNext.ts]]}`:'-')],nxtR);
+ // nature
+ $('nature').innerHTML=`<h2>기질과 강점</h2><p class="lede"><b>${dm[0]}.</b> ${dm[1]} 사람입니다. 처음 만난 사람에게는 ${J(outer,'이/가')} 먼저 보이고, 가까워질수록 ${J(inner,'이/가')} 드러납니다.${core!==outer?` 삶의 중심에서 추구하는 것은 ${core}입니다.`:''}</p>
+ <div class="two"><div><p>가장 또렷한 힘은 <b>${top[0].t[0]}</b>입니다. ${top[0].t[2]}${top[0].gap<.25?' 여러 갈래의 신호가 한목소리로 가리키는, 흔들리지 않는 강점입니다.':''}</p><p>다음은 <b>${top[1].t[0]}</b>입니다. ${top[1].t[2]}</p>
+ <p>상대적으로 약한 쪽은 ${low.t[0]}입니다. ${low.t[3]}${split&&split.gap>.35?` 한편 ${J(split.t[0],'은/는')} 평소엔 잘 보이지 않다가 결정적인 순간에 튀어나오는 숨은 힘입니다.`:''}</p></div>
+ <div class="box">${srt.map(x=>`<div class="meter e${[1,0,2,4,3,0][x.i]}"><span>${x.t[0].split('과 ')[0]}</span><div class="b"><i style="width:${Math.round(x.v*100)}%"></i></div><span>${Math.round(x.v*100)}</span></div>`).join('')}<p class="note" style="margin:10px 0 0">여러 갈래의 신호가 함께 가리키는 정도(0~100)</p></div></div>`;
+ const mcS=as.an?Math.floor(as.an.mc/30):(ascS+9)%12,money=(r('jae')+r('sik'))>.25;
+ $('work').innerHTML=`<h2>일과 재물</h2><div class="two"><div><p>일에서는 ${J(SK[mcS],'이/가')} 사회적 얼굴이 됩니다. ${r('gwan')>.18?'조직과 규칙 안에서 인정받는 길이 잘 맞고, 책임이 클수록 성장합니다.':r('sik')>.18?'정해진 틀보다 재능을 드러내는 자유로운 일이 맞습니다.':'스스로 판단하고 움직일 수 있는 자리에서 힘이 납니다.'}</p>
+ <p>${money?'재물은 재능과 활동에서 흘러나오는 구조라 움직일수록 들어옵니다.':'재물은 한 번에 크게보다 꾸준히 쌓을 때 커집니다. 지출 관리가 곧 재테크입니다.'}${inH(2)+inH(8)>=2?' 돈과 공동 자원에 대한 감각이 예민해 투자와 관리 쪽에 재능이 있습니다.':''}</p></div>
+ <div class="box"><h3>잘 맞는 분야</h3><p style="margin:0">${JOBS[sj.yong]}${sj.hee!==sj.yong?`<br><span class="note">그리고 ${JOBS[sj.hee].split(', ').slice(0,3).join(', ')}</span>`:''}</p></div></div>`;
+ const descS=(ascS+6)%12,spouse=o.sex==='M'?r('jae'):r('gwan');
+ $('love').innerHTML=`<h2>관계</h2><div class="two"><div><p>사랑할 때는 ${J(SK[B.ve.s],'으로/로')} 마음을 표현합니다. 끌리는 상대는 ${J(SK[descS],'을/를')} 지닌 사람입니다.</p>
+ <p>${spouse>.2?'인연의 기운이 뚜렷해 관계가 삶의 큰 축이 됩니다.':spouse<.06?'인연이 늦게 무르익는 편이라 서두르지 않을수록 좋은 사람을 만납니다.':'인연은 자연스럽게 오고, 관계 속에서 자신을 더 잘 알게 됩니다.'}${has('도화')?' 사람을 끄는 매력을 타고나 주변에 사람이 모입니다.':''}${inH(7)?' 동반자나 파트너와 함께할 때 운이 커집니다.':''}</p></div>
+ <div class="box"><h3>관계를 지키는 한 가지</h3><p style="margin:0">${r('bi')>.3?'자기 주장이 강한 편이라, 부딪칠 때는 한 박자 늦게 말하는 것이 관계를 지킵니다.':'상대에게 맞추다 지치지 않도록, 자기 몫을 분명히 말하는 연습이 필요합니다.'}</p></div></div>`;
+ $('nm').innerHTML=`<h2>이름의 힘</h2><div class="two"><div><p>타고난 결에서 가장 필요한 기운은 <b>${ELM[sj.yong][0]}</b>입니다. ${helpN?`이름에는 이 기운을 돕는 요소가 ${helpN}가지 들어 있어 타고난 결을 받쳐 줍니다.`:fillLack?`이 기운은 이름에 없지만, 타고난 결에 드문 ${ELM[lackE][0].split(', ')[0]}의 기운을 이름이 채워 줍니다. 가장 필요한 기운은 생활 속에서 더해 주세요.`:'이름에는 이 기운이 거의 없어, 생활 속에서 채워 주는 것이 좋습니다.'}${giN?` 균형을 흔드는 요소도 ${giN}가지 있어, 별칭이나 직함처럼 다르게 불리는 이름을 함께 쓰면 좋습니다.`:''}</p>
+ <p>이름을 부를 때 소리는 ${flow>0?'서로 살려 주며 흘러 부드럽고 친근한 인상을 남깁니다':flow<0?'서로 부딪쳐 단단하고 또렷한 인상을 남깁니다':'고르게 이어져 차분한 인상을 남깁니다'}.</p></div>
+ <div class="box"><div class="score"><b>${nameScore}</b><span>/ 100점</span></div>${gk?`<div style="margin-top:12px">${['어린 시절','청년기','중년기','말년'].map((t,i)=>`<div class="meter"><span>${t}</span><span class="pill ${gk[i]?'t-up':'t-dn'}" style="justify-self:start">${gk[i]?'순탄':'고비'}</span><span></span></div>`).join('')}</div>`:`<p class="note" style="margin-top:10px">이름 한자를 고르면 시기별 힘까지 풀이합니다.</p>`}</div></div>`;
+ const RET=[29.5,59],JR=[12,24,36,48,60,72],chs=sj.dae.slice(0,8).map((d,k)=>{const x=dInfo(k),a0=Math.round(d.age);return{k,x,a0,a1:a0+9,t:x.fit>0?'순풍':x.fit<0?'조정':'다지기',ret:RET.filter(v=>v>=a0&&v<=a0+10),ju:JR.filter(v=>v>=a0&&v<=a0+9)}});
+ $('life').innerHTML=`<h2>인생의 장</h2><p>10년마다 삶의 주제가 바뀝니다. 굵은 테두리가 지금입니다.</p><div class="life">${chs.map(c=>`<div class="${tcls(c.t)}${c.k===cur?' now':''}" title="${c.a0}~${c.a1}세 ${c.t}"></div>`).join('')}</div><div class="ages">${chs.map(c=>`<span>${c.a0}세</span>`).join('')}</div>
+ <ul class="chap">${chs.map(c=>`<li class="${c.k===cur?'now':''}"><span class="a">${c.a0}~${c.a1}세</span><span>${DOM[TGD[c.x.ts]]}${TGD[c.x.tb]!==TGD[c.x.ts]?', '+DOM[TGD[c.x.tb]]:''}</span><span class="pill ${tcls(c.t)}">${c.t}</span>${c.ret.length||c.ju.length?`<small>${c.ret.length?`${Math.round(c.ret[0])}세 무렵 삶의 구조를 다시 세우는 시험기. `:''}${c.ju.length?`${c.ju.join('·')}세 확장의 해.`:''}</small>`:''}</li>`).join('')}</ul>`;
+ const y2=year(thisY+2),v2=vote([[TGD[y2.ts],1],[TGD[y2.tb],.6]]),t2=tone(y2.fit*1.2);
+ const yc=(Y,v,t,txt)=>`<div class="yr${Y===thisY?' now':''}"><div class="y">${Y}</div><p><span class="pill ${tcls(t[0])}">${t[0]}</span></p><p><b>${DOM[v[0][0]]}</b></p><p class="note">${txt}</p></div>`;
+ $('now').innerHTML=`<h2>지금과 앞으로</h2><p>지금의 화두는 <b>${DOM[vNow[0][0]]}</b>입니다. ${nowR}</p><p>1년 뒤에는 ${J(DOM[vNext[0][0]],'이/가')} 중심으로 떠오릅니다. ${nxtR}</p>
+ <div class="years">${yc(thisY,vNow,[tn,tnD],tnD)}${yc(thisY+1,vNext,[tx,txD],txD)}${yc(thisY+2,v2,t2,t2[1])}</div>`;
+ const need=[sj.yong,...(lackE!==sj.yong?[lackE]:[])];
+ $('tips').innerHTML=`<h2>균형을 맞추는 법</h2><div class="sw">${need.map(e=>`<div class="swc e${e}"><small>${e===sj.yong?'가장 필요한 기운':'타고난 결에 드문 기운'}</small><h3 style="margin-top:4px">${ELM[e][0]}</h3><div class="dots"><i></i><i style="opacity:.6"></i><i style="opacity:.3"></i></div><p style="margin:0">색 ${ELM[e][1]} · 방향 ${ELM[e][2]} · 계절 ${ELM[e][3]}</p><p style="margin:6px 0 0">${ELM[e][4]}</p></div>`).join('')}</div><p style="margin-top:16px">반대로 ${ELM[sj.gi][0].split(', ')[0]}의 기운이 지나치면 균형이 흔들립니다. 그 기운이 강해지는 ${ELM[sj.gi][3]}에는 속도를 조금 늦추세요.</p>`;
+ curA={o,sj,as,th,nameEls,name:o.sung+o.ireum};renderMatch();
+ try{localStorage.setItem('fate5',JSON.stringify({f:Object.fromEntries(['sung','ireum','calS','calL','by','bm','bdd','leap','bd','bt','notime','city','lat','lon','utc','solar','zi','eum','sexM','sexF'].map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value])),hj:state.hj}))}catch(e){}
+}
+let radarData=null;
+const RL=['추진력','표현','실속','감성','관계','변화'];
+function drawRadar(){const el=$('radar');if(!radarData)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const cx=W/2,cy=H/2+4,R=Math.min(W*.34,H*.38),ca=getComputedStyle(document.documentElement).getPropertyValue('--ca').trim();
+ const pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]};
+ let s='';for(const k of[.25,.5,.75,1])s+=`<polygon points="${[0,1,2,3,4,5].map(i=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,${k===1?.35:.14})"/>`;
+ for(let i=0;i<6;i++){const p=pt(i,1);s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="rgba(255,255,255,.14)"/>`}
+ const vs=radarData.map(x=>Math.max(.08,x.v));
+ s+=`<g class="shape"><polygon points="${vs.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="${ca}" fill-opacity=".28" stroke="${ca}" stroke-width="2.5" stroke-linejoin="round"/>${vs.map((v,i)=>{const p=pt(i,v);return`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${ca}"/>`}).join('')}</g>`;
+ radarData.forEach((x,i)=>{const p=pt(i,1.17),anc=Math.abs(p[0]-cx)<8?'middle':p[0]>cx?'start':'end';s+=`<text x="${p[0]}" y="${p[1]}" text-anchor="${anc}" dominant-baseline="middle" font-size="14" font-weight="600">${RL[i]}<tspan fill="${ca}" dx="6">${Math.round(x.v*100)}</tspan></text>`});
+ el.innerHTML=`<svg aria-hidden="true">${s}</svg>`}
+const roR=new ResizeObserver(drawRadar);roR.observe($('radar'));
+const dlg=$('dlg');
+const openF=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('openForm').addEventListener('click',openF);
+$('closeForm').addEventListener('click',()=>dlg.close());
+$('f').addEventListener('submit',e=>{e.preventDefault();if(compute()===false){$('by').focus();return}$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();window.scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sentence').textContent);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사하지 못했습니다'}setTimeout(()=>$('copy').textContent='문장 복사',1600)});
+$('notime').addEventListener('change',()=>{$('bt').disabled=$('notime').checked});$('bt').disabled=$('notime').checked;
+const trk=$('track'),step=d=>{const c=trk.querySelector('.st');if(c)trk.scrollBy({left:d*(c.offsetWidth+12),behavior:'smooth'})};
+$('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});trk.tabIndex=0;
+const links=[...document.querySelectorAll('#idx a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+// ---- 궁합
+let curA=null;
+const HAPB=(a,b)=>(a+b)%12===1,CHUNG=(a,b)=>(a-b+12)%12===6,SAMB=(a,b)=>a!==b&&a%4===b%4,WONJ=(a,b)=>[[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const brRel=(a,b)=>HAPB(a,b)?'hap':SAMB(a,b)?'sam':CHUNG(a,b)?'chung':WONJ(a,b)?'won':a===b?'same':'';
+const elH=(s1,s2)=>{const a=s1%4,b=s2%4;return a===b?1:(a+b===2||a+b===4)&&a!==b&&(a%2===b%2)?.8:.35};
+const sep=(l1,l2)=>{let d=Math.abs(n360(l1-l2));return d>180?360-d:d};
+const asp=(l1,l2)=>{const d=sep(l1,l2);return d<=8?'conj':Math.abs(d-120)<=7?'trine':Math.abs(d-60)<=5?'sext':Math.abs(d-180)<=8?'opp':Math.abs(d-90)<=7?'sq':''};
+const yFit=(sj,Y)=>{const i=((Y-4)%60+60)%60,a=[Math.floor(i%10/2),BEL[i%12]];return a.includes(sj.yong)||a.includes(sj.hee)?1:a.includes(sj.gi)?-1:0};
+function partnerOf(){const g=id=>$('p'+id);if(!toSolar('p'))return null;const[y,m,d]=g('bd').value.split('-').map(Number),nt=g('notime').checked,[hh,mi]=nt?[12,0]:(g('bt').value||'12:00').split(':').map(Number),ci=CITIES[+g('city').value]||CITIES[0];
+ const o={y,m,d,hh,mi,notime:nt,lat:ci[1]??37.57,lon:ci[2]??126.98,utc:C.koOffset(y,m,d),solar:$('solar').checked,zi:$('zi').value,sex:g('sexF').checked?'F':'M',sung:g('sung').value.trim(),ireum:g('ireum').value.trim(),eum:$('eum').value};
+ const sj=C.saju(o),as=C.astro(o,sj),T=themeVals(o,sj,as),CH=o.eum==='h'?CHO_H:CHO_M;
+ const nameEls=[...(o.sung+o.ireum)].filter(c=>/[가-힣]/.test(c)).map(c=>CH[Math.floor((c.charCodeAt(0)-0xAC00)/588)]);
+ return{o,sj,as,th:T.th,nameEls,name:o.sung+o.ireum}}
+function renderMatch(){const A=curA,P=partnerOf();if(!A||!P){$('mbody').innerHTML='<p class="note">상대의 날짜를 확인해 주세요.</p>';return}
+ const a=A.sj,b=P.sj,AB=A.as.b,BB=P.as.b,an=esc(A.name),bn=esc(P.name);
+ const dsA=a.ds,dsB=b.ds,stemHap=Math.abs(dsA-dsB)===5,de=[a.de,b.de],dbA=a.P[2].b,dbB=b.P[2].b,ybA=a.P[0].b,ybB=b.P[0].b,dR=brRel(dbA,dbB),yR=brRel(ybA,ybB);
+ const eRel=de[0]===de[1]?'same':(de[0]+1)%5===de[1]?'aToB':(de[1]+1)%5===de[0]?'bToA':(de[0]+2)%5===de[1]?'aCtl':'bCtl';
+ const pt={conj:1,trine:1,sext:.7,opp:.6,sq:.4,'':0},cf={conj:.8,trine:1,sext:.7,opp:-.2,sq:-.5,'':0};
+ const vm=(pt[asp(AB.ve.l,BB.ma.l)]+pt[asp(BB.ve.l,AB.ma.l)])/2,sm=(cf[asp(AB.su.l,BB.mo.l)]+cf[asp(BB.su.l,AB.mo.l)])/2;
+ const dh=a.sh.some(x=>x[0]==='도화')||b.sh.some(x=>x[0]==='도화');
+ const brScore={hap:.18,sam:.12,same:.05,chung:-.2,won:-.15,'':0};
+ const tA=A.th.map(x=>x.v),tB=P.th.map(x=>x.v),simI=i=>1-Math.abs(tA[i]-tB[i]);
+ const cA=cl((b.cnt[a.yong]+b.cnt[a.hee]*.5)/3),cB=cl((a.cnt[b.yong]+a.cnt[b.hee]*.5)/3),nmH=(P.nameEls.filter(e=>e===a.yong).length+A.nameEls.filter(e=>e===b.yong).length);
+ const dims=[
+  ['끌림','처음 서로를 당기는 힘',cl(.3+(stemHap?.3:0)+(dR==='hap'?.12:0)+vm*.22+(dh?.08:0)+(asp(AB.su.l,BB.su.l)==='opp'?.06:0))],
+  ['편안함','함께 있을 때의 마음',cl(.35+elH(AB.mo.s,BB.mo.s)*.22+sm*.12+brScore[dR]+(eRel==='aToB'||eRel==='bToA'?.1:eRel==='same'?.05:-.05))],
+  ['소통','생각과 말이 통하는 정도',cl(.25+elH(AB.me.s,BB.me.s)*.3+simI(1)*.15+elH(AB.su.s,BB.su.s)*.15+(asp(AB.me.l,BB.me.l)?.08:0))],
+  ['생활','돈, 시간, 생활 방식의 결',cl(.35+brScore[yR]*.8+simI(2)*.2+simI(5)*.1+(asp(AB.sa.l,BB.su.l)==='trine'||asp(BB.sa.l,AB.su.l)==='trine'?.08:0))],
+  ['서로 채워 줌','부족한 것을 메워 주는 힘',cl((cA+cB)/2*.65+Math.min(nmH,3)*.05+(eRel==='aToB'||eRel==='bToA'?.12:0)+(a.yong===b.yong?-.05:.05))]];
+ const total=Math.round(dims.reduce((s,d,i)=>s+d[2]*[1.1,1.2,1,1,1.1][i],0)/5.4*100);
+ const sd=[...dims].sort((x,y)=>y[2]-x[2]),best=sd[0],worst=sd[4];
+ const TYPE=stemHap?['서로를 끌어당기는 인연','처음 만난 순간부터 낯설지 않은']:eRel==='aToB'?[`${an} 님이 ${bn} 님을 북돋는 관계`,'한쪽이 다른 쪽을 키워 주는']:eRel==='bToA'?[`${bn} 님이 ${an} 님을 북돋는 관계`,'한쪽이 다른 쪽을 키워 주는']:eRel==='same'?['친구 같은 동반자','나란히 걷는']:['서로를 단련시키는 관계','부딪치며 함께 단단해지는'];
+ const DP={'끌림':['서로를 강하게 끌어당기고','설렘보다 신뢰로 천천히 가까워지는 사이다'],'편안함':['함께 있으면 마음이 놓이고','편안해지기까지 시간이 걸리지만 그만큼 깊어지는 사이다'],'소통':['말이 잘 통하고','생각을 전하는 방식의 차이를 대화로 다듬을 때 더 단단해진다'],'생활':['생활의 결이 잘 맞고','돈과 시간을 쓰는 방식을 미리 맞춰 둘 때 더 단단해진다'],'서로 채워 줌':['서로의 빈 곳을 채워 주며','필요한 것이 닮아 같은 것을 함께 채워 갈 때 더 단단해진다']};
+ const sentence=`두 사람은 ${TYPE[1]} ${TYPE[0].includes('님')?'관계로':J(TYPE[0],'으로/로')}, ${DP[best[0]][0]}, ${worst[2]<.45?DP[worst[0]][1]:'시간이 갈수록 함께 커 가는 사이다'}.`;
+ const brTxt={hap:'타고난 생활 리듬이 맞물려 함께 있을 때 자연스럽습니다.',sam:'같은 방향을 바라보는 결이라 목표를 함께 세우기 좋습니다.',chung:'생활 리듬이 정반대라 부딪치기 쉽지만, 그만큼 서로에게 자극이 됩니다.',won:'사소한 서운함이 쌓이기 쉬우니 그날 마음은 그날 풀어 주세요.',same:'생활 습관이 비슷해 편하지만, 같은 약점도 함께 가집니다.','':'생활 리듬은 무난하게 어울립니다.'};
+ const strong=[];if(stemHap)strong.push('만나면 서로에게 자연스럽게 끌리는 인연의 끈이 있습니다.');if(dR==='hap'||dR==='sam')strong.push(brTxt[dR]);if(vm>=.7)strong.push('이성적인 끌림이 뚜렷해 관계에 생기가 돕니다.');if(sm>=.7)strong.push('한 사람의 바람과 다른 사람의 마음이 잘 맞물려 정서적으로 든든합니다.');if(cA>.5)strong.push(`${bn} 님은 ${an} 님에게 가장 필요한 ${ELM[a.yong][0].split(', ')[0]}의 기운을 줍니다.`);if(cB>.5)strong.push(`${an} 님은 ${bn} 님에게 필요한 ${ELM[b.yong][0].split(', ')[0]}의 기운을 줍니다.`);
+ if(!strong.length)strong.push(`${best[0]}에서 가장 잘 맞습니다. ${J(best[1],'이/가')} 두 사람의 기반입니다.`);
+ const care=[];if(dR==='chung'||dR==='won')care.push(brTxt[dR]);if(yR==='chung')care.push('가치관과 집안 문화의 차이가 드러날 수 있어, 큰 결정은 충분히 이야기한 뒤 내리세요.');if(sm<0)care.push('기분이 엇갈리는 날이 있으니, 상대의 감정을 고치려 하기보다 먼저 들어 주세요.');if(eRel==='aCtl'||eRel==='bCtl')care.push(`${eRel==='aCtl'?an:bn} 님의 말이 상대에게는 생각보다 세게 닿을 수 있습니다.`);if(worst[2]<.45)care.push(`${worst[0]}이 상대적으로 약합니다. ${worst[0]==='소통'?'결론보다 과정을 나누는 대화가 도움이 됩니다.':worst[0]==='생활'?'돈과 시간에 관한 규칙을 미리 정해 두면 다툼이 줄어듭니다.':worst[0]==='끌림'?'함께하는 새로운 경험이 설렘을 키웁니다.':worst[0]==='편안함'?'각자의 혼자 있는 시간을 존중해 주세요.':'서로에게 바라는 것을 구체적으로 말해 주세요.'}`);
+ if(!care.length)care.push('큰 걸림돌은 보이지 않습니다. 익숙함에 기대 표현을 줄이지 않는 것만 기억하세요.');
+ const now=new Date(),Y0=now.getFullYear(),yrs=[0,1,2,3,4].map(k=>{const Y=Y0+k,f=yFit(a,Y)+yFit(b,Y);return{Y,f}});
+ const goodY=yrs.filter(y=>y.f>=2).map(y=>y.Y),okY=yrs.filter(y=>y.f===1).map(y=>y.Y);
+ const rnd=seeded(A.name+P.name+A.o.y+A.o.m+A.o.d+P.o.y+P.o.m+P.o.d+`${Y0}-${now.getMonth()}-${now.getDate()}`),card=DECK[Math.floor(rnd()*78)],rev=rnd()<.3;
+ const colA=getComputedStyle(document.documentElement).getPropertyValue('--cv').trim(),colB=['#2f9e6e','#d9473a','#c99512','#7d8794','#3d64c4'][b.yong===a.yong?(b.yong+2)%5:b.yong];
+ matchRadar={A:tA,B:tB,colA,colB};
+ $('mbody').innerHTML=`<div class="mtop"><div><div class="mnames"><span class="sw2" style="background:${colA}"></span>${an} <span class="note">${J(A.name,'과/와').slice(-1)}</span> <span class="sw2" style="background:${colB}"></span>${bn}</div>
+ <div class="score"><b>${total}</b><span>/ 100점</span></div><p class="mdef">${sentence}</p>
+ <div>${dims.map(d=>`<div class="meter" style="--e:${colA}"><span>${d[0]}</span><div class="b"><i style="width:${Math.round(d[2]*100)}%"></i></div><span>${Math.round(d[2]*100)}</span></div>`).join('')}</div></div>
+ <div><div class="radar mr" id="mradar" role="img" aria-label="두 사람의 기질 비교"></div><p class="note" style="text-align:center">두 사람의 기질 지도를 겹쳐 본 모습</p></div></div>
+ <div class="two" style="margin-top:28px"><div><h3>잘 맞는 점</h3><ul>${strong.map(t=>`<li>${t}</li>`).join('')}</ul><h3 style="margin-top:16px">조심할 점</h3><ul>${care.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div><h3>닮은 점과 다른 점</h3><p>${(()=>{const d=A.th.map((x,i)=>({t:x.t[0],d:tA[i]-tB[i]})),same=d.filter(x=>Math.abs(x.d)<.15).map(x=>x.t),diff=[...d].sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];return`${same.length?`${same.join(', ')}에서 결이 닮았습니다. `:''}가장 다른 부분은 ${J(diff.t,'으로/로')}, ${diff.d>0?an:bn} 님 쪽이 더 강합니다. 이 차이가 서로에게 없는 것을 보여 주는 창이 됩니다.`})()}</p>
+ <h3 style="margin-top:16px">함께하기 좋은 해</h3><div class="ychips">${yrs.map(y=>`<span class="pill ${y.f>=2?'t-up':y.f<=-1?'t-dn':'t-mid'}">${y.Y} ${y.f>=2?'순풍':y.f<=-1?'조정':'다지기'}</span>`).join('')}</div>
+ <p style="margin-top:10px">${goodY.length?`${goodY.join('년, ')}년은 두 사람의 흐름이 함께 열려 이사, 결혼, 새 시작처럼 큰일을 하기 좋습니다.`:okY.length?`${okY.join('년, ')}년은 한 사람의 흐름이 열려 있어, 그 사람이 앞장서고 다른 사람이 받쳐 주면 좋습니다.`:'앞으로 몇 해는 큰 결정보다 관계를 다지는 데 힘을 쓰면 좋습니다.'}</p>
+ <p>지금 두 사람에게 비친 주제는 <b>${rev?card.r:card.u}</b>입니다.</p></div></div>`;
+ drawMR();roM.disconnect();roM.observe($('mradar'));
+ try{localStorage.setItem('fate5p',JSON.stringify(Object.fromEntries(PIDS.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value]))))}catch(e){}
+}
+let matchRadar=null;
+function drawMR(){const el=$('mradar');if(!el||!matchRadar)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const cx=W/2,cy=H/2+4,R=Math.min(W*.33,H*.37),pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]};
+ let s='';for(const k of[.5,1])s+=`<polygon points="${[0,1,2,3,4,5].map(i=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="${k===1?1.5:1}"/>`;
+ for(const[v,c]of[[matchRadar.A,matchRadar.colA],[matchRadar.B,matchRadar.colB]])s+=`<polygon points="${v.map((x,i)=>pt(i,Math.max(.08,x)).join(',')).join(' ')}" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ RL.forEach((t,i)=>{const p=pt(i,1.18),anc=Math.abs(p[0]-cx)<8?'middle':p[0]>cx?'start':'end';s+=`<text x="${p[0]}" y="${p[1]}" text-anchor="${anc}" dominant-baseline="middle" font-size="14" font-weight="600" fill="var(--ink)">${t}</text>`});
+ el.innerHTML=`<svg aria-hidden="true">${s}</svg>`}
+const roM=new ResizeObserver(drawMR);
+const PIDS=['psung','pireum','psexM','psexF','pcalS','pcalL','pby','pbm','pbdd','pleap','pbt','pnotime','pcity'];
+$('pcity').innerHTML=CITIES.slice(0,-1).map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('pcity').value='1';let pSaved=false;try{const s=JSON.parse(localStorage.getItem('fate5p')||'null');if(s){for(const[k,v]of Object.entries(s)){const el=$(k);if(!el)continue;if(el.type==='checkbox'||el.type==='radio')el.checked=v;else el.value=v}pSaved=true}}catch(e){}
+['pcalS','pcalL','pby','pbm','pbdd','pleap'].forEach(id=>$(id).addEventListener(id.includes('cal')||id==='pleap'?'change':'input',()=>toSolar('p')));
+$('pnotime').addEventListener('change',()=>{$('pbt').disabled=$('pnotime').checked});$('pbt').disabled=$('pnotime').checked;
+const dlg2=$('dlg2'),openP=()=>{try{dlg2.showModal()}catch(e){dlg2.setAttribute('open','')}};
+$('openMatch').addEventListener('click',()=>{$('match').scrollIntoView({behavior:'smooth'});openP()});
+$('editP').addEventListener('click',openP);$('closeP').addEventListener('click',()=>dlg2.close());
+$('fp').addEventListener('submit',e=>{e.preventDefault();if(!toSolar('p')){$('pby').focus();return}pSaved=true;$('mSample').hidden=true;renderMatch();dlg2.close();$('match').scrollIntoView({behavior:'smooth'})});
+
+renderHJ();compute();
+if(saved){$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기'}
+if(pSaved)$('mSample').hidden=true;
+}
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
