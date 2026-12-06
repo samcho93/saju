@@ -42,6 +42,12 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
+      - name: 권한 확인 (정확한 알람 권한이 빠졌는지)
+        run: |
+          M=$(find android/app/build/intermediates -name AndroidManifest.xml -path '*merged_manifest*debug*' | head -1)
+          echo "$M"; grep -o 'uses-permission[^>]*name="[^"]*"' "$M" | sed 's/.*name=//'
+          if grep -q 'SCHEDULE_EXACT_ALARM' "$M"; then echo "SCHEDULE_EXACT_ALARM이 남아 있습니다"; exit 1; fi
+
       - name: 테스트용 APK 올리기
         uses: actions/upload-artifact@v4
         with:

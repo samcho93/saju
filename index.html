@@ -393,6 +393,7 @@ input:focus,select:focus{border-color:var(--brand);outline:0}
  dialog::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 0}}
 @media(min-width:900px){body{padding-bottom:0}.tabbar{top:0;bottom:auto;left:auto;right:max(5vw,16px);border:0;background:transparent;padding:env(safe-area-inset-top,0px) 56px 0 0}.tabbar .in{height:56px;display:flex;gap:4px}
  .tabbar a{flex-direction:row;font-size:15px;padding:0 14px;border-radius:10px;gap:6px}.tabbar a:hover{background:var(--tone)}.tabbar svg{width:20px;height:20px}}
+.hfoot{margin:22px 0 0;text-align:center;font-size:13px}.hfoot a{color:var(--mute)}
 .ncard{margin-top:12px;border-radius:22px;padding:16px 18px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center}
 .ncard b{display:block;font-size:16px}.ncard small{display:block;color:var(--mute);font-size:13px;line-height:1.45;margin-top:2px}
 .ncard select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
@@ -430,6 +431,7 @@ html.native input,html.native textarea{-webkit-user-select:text;user-select:text
    <select id="nHour" aria-label="알림 시각"><option value="6">오전 6시</option><option value="7">오전 7시</option><option value="8">오전 8시</option><option value="9">오전 9시</option><option value="10">오전 10시</option><option value="12">낮 12시</option><option value="21">밤 9시</option></select>
    <label class="sw3"><input type="checkbox" id="nOn" role="switch" aria-label="매일 운세 알림"><span></span></label>
   </section>
+  <p class="hfoot"><a href="https://samcho93.github.io/saju/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
  </div></div>
 </div>
 <div id="vJeom" class="jeom" hidden>
@@ -2386,7 +2388,7 @@ async function scheduleNoti(){const LN=PL.LocalNotifications;if(!NATIVE||!LN||!c
  try{const p=await LN.getPending();if(p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
   if(!c.on)return;const now=new Date(),list=[];
   for(let k=0;k<14;k++){const f=dayFortune(curA,k),at=new Date(f.d.getFullYear(),f.d.getMonth(),f.d.getDate(),c.h,0,0);if(at<=now)continue;
-   list.push({id:1000+k,title:`오늘의 운세 ${f.total}점`,body:f.line,schedule:{at,allowWhileIdle:true},smallIcon:'ic_stat_seal',iconColor:'#e5412d'})}
+   list.push({id:1000+k,title:`오늘의 운세 ${f.total}점`,body:f.line,schedule:{at,allowWhileIdle:true},isExactNotification:false,smallIcon:'ic_stat_seal',iconColor:'#e5412d'})}
   if(list.length)await LN.schedule({notifications:list})}catch(e){}}
 function notiUI(){const c=notiCfg();$('nOn').checked=c.on;$('nHour').value=String(c.h);$('nHour').disabled=!c.on;$('nState').textContent=c.on?`매일 ${c.h < 12 ? '오전' : '오후'} ${c.h % 12 || 12}시에 오늘의 점수와 한 줄 풀이를 알려 드려요`:'오늘의 점수와 한 줄 풀이를 아침마다 알려 드려요'}
 async function nativeInit(){if(!NATIVE)return;document.documentElement.classList.add('native');$('hNoti').hidden=false;notiUI();

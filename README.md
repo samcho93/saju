@@ -52,6 +52,8 @@ npm run android      # Android Studio 열기
 | `fonts/` | Pretendard 글꼴 (SIL Open Font License, `Pretendard-OFL.txt`) |
 | `android/`, `ios/` | 네이티브 앱 프로젝트 (Capacitor) |
 | `assets/` | 앱 아이콘·시작 화면 원본 (`npx capacitor-assets generate`) |
+| `privacy.html` | 개인정보처리방침 (https://samcho93.github.io/saju/privacy.html) |
+| `store/` | Google Play 등록 자료: 그래픽, 스크린샷, 설명 문구, 앱 콘텐츠 답변 |
 
 ## 계산 근거
 
