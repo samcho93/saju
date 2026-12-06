@@ -31,7 +31,7 @@ npm install          # Node 24 이상
 npm run sync         # index.html 등을 www/로 모으고 android·ios 프로젝트에 복사
 npm run android      # Android Studio 열기
 ```
-앱 ID는 `io.github.samcho93.saju`입니다(`capacitor.config.json`). 스토어에 처음 올리기 전에만 바꿀 수 있습니다.
+Android 앱 ID는 `com.samdori.saju`입니다(`android/app/build.gradle`, `capacitor.config.json`). iOS 번들 ID는 Xcode의 Signing & Capabilities에서 정합니다. 스토어에 처음 올리기 전에만 바꿀 수 있습니다.
 
 ## 홈 화면에 추가하기
 

@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "io.github.samcho93.saju"
+    namespace = "com.samdori.saju"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.samcho93.saju"
+        applicationId "com.samdori.saju"
         minSdkVersion rootProject.ext.minSdkVersion
         // CI에서 빌드 번호로 자동 증가 (스토어 업로드마다 커져야 함)
         versionCode((System.getenv("VERSION_CODE") ?: "1").toInteger())

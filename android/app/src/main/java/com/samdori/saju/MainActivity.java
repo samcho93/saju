@@ -1,4 +1,4 @@
-package io.github.samcho93.saju;
+package com.samdori.saju;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
