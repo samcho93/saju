@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>다섯 갈래 운명 지도</title>
-<meta name="theme-color" content="#0f3b2e">
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
 <meta name="description" content="오늘의 운세와 띠별·신년 운세, 산가지 점, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -12,17 +13,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="운명 지도">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday and personal: a reading handed to one person, calm and exact
-   IDEA a personal almanac whose cover takes the colour of the one energy this person needs most
-   PICTURE a six-axis temperament map drawn large on the cover, then a four-station route from birth to the year ahead
-   COLOUR cover = deep shade of the person's needed element with its bright twin as accent; paper white / night ink inside; 오방색 for marks
-   TYPE Nanum Myeongjo 800 display + IBM Plex Sans KR text
-   LAYOUT laptop: cover split sentence | map, route across, reading with side index; phone: cover stacked, route as swipe cards, index as a scroll row */
+/* VOICE everyday app: a fortune app people open daily, quick and friendly
+   IDEA a shipped mobile app: app bar, cards on a grey canvas, bottom tab bar, red seal brand
+   PICTURE today's score card in the person's own colour; the bamboo tube stage; the temperament map
+   COLOUR grey canvas, white cards, ink, seal red #e5412d brand, the person's element colour for hero cards
+   TYPE Pretendard throughout; Nanum Myeongjo only for hanja
+   LAYOUT phone: stacked cards, tabs at the bottom; laptop: centred 760px column, tabs in the app bar */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171c,#ecebe6);--mute:light-dark(#5b5d64,#a2a4aa);--line:light-dark(#e3e2dd,#2b2d33);--soft:light-dark(#f6f5f1,#1a1b1f);
 --wood:light-dark(#1f7a57,#4fb88d);--fire:light-dark(#c4372a,#ef6a5b);--earth:light-dark(#a87a0c,#e3b43a);--metal:light-dark(#68717c,#b9c0c9);--water:light-dark(#1d3a78,#7a9be0);
 --cv:#0f3b2e;--ca:#5fd3a0}
@@ -31,8 +34,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.serif{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+h1,h2,h3,.serif{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.2}
 h2{font-size:clamp(24px,3vw,30px);margin:0 0 12px}
 h3{font-size:18px;margin:0 0 6px}
 p{margin:0 0 12px}
@@ -42,11 +45,11 @@ p{margin:0 0 12px}
 button{font:inherit;font-weight:600;min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:9px 18px;cursor:pointer}
 button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--ca) 70%,transparent);outline-offset:2px}
-.cover{background:var(--cv);color:#f5f1e8;position:relative;padding-top:env(safe-area-inset-top,0px)}
+.cover{background:var(--cv);color:#f5f1e8;position:relative}
 .dh{padding-top:max(14px,env(safe-area-inset-top,0px))!important}
 form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid rgba(255,255,255,.14)}
-.brand{font:800 18px/1 "Nanum Myeongjo",serif;display:flex;align-items:center;gap:10px}
+.brand{font:800 18px/1 var(--disp);display:flex;align-items:center;gap:10px}
 .brand i{display:inline-grid;grid-template-columns:repeat(5,5px);gap:2px}
 .brand i b{height:16px;border-radius:2px}
 .bar .acts{display:flex;gap:8px;align-items:center}
@@ -56,14 +59,14 @@ form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 .hero .who{font-size:15px;opacity:.82;display:flex;flex-wrap:wrap;gap:4px 16px}
 .hero h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 18px}
 .hero h1 span{color:var(--ca)}
-.hero blockquote{margin:0;font:800 clamp(20px,2.3vw,26px)/1.55 "Nanum Myeongjo",serif;letter-spacing:-.015em;text-wrap:pretty}
+.hero blockquote{margin:0;font:800 clamp(20px,2.3vw,26px)/1.55 var(--disp);letter-spacing:-.015em;text-wrap:pretty}
 .hero .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .chips3{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips3 span{font-size:14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px}
 .chips3 b{color:var(--ca);font-weight:600}
 .radar{position:relative;aspect-ratio:1/0.92;width:100%;max-width:520px;justify-self:center}
 .radar svg{position:absolute;inset:0;width:100%;height:100%}
-.radar text{font-family:"IBM Plex Sans KR",sans-serif;fill:#f5f1e8}
+.radar text{font-family:var(--sans);fill:#f5f1e8}
 .route{padding-block:clamp(28px,4vw,56px);background:var(--soft);border-bottom:1px solid var(--line)}
 .route .head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .route .head p{color:var(--mute);margin:0}
@@ -71,7 +74,7 @@ form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 .track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
 .track::before{content:"";position:absolute;left:12%;right:12%;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);opacity:.35}
 .st{position:relative}
-.st .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);font:800 15px/1 "Nanum Myeongjo",serif;position:relative;z-index:1}
+.st .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);font:800 15px/1 var(--disp);position:relative;z-index:1}
 .st.cur .dot{background:var(--cv);border-color:var(--cv);color:var(--ca);box-shadow:0 0 0 6px color-mix(in srgb,var(--cv) 22%,transparent)}
 .st .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;height:calc(100% - 58px)}
 .st.cur .card{border-color:var(--cv);border-width:2px}
@@ -98,7 +101,7 @@ form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 .t-up{--t:var(--wood)}.t-mid{--t:var(--earth)}.t-dn{--t:var(--fire)}
 .box{background:var(--soft);border-radius:14px;padding:18px}
 .score{display:flex;align-items:baseline;gap:8px}
-.score b{font:800 clamp(44px,6vw,64px)/1 "Nanum Myeongjo",serif;color:var(--cv)}
+.score b{font:800 clamp(44px,6vw,64px)/1 var(--disp);color:var(--cv)}
 :root[data-theme=dark] .score b{color:var(--ca)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score b{color:var(--ca)}}
 .life{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:18px 0 8px}
@@ -113,7 +116,7 @@ form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 .years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .yr{border:1px solid var(--line);border-radius:14px;padding:16px}
 .yr.now{border:2px solid var(--cv)}
-.yr .y{font:800 26px/1 "Nanum Myeongjo",serif}
+.yr .y{font:800 26px/1 var(--disp)}
 .yr p{font-size:15px;margin:8px 0 0}
 .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .swc{border-radius:14px;padding:18px;background:color-mix(in srgb,var(--e) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--e) 35%,transparent)}
@@ -124,12 +127,12 @@ form{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important}
 dialog{border:0;padding:0;width:min(520px,100vw);max-width:100vw;height:100%;max-height:100%;margin:0 0 0 auto;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(10,10,14,.5)}
 .dh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
-.dh b{font:800 21px/1 "Nanum Myeongjo",serif}
+.dh b{font:800 21px/1 var(--disp)}
 form{padding:8px 20px 28px}
 fieldset{border:0;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
-legend{font:800 17px/1.3 "Nanum Myeongjo",serif;padding:0;margin-bottom:4px}
+legend{font:800 17px/1.3 var(--disp);padding:0;margin-bottom:4px}
 label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
-input,select{font:16px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+input,select{font:16px/1.3 var(--sans);color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0 0}
@@ -140,18 +143,18 @@ input,select{font:16px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--ink);backgr
 .seg input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--ca) 70%,transparent)}
 .hjrow{margin:10px 0}.hjrow b{font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.chip{font:20px/1 "Nanum Myeongjo",serif;min-width:42px;min-height:42px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chip{font:20px/1 var(--disp);min-width:42px;min-height:42px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chip.more{font:13px/1 "IBM Plex Sans KR",sans-serif;border-radius:8px}
+.chip.more{font:13px/1 var(--sans);border-radius:8px}
 details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
 .note{font-size:13px;color:var(--mute)}
 .conv{font-size:14px;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft)}
 .conv.err{background:color-mix(in srgb,var(--fire) 14%,transparent);color:var(--fire)}
 .go{width:100%;margin-top:18px;font-size:17px;border-radius:12px}
 .mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.mnames{font:800 22px/1.3 "Nanum Myeongjo",serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mnames{font:800 22px/1.3 var(--disp);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .sw2{width:14px;height:14px;border-radius:50%;display:inline-block}
-.mdef{font:800 clamp(18px,2vw,22px)/1.6 "Nanum Myeongjo",serif;margin:14px 0 18px;text-wrap:pretty}
+.mdef{font:800 clamp(18px,2vw,22px)/1.6 var(--disp);margin:14px 0 18px;text-wrap:pretty}
 .radar.mr text{fill:var(--ink)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
 .mbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -169,14 +172,14 @@ a.brand{color:inherit;text-decoration:none}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .mcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:#f8f5ee;color:#17171c;text-decoration:none;min-height:260px;transition:transform .2s}
 .mcard:hover{transform:translateY(-3px)}
-.mcard .mt{font:800 clamp(24px,3vw,30px)/1.2 "Nanum Myeongjo",serif}
+.mcard .mt{font:800 clamp(24px,3vw,30px)/1.2 var(--disp)}
 .mcard .md{color:#5b5d64;font-size:15px}
 .mprev{margin-top:auto;padding-top:16px;border-top:1px solid #e3e2dd;display:flex;gap:14px;align-items:center;font-size:15px}
 .mprev p{margin:0}.mprev small{color:#5b5d64}
 .go2{position:absolute;top:22px;right:24px;font-size:22px}
 .ringw{position:relative;display:grid;place-items:center;flex:none}
 .ringw svg{display:block}
-.ringw>b{position:absolute;font:800 26px/1 "Nanum Myeongjo",serif}
+.ringw>b{position:absolute;font:800 26px/1 var(--disp)}
 .ringw.big>b{font-size:48px;top:50%;transform:translateY(-62%)}
 .ringw.big small{position:absolute;top:62%;font-size:13px;opacity:.8}
 .tbar{background:var(--cv);color:#f5f1e8;padding-top:env(safe-area-inset-top,0px);padding-bottom:clamp(24px,4vw,44px)}
@@ -186,12 +189,12 @@ a.brand{color:inherit;text-decoration:none}
 .tnav button:disabled{opacity:.3}
 .ttop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;max-width:860px;margin:0 auto}
 .ttop .ringw{color:#f5f1e8}
-.tline{font:800 clamp(19px,2.2vw,24px)/1.6 "Nanum Myeongjo",serif;margin:0 0 10px}
+.tline{font:800 clamp(19px,2.2vw,24px)/1.6 var(--disp);margin:0 0 10px}
 .tword{margin:0;opacity:.9}.tword b{color:var(--ca)}
 .tmain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:clamp(24px,4vw,48px);align-items:start}
 .tareas{display:grid;gap:12px}
 .tarea{border:1px solid var(--line);border-radius:14px;padding:16px}
-.tarea .th{display:flex;align-items:center;gap:10px}.tarea .th b{font:800 19px/1.2 "Nanum Myeongjo",serif}
+.tarea .th{display:flex;align-items:center;gap:10px}.tarea .th b{font:800 19px/1.2 var(--disp)}
 .tarea .tv{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
 .meter2{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;margin:10px 0}
 .meter2 i{display:block;height:100%;border-radius:99px}
@@ -205,7 +208,7 @@ a.brand{color:inherit;text-decoration:none}
 .solidlink{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 @media(max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}.mcard{min-height:200px}.ttop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.tmain{grid-template-columns:minmax(0,1fr)}}
 .nyban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:16px;padding:18px 24px;border-radius:16px;background:var(--ca);color:#17171c;text-decoration:none}
-.nyban b{font:800 20px/1.3 "Nanum Myeongjo",serif}
+.nyban b{font:800 20px/1.3 var(--disp)}
 .nycard{margin-top:clamp(20px,3vw,36px);padding:clamp(18px,3vw,28px);border-radius:18px;border:2px solid var(--cv);background:color-mix(in srgb,var(--cv) 6%,var(--bg))}
 .nyh{display:flex;justify-content:space-between;align-items:center;gap:16px}.nyh small{color:var(--mute)}.nyh h2{margin:2px 0 0}
 .nyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.nyg>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.nyg h3{font-size:15px;color:var(--mute);font-family:inherit;font-weight:500}.nyg p{margin:0;font-weight:600}
@@ -215,7 +218,7 @@ a.brand{color:inherit;text-decoration:none}
 .ttis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
 .tti{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .tti.me{border:2px solid var(--cv);background:color-mix(in srgb,var(--cv) 6%,var(--bg))}
-.tth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tth b{font:800 18px/1.2 "Nanum Myeongjo",serif}
+.tth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tth b{font:800 18px/1.2 var(--disp)}
 .stars{margin-left:auto;color:var(--earth);letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;opacity:.25}
 .tti p{margin:8px 0 6px;font-size:15px}.tti small{display:block;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.nyg{grid-template-columns:minmax(0,1fr)}.mstrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -229,7 +232,7 @@ a.brand{color:inherit;text-decoration:none}
 @media(max-width:1000px) and (min-width:761px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.mcard.mj{grid-column:1/-1;min-height:180px}}
 .jeom{word-break:keep-all;min-height:100svh;background:radial-gradient(120% 70% at 50% 0%,#2f3d2f 0%,#18201a 55%,#101511 100%);color:#efe6cf;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .jeom a.brand,.jeom button{color:inherit}
-.jeom h1{font:800 clamp(30px,5vw,44px)/1.2 "Nanum Myeongjo",serif;margin:clamp(16px,3vw,32px) 0 6px;text-align:center}
+.jeom h1{font:800 clamp(30px,5vw,44px)/1.2 var(--disp);margin:clamp(16px,3vw,32px) 0 6px;text-align:center}
 .jsub{text-wrap:balance;text-align:center;opacity:.8;margin:0 0 20px}
 .jwrap{max-width:560px;margin:0 auto}
 .jq label{display:block;font-size:14px;opacity:.8;margin:0 0 6px}
@@ -254,12 +257,12 @@ a.brand{color:inherit;text-decoration:none}
 .jcard{margin-top:24px;background:#f6efdc;color:#1f1d17;border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .jcard .note{color:#5e5a4e}
 .jtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.jno{font:800 15px/1 "Nanum Myeongjo",serif;letter-spacing:.06em;color:#8a2c22}
+.jno{font:800 15px/1 var(--disp);letter-spacing:.06em;color:#8a2c22}
 .jg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:16px}
 .jhex{color:#2a2a22}
-.jh{font:800 clamp(40px,9vw,56px)/1 "Nanum Myeongjo",serif}
+.jh{font:800 clamp(40px,9vw,56px)/1 var(--disp)}
 .jn{font-weight:700;margin:6px 0 2px}
-.jverse{font:700 clamp(18px,2.6vw,21px)/1.7 "Nanum Myeongjo",serif;margin:18px 0 12px;padding-left:14px;border-left:3px solid #b8322a}
+.jverse{font:700 clamp(18px,2.6vw,21px)/1.7 var(--disp);margin:18px 0 12px;padding-left:14px;border-left:3px solid #b8322a}
 .jverd{display:inline-block;background:#1f2a22;color:#efe6cf;border-radius:99px;padding:6px 16px;font-weight:700;margin-bottom:6px}
 .jab{background:#ece3c9;border-radius:12px;padding:12px 14px}
 .jbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -271,18 +274,145 @@ a.brand{color:inherit;text-decoration:none}
 .jhist li .note{color:rgba(239,230,207,.65);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jeom .caveat{color:rgba(239,230,207,.6);text-align:center;font-size:13px;margin-top:28px}
 @media(max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}}
+/* ---- app skin */
+:root{--disp:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--sans:var(--disp);--han:"Nanum Myeongjo","Noto Serif KR",serif;
+--bg:light-dark(#f2f3f5,#0d0e11);--card:light-dark(#ffffff,#1a1b20);--ink:light-dark(#191a1f,#eeeff2);--mute:light-dark(#6b6e76,#9b9ea6);--line:light-dark(#e7e8eb,#2a2c32);--soft:light-dark(#f2f3f5,#24262c);--tone:light-dark(#eceef1,#2a2c33);
+--brand:light-dark(#e5412d,#ff5d48);--tabh:64px}
+body{font:16px/1.6 var(--sans);letter-spacing:-.01em;word-break:keep-all;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.serif{font-family:var(--disp);font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(21px,2.4vw,26px)}
+button{border-radius:12px;border:0;background:var(--tone);color:var(--ink);font-weight:600}
+button.solid,.go{background:var(--brand)!important;color:#fff!important;border:0!important}
+button:active{transform:scale(.98)}
+.chip:not(.more),.jh,.han{font-family:var(--han)!important}
+.appbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);padding-top:env(safe-area-inset-top,0px)}
+.appbar .in{max-width:none;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.seal{width:28px;height:28px;border-radius:8px;display:block}
+.ib{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink)}
+.ib:hover{background:var(--tone)}
+.ib svg,.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar .in{max-width:560px;margin:0 auto;height:var(--tabh);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tabbar a.on{color:var(--ink)}.tabbar a.on svg{stroke:var(--brand)}
+/* home */
+.home{min-height:auto;background:var(--bg);color:var(--ink);padding:0 0 28px}
+.home .wrap,.jwrap,.tbar .wrap,#vToday main>.wrap{max-width:760px}
+.home .bar,.tbar .bar,.jeom .bar{display:none}
+.hdate{margin:18px 0 2px;color:var(--mute);font-size:15px;font-weight:600}
+.hg{font-size:clamp(26px,4vw,32px);margin:0 0 4px;font-weight:800}
+.hsub{opacity:1;color:var(--mute);margin:0 0 18px;font-size:15px}
+.linkb{color:var(--brand);text-decoration:none;background:none;font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;margin-top:16px}
+.mcard{min-height:0!important;padding:20px;border-radius:22px;background:var(--card);color:var(--ink);gap:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.mcard:hover{transform:none}.mcard:active{transform:scale(.985)}
+.mcard .mt{font:800 19px/1.3 var(--disp);letter-spacing:-.03em}
+.mcard .md{color:var(--mute);font-size:14px;line-height:1.45}
+.go2{display:none}
+.mic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}
+.mic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mcard.m1{grid-column:1/-1;background:var(--cv);color:#fff;padding:22px 22px 18px}
+.m1 .mlab{font-weight:700;font-size:15px;opacity:.85}
+.m1 .mprev{border:0;padding:6px 0 0;margin:0;gap:18px;font-size:17px;font-weight:600;line-height:1.5}
+.m1 .mprev small{color:rgba(255,255,255,.75);font-weight:500;font-size:14px}
+.m1 .ringw{color:#fff}.m1 .ringw>b{font:800 28px/1 var(--disp)}
+.mcta{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.mcard.mj{background:#1d3324;color:#f1ead6}.mcard.mj .md{color:rgba(241,234,214,.72)}.mj .mic{background:rgba(255,255,255,.1)}
+.m3 .mic{background:color-mix(in srgb,var(--cv) 14%,transparent);color:var(--cv)}
+:root[data-theme=dark] .m3 .mic{color:var(--ca)}
+.m3 .mprev{border:0;margin:6px 0 0;padding:0;color:var(--mute);font-size:14px}
+.m3 .mprev p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nyban{margin-top:12px;border-radius:22px;padding:18px 20px;background:var(--card);color:var(--ink);align-items:center}
+.nyban b{font:800 17px/1.3 var(--disp);display:flex;align-items:center;gap:10px}
+.nyban b::before{content:"新";display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;font:800 16px/1 var(--han)}
+.nyban span{color:var(--mute);font-size:14px}
+@media(max-width:560px){.m3 .mprev{display:none}}
+/* today */
+.tbar{background:transparent;color:var(--ink);padding-top:0;padding-bottom:0}
+.tnav{margin:14px 0 14px}.tnav h1{font-size:22px;font-weight:800}.tnav p{opacity:1;color:var(--mute);font-size:14px}
+.tnav button{width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--card);color:var(--ink)}
+.ttop{background:var(--cv);color:#fff;border-radius:24px;padding:24px;max-width:none}
+.tline{font:700 clamp(18px,2.2vw,21px)/1.55 var(--disp)}
+.tmain{padding-block:16px 24px;grid-template-columns:minmax(0,1fr)!important;gap:12px}
+.tarea,.tti,.yr,.st .card,.nycard,.nyg>div{background:var(--card);border:0!important;border-radius:20px}
+.tarea{padding:18px 20px}.tarea .th b{font:700 17px/1.2 var(--disp)}
+#tLucky .swc{background:var(--card);border:0;border-radius:20px}
+.solidlink{background:var(--ink);border-radius:14px;padding:15px}
+.tti{padding:16px 18px}.tti.me{box-shadow:inset 0 0 0 2px var(--cv)}.tth b{font:700 16px/1.2 var(--disp)}
+.nycard{padding:22px}
+.ttis{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+/* jeom */
+.jeom{background:var(--bg);color:var(--ink);min-height:auto;padding-top:0}
+.jeom h1{font:800 22px/1.3 var(--disp);text-align:left;margin:16px 0 2px}
+.jsub{text-align:left;opacity:1;color:var(--mute);font-size:15px;margin-bottom:14px}
+.jq{background:var(--card);border-radius:20px;padding:18px}
+.jq label{opacity:1;color:var(--mute);font-weight:600}
+.jq input{background:var(--soft);border:0;color:var(--ink);font-size:16px}
+.jq input::placeholder{color:var(--mute)}
+.jstage{margin-top:12px;border-radius:24px;padding:8px 18px 22px;background:radial-gradient(110% 80% at 50% 0%,#2c4a33 0%,#173022 60%,#10231a 100%);color:#f1ead6}
+.jstage .tubew{margin-top:58px}
+.cover .acts{flex-wrap:wrap;justify-content:flex-end}.cover .acts button{white-space:nowrap;padding:9px 14px;font-size:15px}.cover .hero .tools button,.cover button:not(.solid){background:rgba(255,255,255,.16);color:#fff}
+.jprog{background:rgba(241,234,214,.16)}
+.jprog i{background:#f1ead6}
+.jgo{background:var(--brand)!important;color:#fff!important;border-radius:14px!important;min-height:54px;font:700 17px/1 var(--disp)}
+.jcard{background:var(--card);color:var(--ink);box-shadow:none;border-radius:24px;margin-top:12px}
+.jcard .note{color:var(--mute)}
+.jno{font:800 15px/1 var(--disp);letter-spacing:0;color:var(--brand)}
+.jhex{color:var(--ink)}
+.jverse{font:600 18px/1.65 var(--disp);border-left-color:var(--brand)}
+.jverd{background:var(--ink);color:var(--card)}
+.jab{background:var(--soft)}
+.jbtns button{border-radius:14px;border:0;background:var(--tone);color:var(--ink)!important}
+.jbtns button:first-child{background:var(--ink);color:var(--card)!important}
+.jhist{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:12px}
+.jhist h2{font-size:16px;opacity:1}
+.jhist li{border-top:1px solid var(--line)}.jhist li:first-child{border-top:0}
+.jhist li .note{color:var(--mute)}
+.jeom .caveat{color:var(--mute)}
+/* reading */
+.cover .bar{border-bottom:0}.cover .bar .brand{visibility:hidden}
+.cover{border-radius:0 0 28px 28px}
+.hero h1{font-weight:800}
+.hero blockquote{font:700 clamp(19px,2.2vw,24px)/1.55 var(--disp)}
+.route{background:transparent;border:0}
+.st .dot{font:800 15px/1 var(--disp);background:var(--card)}
+.sec{border-bottom:0;background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);margin-bottom:14px}
+.box{background:var(--soft)}
+.idx a.on,.idx a:hover{background:var(--card)}
+.match{border-bottom:0}
+.score b,.yr .y{font-family:var(--disp)}
+/* sheet */
+dialog{background:var(--card)}
+.dh{background:var(--card)}.dh b{font:800 19px/1 var(--disp)}
+legend{font:700 16px/1.3 var(--disp)}
+input,select{background:var(--soft);border:1px solid transparent;border-radius:12px}
+input:focus,select:focus{border-color:var(--brand);outline:0}
+.seg span{border:0;background:var(--soft);border-radius:12px}
+.seg input:checked+span{background:var(--ink);color:var(--card)}
+@media(max-width:600px){dialog{width:100%;height:92svh;max-height:92svh;margin:auto 0 0;border-radius:22px 22px 0 0}
+ dialog::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 0}}
+@media(min-width:900px){body{padding-bottom:0}.tabbar{top:0;bottom:auto;left:auto;right:max(5vw,16px);border:0;background:transparent;padding:env(safe-area-inset-top,0px) 56px 0 0}.tabbar .in{height:56px;display:flex;gap:4px}
+ .tabbar a{flex-direction:row;font-size:15px;padding:0 14px;border-radius:10px;gap:6px}.tabbar a:hover{background:var(--tone)}.tabbar svg{width:20px;height:20px}}
 </style>
 </head>
 <body>
+<header class="appbar"><div class="in"><a class="logo" href="#"><img class="seal" src="data:image/png;base64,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" alt="" width="28" height="28">운명 지도</a><button type="button" class="ib editMe" aria-label="내 정보"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 4-6 8-6s7.4 2 8 6"/></svg></button></div></header>
+<nav class="tabbar" aria-label="주 메뉴"><div class="in">
+ <a href="#" data-tab=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>홈</a>
+ <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>오늘</a>
+ <a href="#jeom" data-tab="jeom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5h9V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20z"/><path d="M10 10.5 9 3M12 10.5V2.5M14 10.5l1.2-6.5M7.5 15.5h9"/></svg>산가지</a>
+ <a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg>풀이</a>
+</div></nav>
 <div id="vHome" class="home">
  <div class="pad"><div class="wrap">
-  <div class="bar"><div class="brand"><i aria-hidden="true"><b style="background:#4fb88d"></b><b style="background:#ef6a5b"></b><b style="background:#e3b43a"></b><b style="background:#dfe5ec"></b><b style="background:#7a9be0"></b></i>운명 지도</div><button type="button" class="editMe">내 정보</button></div>
+  <p class="hdate" id="hDate"></p>
   <h1 id="hGreet" class="hg">운명 지도</h1>
   <p class="hsub" id="hSample">예시 정보로 보여 드립니다. <button type="button" class="linkb editMe">내 정보 입력하기</button></p>
-  <nav class="menu" aria-label="메뉴">
-   <a class="mcard" href="#today"><span class="mt">오늘의 운세</span><span class="md">오늘 하루의 흐름을 간단하게</span><div class="mprev" id="hToday"></div><span class="go2" aria-hidden="true">→</span></a>
-   <a class="mcard" href="#reading"><span class="mt">운명 지도</span><span class="md">선천에서 미래까지 전체 풀이와 궁합</span><div class="mprev" id="hMap"></div><span class="go2" aria-hidden="true">→</span></a>
-   <a class="mcard mj" href="#jeom"><span class="mt">산가지 점</span><span class="md">고민되는 선택이 있을 때 대나무 통을 흔들어 보세요</span><div class="mprev"><span style="font-size:30px;font-family:'Nanum Myeongjo',serif" aria-hidden="true">籤</span><p><small>휴대폰을 흔들면 점괘가 나옵니다</small></p></div><span class="go2" aria-hidden="true">→</span></a>
+  <nav class="menu" aria-label="바로 가기">
+   <a class="mcard m1" href="#today"><span class="mlab">오늘의 운세</span><div class="mprev" id="hToday"></div><span class="mcta"><span>영역별 운세와 띠별 운세</span><span aria-hidden="true">›</span></span></a>
+   <a class="mcard mj" href="#jeom"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 10.5h9V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20z"/><path d="M10 10.5 9 3M12 10.5V2.5M14 10.5l1.2-6.5M7.5 15.5h9"/></svg></span><span class="mt">산가지 점</span><span class="md">고민될 때 흔들어서 답 얻기</span></a>
+   <a class="mcard m3" href="#reading"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="mt">운명 지도</span><span class="md">타고난 결과 앞으로의 흐름, 궁합</span><div class="mprev" id="hMap"></div></a>
   </nav>
   <a class="nyban" id="hNY" href="#newyear" hidden></a>
  </div></div>
@@ -297,6 +427,7 @@ a.brand{color:inherit;text-decoration:none}
    <input id="jQ" maxlength="60" placeholder="예: 이번 이직 제안을 받아들일까?" autocomplete="off">
    <div class="ab"><input id="jA" maxlength="20" placeholder="선택 A" aria-label="선택 A" autocomplete="off"><span>또는</span><input id="jB" maxlength="20" placeholder="선택 B" aria-label="선택 B" autocomplete="off"></div>
   </div>
+  <div class="jstage">
   <div class="tubew"><div class="tube" id="tube" tabindex="0" role="button" aria-label="대나무 점통. 누르거나 두드려서 흔들기">
    <svg viewBox="0 0 220 330" aria-hidden="true">
     <defs>
@@ -324,6 +455,7 @@ a.brand{color:inherit;text-decoration:none}
   <div class="jprog"><i id="jBar"></i></div><p id="jPct" aria-live="polite">준비</p>
   <p id="jHint">마음속으로 물음을 떠올린 뒤 시작을 누르세요.</p>
   <button type="button" class="jgo" id="jStart">흔들어서 점치기</button>
+  </div>
   <section id="jRes" hidden aria-live="polite"></section>
   <section class="jhist" id="jHistW" hidden><h2>최근에 뽑은 점괘</h2><ul id="jHist"></ul></section>
   <p class="caveat">주역 64괘를 바탕으로 한 풀이입니다. 마음을 정리하는 도구로 쓰고, 결정은 스스로 내려 주세요.</p>
@@ -1994,8 +2126,8 @@ function compute(){
  const [tn,tnD]=tone(toneNow),[tx,txD]=tone(toneNext);
  const outer=as.an?SK[ascS]:SK[B.su.s],core=SK[B.su.s],inner=SK[B.mo.s];
  // ---- render
- const COVER=[['#0f3b2e','#5fd3a0'],['#4a1611','#ff8a6e'],['#3a2a07','#f2c14e'],['#23272e','#dfe6ee'],['#0c1a3a','#8fb0ff']][sj.yong];
- document.documentElement.style.setProperty('--cv',COVER[0]);document.querySelector('meta[name=theme-color]')?.setAttribute('content',COVER[0]);document.documentElement.style.setProperty('--ca',COVER[1]);
+ const COVER=[['#127052','#86f0c4'],['#b9301f','#ffd0c2'],['#9a5c08','#ffe08a'],['#363c47','#e6ebf2'],['#2446a6','#b9ccff']][sj.yong];
+ document.documentElement.style.setProperty('--cv',COVER[0]);document.documentElement.style.setProperty('--ca',COVER[1]);
  const nameBit=fills?`이름이 ${J(ELM[nameEls.includes(lackE)?lackE:sj.yong][0].split(', ')[0],'을/를')} 더해 균형을 잡아 주며`:`이름에서 ${ELM[sj.yong][0].split(', ')[0]}의 기운을 더 채워야 하며`;
  const sentence=`${dm[0]}처럼 ${dm[1]} 사람으로, ${top[0].t[1]}과 ${J(top[1].t[1],'을/를')} 타고났고, ${nameBit}, ${vNow[0][0]===vNext[0][0]?`지금 무르익는 ${DOM[vNow[0][0]]}의 흐름을 1년 뒤까지 이어 간다.`:`지금은 ${DOM[vNow[0][0]]}의 시기를 지나 ${J(DOM[vNext[0][0]],'으로/로')} 나아간다.`}`;
  $('hname').innerHTML=`${esc(o.sung+o.ireum)} 님은 <span>${dm[0]}</span>`;
@@ -2212,7 +2344,7 @@ function dayFortune(A,off){const n=new Date(),d=new Date(n.getFullYear(),n.getMo
 function band(v){return v>=75?0:v>=55?1:2}
 function ring(v,size,col){const r=size/2-9,c=2*Math.PI*r;return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
 function renderHome(){if(!curA)return;const f=dayFortune(curA,0),ca=getComputedStyle(document.documentElement).getPropertyValue('--ca').trim();
- $('hGreet').textContent=saved?`${curA.name} 님, 어서 오세요`:'운명 지도';
+ {const n=new Date();$('hDate').textContent=`${n.getMonth()+1}월 ${n.getDate()}일 ${WD[n.getDay()]}요일`}$('hGreet').textContent=saved?`${curA.name} 님, 안녕하세요`:'오늘의 운을 확인해 보세요';
  $('hSample').hidden=saved;
  $('hToday').innerHTML=`<div class="ringw">${ring(f.total,92,ca)}<b>${f.total}</b></div><div><small>${f.d.getMonth()+1}월 ${f.d.getDate()}일 (${WD[f.d.getDay()]})</small><p>${esc(f.line.split('. ')[0])}.</p></div>`;
  $('hMap').innerHTML=`<p>${esc($('sentence').textContent)}</p>`;const ny=newYearTarget(new Date());$('hNY').hidden=!ny;if(ny)$('hNY').innerHTML=`<b>${ny}년 신년 운세</b><span>새해 흐름과 달별 운을 미리 보세요 →</span>`}
@@ -2225,7 +2357,7 @@ function renderToday(){if(!curA)return;const f=dayFortune(curA,tOff),ca=getCompu
  renderNY(f);renderTti(f);
  $('tWho').textContent=`${curA.name} 님${saved?'':' (예시 정보)'} · ${curA.o.y}. ${curA.o.m}. ${curA.o.d}.${curA.o.notime?'':' '+String(curA.o.hh).padStart(2,'0')+':'+String(curA.o.mi).padStart(2,'0')}`}
 const VIEWS={'':'vHome',today:'vToday',newyear:'vToday',reading:'vReading',jeom:'vJeom'};
-function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';for(const id of new Set(Object.values(VIEWS)))$(id).hidden=id!==VIEWS[v];
+function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.tab===(v==='newyear'?'today':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const id of new Set(Object.values(VIEWS)))$(id).hidden=id!==VIEWS[v];
  if(VIEWS[v]==='vToday'){tOff=0;renderToday()}if(v==='')renderHome();if(v==='reading'){drawRadar();drawMR()}window.scrollTo(0,0);if(v==='newyear'&&!$('tNY').hidden)setTimeout(()=>$('tNY').scrollIntoView({behavior:'smooth'}),60)}
 addEventListener('hashchange',route);
 $('tPrev').addEventListener('click',()=>{tOff--;renderToday()});$('tNext').addEventListener('click',()=>{tOff++;renderToday()});

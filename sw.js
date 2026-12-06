@@ -1,5 +1,5 @@
-// 운명 지도 service worker: the app shell works offline; Google Fonts are cached after first use.
-const VERSION = 'v7';
+// 운명 지도 service worker: the app shell works offline; web fonts are cached after first use.
+const VERSION = 'v8';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
@@ -29,8 +29,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Google Fonts: serve from cache, refresh in the background.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // Web fonts (Google Fonts, Pretendard): serve from cache, refresh in the background.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdn.jsdelivr.net') {
     e.respondWith(caches.open(FONTS).then(async c => {
       const hit = await c.match(req);
       const net = fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
