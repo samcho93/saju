@@ -1,0 +1,30 @@
+{
+  "appId": "io.github.samcho93.saju",
+  "appName": "운명 지도",
+  "webDir": "www",
+  "backgroundColor": "#f2f3f5",
+  "android": {
+    "backgroundColor": "#f2f3f5"
+  },
+  "ios": {
+    "backgroundColor": "#f2f3f5",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    },
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#f2f3f5",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_seal",
+      "iconColor": "#e5412d"
+    }
+  }
+}
