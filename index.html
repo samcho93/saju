@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>다섯 갈래 운명 지도</title>
 <meta name="theme-color" content="#0f3b2e">
-<meta name="description" content="오늘의 운세와, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.">
+<meta name="description" content="오늘의 운세와 띠별·신년 운세, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -204,6 +204,21 @@ a.brand{color:inherit;text-decoration:none}
 .lk small{display:block;font-size:13px;color:var(--mute)}.lk b{font-weight:600}
 .solidlink{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 @media(max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}.mcard{min-height:200px}.ttop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.tmain{grid-template-columns:minmax(0,1fr)}}
+.nyban{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:16px;padding:18px 24px;border-radius:16px;background:var(--ca);color:#17171c;text-decoration:none}
+.nyban b{font:800 20px/1.3 "Nanum Myeongjo",serif}
+.nycard{margin-top:clamp(20px,3vw,36px);padding:clamp(18px,3vw,28px);border-radius:18px;border:2px solid var(--cv);background:color-mix(in srgb,var(--cv) 6%,var(--bg))}
+.nyh{display:flex;justify-content:space-between;align-items:center;gap:16px}.nyh small{color:var(--mute)}.nyh h2{margin:2px 0 0}
+.nyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.nyg>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.nyg h3{font-size:15px;color:var(--mute);font-family:inherit;font-weight:500}.nyg p{margin:0;font-weight:600}
+.mstrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0 6px}
+.mstrip div{text-align:center;font-size:13px}.mstrip i{display:block;height:30px;border-radius:6px;background:color-mix(in srgb,var(--t) 70%,var(--bg));margin-bottom:4px}
+#tTti{padding-bottom:12px}
+.ttis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.tti{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tti.me{border:2px solid var(--cv);background:color-mix(in srgb,var(--cv) 6%,var(--bg))}
+.tth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tth b{font:800 18px/1.2 "Nanum Myeongjo",serif}
+.stars{margin-left:auto;color:var(--earth);letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;opacity:.25}
+.tti p{margin:8px 0 6px;font-size:15px}.tti small{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.nyg{grid-template-columns:minmax(0,1fr)}.mstrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:980px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before{display:none}.read{grid-template-columns:minmax(0,1fr)}.idx{position:static;flex-direction:row;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:8px}.idx a{flex:none}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.radar{max-width:420px}.two{grid-template-columns:minmax(0,1fr)}.years{grid-template-columns:minmax(0,1fr)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}.st{flex:0 0 86%;scroll-snap-align:center}.nav2{display:flex}.life div{height:34px}.ages span:nth-child(even){visibility:hidden}.bar .sample{display:none}}
@@ -220,6 +235,7 @@ a.brand{color:inherit;text-decoration:none}
    <a class="mcard" href="#today"><span class="mt">오늘의 운세</span><span class="md">오늘 하루의 흐름을 간단하게</span><div class="mprev" id="hToday"></div><span class="go2" aria-hidden="true">→</span></a>
    <a class="mcard" href="#reading"><span class="mt">운명 지도</span><span class="md">선천에서 미래까지 전체 풀이와 궁합</span><div class="mprev" id="hMap"></div><span class="go2" aria-hidden="true">→</span></a>
   </nav>
+  <a class="nyban" id="hNY" href="#newyear" hidden></a>
  </div></div>
 </div>
 <div id="vToday" hidden>
@@ -228,10 +244,11 @@ a.brand{color:inherit;text-decoration:none}
   <div class="tnav"><button type="button" id="tPrev" aria-label="전날">←</button><div><h1>오늘의 운세</h1><p id="tDate"></p></div><button type="button" id="tNext" aria-label="다음 날">→</button></div>
   <div class="ttop" id="tTop"></div>
  </div></div></header>
- <main class="pad"><div class="wrap tmain">
+ <main class="pad"><section class="wrap nycard" id="tNY" hidden></section><div class="wrap tmain">
   <div class="tareas" id="tAreas"></div>
   <div><div id="tLucky"></div><p class="note" id="tWho" style="margin-top:12px"></p><a class="solidlink" href="#reading">전체 풀이 보기 →</a></div>
  </div>
+ <section class="wrap" id="tTti"></section>
  <p class="caveat wrap">여러 전통 해석 규칙을 엮어 날마다 계산한 풀이입니다. 재미로 보고, 중요한 결정은 스스로 내려 주세요.</p></main>
 </div>
 <div id="vReading" hidden>
@@ -2035,6 +2052,41 @@ $('offMatch').addEventListener('click',()=>{setMatch(false);window.scrollTo({top
 $('editP').addEventListener('click',openP);$('closeP').addEventListener('click',()=>dlg2.close());
 $('fp').addEventListener('submit',e=>{e.preventDefault();if(!toSolar('p')){$('pby').focus();return}pSaved=true;setMatch(true);dlg2.close();$('match').scrollIntoView({behavior:'smooth'})});
 
+// ---- 띠별 운세와 신년 운세
+const HMN=['자아와 이미지','돈과 수입','배움과 소통','집과 가족','연애와 창작','일상 업무와 건강','동반자와 계약','공동 자원과 변화','여행과 공부','직업과 명예','친구와 모임','내면과 휴식'];
+const TTI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const ttiYears=b=>{const out=[];for(let y=1948;y<=2025;y++)if(((y-4)%12+12)%12===b)out.push(y);return out.slice(-6)};
+const TTI_REL={hap:[5,'뜻밖의 도움이 따르는 날입니다. 손을 내미는 사람을 반기세요.'],sam:[4,'같은 뜻을 가진 사람과 일이 술술 풀립니다.'],same:[3,'자기 주장이 강해지는 날이니 한발 물러서면 더 얻습니다.'],chung:[2,'변동이 많은 날입니다. 이동과 계약은 한 번 더 살피세요.'],won:[2,'사소한 말이 오해로 번지기 쉬우니 표현을 부드럽게 하세요.']};
+const TTI_EL=[[4,'기운을 북돋아 주는 날입니다. 미뤄 둔 일을 시작해 보세요.'],[3,'평온하게 흘러갑니다. 하던 일을 꾸준히 이어 가세요.'],[3,'내가 주는 만큼 돌아오는 날입니다. 베풀면 좋습니다.'],[2,'해야 할 일이 몰려 부담이 큽니다. 우선순위를 정하세요.'],[3,'애쓴 만큼 결실이 있지만 무리는 금물입니다.']];
+const TTI_TIP=['오늘의 행운: 따뜻한 차 한 잔','오늘의 행운: 오래된 친구의 연락','오늘의 행운: 정리된 책상','오늘의 행운: 짧은 산책','오늘의 행운: 메모하는 습관','오늘의 행운: 먼저 건네는 인사','오늘의 행운: 일찍 잠자리에 들기','오늘의 행운: 새로운 길로 가 보기'];
+function ttiDay(b,d){const jdn=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+2440588,di=(jdn+49)%60,db=di%12,ds=di%10;
+ const r=brRel(b,db);let st,txt;if(TTI_REL[r]){[st,txt]=TTI_REL[r]}else{const be=BEL[b],de=Math.floor(ds/2),k=be===de?1:(de+1)%5===be?0:(be+1)%5===de?2:(de+2)%5===be?3:4;[st,txt]=TTI_EL[k]}
+ const rnd=seeded(`tti${b}-${jdn}`);st=Math.max(1,Math.min(5,st+(rnd()<.25?1:rnd()<.2?-1:0)));return{st,txt,tip:TTI_TIP[Math.floor(rnd()*TTI_TIP.length)]}}
+const stars=n=>`<span class="stars" aria-label="별 ${n}개">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
+// 신년 운세 노출 범위: 12월 1일 ~ 음력 1월 말일
+function newYearTarget(d){const y=d.getFullYear(),m=d.getMonth()+1;if(m===12)return y+1;if(klc&&klc.setLunarDate(y,2,1,false)){const s=klc.getSolarCalendar(),end=new Date(s.year,s.month-1,s.day);if(d<end)return y}return null}
+const SAMJAE=b=>[[2,3,4],[8,9,10],[11,0,1],[5,6,7]][[0,4,8].includes(b)?0:[2,6,10].includes(b)?1:[5,9,1].includes(b)?2:3];
+function newYear(A,Y){const sj=A.sj,ds=sj.ds,yi=((Y-4)%60+60)%60,s=yi%10,b=yi%12,es=Math.floor(s/2),eb=BEL[b];
+ const ts=tenGod(ds,s),tb=tenGod(ds,BMAIN[b]),fit=[es,eb].filter(e=>e===sj.yong||e===sj.hee).length-[es,eb].filter(e=>e===sj.gi).length;
+ const myB=sj.P[0].b,rel=brRel(myB,b),sj3=SAMJAE(myB),sIdx=sj3.indexOf(b),samjae=sIdx<0?null:['들삼재','눌삼재','날삼재'][sIdx];
+ const T=themeVals(A.o,sj,A.as),mid=C.jdOf(new Date(Y,6,1).getTime()),jh=T.houseOf(C.bodyLon('ju',mid)),sh=T.houseOf(C.bodyLon('sa',mid));
+ const rnd=seeded(`${A.name}${A.o.y}${A.o.m}${A.o.d}-ny-${Y}`),card=DECK[Math.floor(rnd()*78)],rev=rnd()<.3;
+ const nf=A.nameEls.filter(e=>e===es||(es+1)%5===e).length-A.nameEls.filter(e=>(es+2)%5===e).length;
+ const total=Math.round(Math.max(25,Math.min(96,62+fit*9+({hap:6,sam:4,same:0,chung:-8,won:-5,'':0}[rel])+(samjae?[-5,-7,-3][sIdx]:0)+([1,2,5,9,10,11].includes(jh)?4:0)+(rev?-4:4)+nf*2)));
+ const months=[...Array(12)].map((_,k)=>{const ms=((s%5)*2+2+k)%10,mb=(k+2)%12,a=[Math.floor(ms/2),BEL[mb]];return{m:((k+1)%12)+1,f:(a.includes(sj.yong)||a.includes(sj.hee)?1:0)-(a.includes(sj.gi)?1:0)+(brRel(sj.P[2].b,mb)==='hap'?.5:brRel(sj.P[2].b,mb)==='chung'?-.5:0)}});
+ return{Y,g:C.gz(yi),ani:TTI[b],ts,tb,fit,rel,samjae,jh,sh,card,rev,total,months}}
+function renderTti(f){const myB=curA.sj.P[0].b,order=[myB,...[...Array(12).keys()].filter(i=>i!==myB)];
+ $('tTti').innerHTML=`<h2>띠별 운세</h2><p class="note">띠는 입춘(2월 4일 무렵)을 기준으로 나눕니다. 1~2월 초에 태어났다면 앞 해의 띠일 수 있습니다.</p><div class="ttis">${order.map(b=>{const t=ttiDay(b,f.d);return`<div class="tti${b===myB?' me':''}"><div class="tth"><b>${TTI[b]}띠</b>${b===myB?'<span class="pill t-up">내 띠</span>':''}${stars(t.st)}</div><p>${t.txt}</p><small>${ttiYears(b).join(' · ')}년생</small><small>${t.tip}</small></div>`}).join('')}</div>`}
+function renderNY(f){const Y=newYearTarget(f.d);$('tNY').hidden=!Y;$('hNY').hidden=!newYearTarget(new Date());if(!Y)return;const n=newYear(curA,Y),bd=band(n.total);
+ const good=[...n.months].sort((a,b)=>b.f-a.f).slice(0,3).map(x=>x.m).sort((a,b)=>a-b),bad=[...n.months].sort((a,b)=>a.f-b.f).filter(x=>x.f<0).slice(0,2).map(x=>x.m).sort((a,b)=>a-b);
+ const relTxt={hap:`올해의 기운이 ${TTI[curA.sj.P[0].b]}띠와 손을 잡아 주변의 도움이 큽니다.`,sam:'올해의 기운과 같은 방향을 보고 있어 목표를 세우기 좋습니다.',chung:'올해의 기운과 정면으로 부딪쳐 이사, 이직 같은 변동이 생기기 쉽습니다.',won:'가까운 사람과 서운함이 쌓이기 쉬우니 마음을 자주 표현하세요.',same:'내 띠의 해라 존재감이 커지지만, 고집이 세지지 않게 조심하세요.','':''}[n.rel];
+ const sjTxt=n.samjae?`<p><span class="pill t-dn">${n.samjae}</span> ${n.samjae==='들삼재'?'삼재가 들어오는 해입니다. 새 일을 크게 벌이기보다 기반을 다지세요.':n.samjae==='눌삼재'?'삼재가 머무는 해입니다. 건강과 안전을 먼저 챙기고 무리한 투자는 피하세요.':'삼재가 나가는 해입니다. 마무리를 잘하면 다음 해부터 길이 열립니다.'}</p>`:'';
+ $('tNY').innerHTML=`<div class="nyh"><div><small>신년 운세</small><h2>${n.Y}년 ${n.g.slice(0)}년 · ${n.ani}띠 해</h2></div><div class="ringw">${ring(n.total,96,getComputedStyle(document.documentElement).getPropertyValue('--cv').trim())}<b>${n.total}</b></div></div>
+ <p class="lede">${n.Y}년은 ${TGD[n.tb]!==TGD[n.ts]?`<b>${J(DOM[TGD[n.ts]],'과/와')}</b> <b>${J(DOM[TGD[n.tb]],'이/가')}</b>`:`<b>${J(DOM[TGD[n.ts]],'이/가')}</b>`} 중심이 되는 해입니다. ${n.fit>0?'타고난 결을 밀어주는 기운이 들어와 새로운 시작에 힘이 실립니다.':n.fit<0?'타고난 결과 엇갈리는 기운이라 넓히기보다 다지는 편이 좋습니다.':'기회와 숙제가 함께 오니 차분히 쌓는 해입니다.'} ${relTxt}</p>${sjTxt}
+ <div class="nyg"><div><h3>넓어지는 영역</h3><p>${HMN[n.jh-1]}</p></div><div><h3>다져야 할 영역</h3><p>${HMN[n.sh-1]}</p></div><div><h3>한 해의 열쇠말</h3><p>${n.rev?n.card.r:n.card.u}</p></div></div>
+ <h3 style="margin-top:18px">달별 흐름</h3><div class="mstrip">${n.months.map(x=>`<div class="${x.f>=1?'t-up':x.f<0?'t-dn':'t-mid'}"><i></i><span>${x.m}월</span></div>`).join('')}</div>
+ <p class="note">달은 절기 기준이라 2월 초부터 시작합니다. ${good.length?`좋은 달 ${good.join(', ')}월`:''}${bad.length?` · 조심할 달 ${bad.join(', ')}월`:''}</p>`}
+
 // ---- 첫 화면과 오늘의 운세
 let tOff=0;
 const HADO=[[3,8],[2,7],[5,10],[4,9],[1,6]],HOURS=['새벽 3~7시','오전 9시~오후 1시','오전 7~9시, 오후 1~3시','오후 3~7시','밤 9시~새벽 1시'];
@@ -2072,17 +2124,18 @@ function renderHome(){if(!curA)return;const f=dayFortune(curA,0),ca=getComputedS
  $('hGreet').textContent=saved?`${curA.name} 님, 어서 오세요`:'운명 지도';
  $('hSample').hidden=saved;
  $('hToday').innerHTML=`<div class="ringw">${ring(f.total,92,ca)}<b>${f.total}</b></div><div><small>${f.d.getMonth()+1}월 ${f.d.getDate()}일 (${WD[f.d.getDay()]})</small><p>${esc(f.line.split('. ')[0])}.</p></div>`;
- $('hMap').innerHTML=`<p>${esc($('sentence').textContent)}</p>`}
+ $('hMap').innerHTML=`<p>${esc($('sentence').textContent)}</p>`;const ny=newYearTarget(new Date());$('hNY').hidden=!ny;if(ny)$('hNY').innerHTML=`<b>${ny}년 신년 운세</b><span>새해 흐름과 달별 운을 미리 보세요 →</span>`}
 function renderToday(){if(!curA)return;const f=dayFortune(curA,tOff),ca=getComputedStyle(document.documentElement).getPropertyValue('--ca').trim(),cv=getComputedStyle(document.documentElement).getPropertyValue('--cv').trim();
  $('tDate').textContent=`${f.d.getFullYear()}년 ${f.d.getMonth()+1}월 ${f.d.getDate()}일 ${WD[f.d.getDay()]}요일${tOff===0?' · 오늘':tOff===1?' · 내일':tOff===-1?' · 어제':''}`;
  $('tPrev').disabled=tOff<=-7;$('tNext').disabled=tOff>=7;
  $('tTop').innerHTML=`<div class="ringw big">${ring(f.total,168,ca)}<b>${f.total}</b><small>오늘의 점수</small></div><div><p class="tline">${esc(f.line)}</p><p class="tword">오늘의 한마디 · <b>${esc(f.word)}</b></p></div>`;
  $('tAreas').innerHTML=AREA.map((a,i)=>{const v=f.sc[i],bd=band(v);return`<div class="tarea"><div class="th"><b>${a[0]}</b><span class="pill ${['t-up','t-mid','t-dn'][bd]}">${['좋음','보통','주의'][bd]}</span><span class="tv">${v}</span></div><div class="meter2"><i style="width:${v}%"></i></div><p>${a[1][bd]}</p></div>`}).join('');
  const e=f.lE;$('tLucky').innerHTML=`<div class="swc e${e}"><small>오늘 힘이 되는 것</small><div class="lk"><span><small>색</small><b>${ELM[e][1]}</b></span><span><small>숫자</small><b>${HADO[e].join(', ')}</b></span><span><small>방향</small><b>${ELM[e][2]}</b></span><span><small>시간</small><b>${HOURS[e]}</b></span></div></div>`;
+ renderNY(f);renderTti(f);
  $('tWho').textContent=`${curA.name} 님${saved?'':' (예시 정보)'} · ${curA.o.y}. ${curA.o.m}. ${curA.o.d}.${curA.o.notime?'':' '+String(curA.o.hh).padStart(2,'0')+':'+String(curA.o.mi).padStart(2,'0')}`}
-const VIEWS={'':'vHome',today:'vToday',reading:'vReading'};
-function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';for(const[k,id]of Object.entries(VIEWS))$(id).hidden=k!==v;
- if(v==='today')renderToday();if(v==='')renderHome();if(v==='reading'){drawRadar();drawMR()}window.scrollTo(0,0)}
+const VIEWS={'':'vHome',today:'vToday',newyear:'vToday',reading:'vReading'};
+function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';for(const id of new Set(Object.values(VIEWS)))$(id).hidden=id!==VIEWS[v];
+ if(VIEWS[v]==='vToday'){tOff=0;renderToday()}if(v==='')renderHome();if(v==='reading'){drawRadar();drawMR()}window.scrollTo(0,0);if(v==='newyear'&&!$('tNY').hidden)setTimeout(()=>$('tNY').scrollIntoView({behavior:'smooth'}),60)}
 addEventListener('hashchange',route);
 $('tPrev').addEventListener('click',()=>{tOff--;renderToday()});$('tNext').addEventListener('click',()=>{tOff++;renderToday()});
 document.querySelectorAll('.editMe').forEach(b=>b.addEventListener('click',()=>openF()));
