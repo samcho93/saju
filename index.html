@@ -154,6 +154,7 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
 .mdef{font:800 clamp(18px,2vw,22px)/1.6 "Nanum Myeongjo",serif;margin:14px 0 18px;text-wrap:pretty}
 .radar.mr text{fill:var(--ink)}
 .ychips{display:flex;flex-wrap:wrap;gap:6px}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap}
 .match{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
 .match .head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .match .head p{margin:0;color:var(--mute)}
@@ -188,12 +189,12 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
  <div class="nav2"><button type="button" id="pv" aria-label="이전">←</button><button type="button" id="nx" aria-label="다음">→</button></div></div>
  <div class="track" id="track"></div>
 </div></section>
-<section class="match pad" id="match"><div class="wrap">
- <div class="head"><div><h2>궁합</h2><p>두 사람의 타고난 결과 지금의 흐름을 겹쳐 봅니다. <span id="mSample">아래는 예시 상대입니다.</span></p></div><button type="button" id="editP">상대 정보 입력</button></div>
+<section class="match pad" id="match" hidden><div class="wrap">
+ <div class="head"><div><h2>궁합</h2><p>두 사람의 타고난 결과 지금의 흐름을 겹쳐 봅니다.</p></div><div class="mbtns"><button type="button" id="editP">상대 바꾸기</button><button type="button" id="offMatch">궁합 닫기</button></div></div>
  <div id="mbody"></div>
 </div></section>
 <div class="pad"><div class="wrap read">
- <nav class="idx" id="idx"><a href="#nature">기질과 강점</a><a href="#work">일과 재물</a><a href="#love">관계</a><a href="#nm">이름의 힘</a><a href="#life">인생의 장</a><a href="#now">지금과 앞으로</a><a href="#tips">균형을 맞추는 법</a><a href="#match">궁합</a></nav>
+ <nav class="idx" id="idx"><a href="#nature">기질과 강점</a><a href="#work">일과 재물</a><a href="#love">관계</a><a href="#nm">이름의 힘</a><a href="#life">인생의 장</a><a href="#now">지금과 앞으로</a><a href="#tips">균형을 맞추는 법</a><a href="#match" id="navMatch" hidden>궁합</a></nav>
  <div>
   <section class="sec" id="nature"></section>
   <section class="sec" id="work"></section>
@@ -229,6 +230,7 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
    <select id="city" aria-label="태어난 곳"></select>
    <div class="row3" id="custom" hidden><div><label for="lat">위도</label><input id="lat" inputmode="decimal" value="37.57"></div><div><label for="lon">경도</label><input id="lon" inputmode="decimal" value="126.98"></div><div><label for="utc">UTC±</label><input id="utc" inputmode="decimal" value="9"></div></div>
   </fieldset>
+  <fieldset><legend>궁합 <span class="note">(선택)</span></legend><label class="chk"><input type="checkbox" id="wantMatch"> 궁합도 함께 보기</label><p class="note" style="margin:6px 0 0">체크하면 풀이 뒤에 상대 정보를 입력하는 창이 열립니다.</p></fieldset>
   <fieldset><legend>이름 한자 <span class="note">(선택)</span></legend><div id="hj"></div></fieldset>
   <details><summary>세부 설정</summary>
    <label class="chk"><input type="checkbox" id="solar" checked> 태어난 곳의 경도를 시각에 반영</label>
@@ -1862,7 +1864,7 @@ function compute(){
  <div class="years">${yc(thisY,vNow,[tn,tnD],tnD)}${yc(thisY+1,vNext,[tx,txD],txD)}${yc(thisY+2,v2,t2,t2[1])}</div>`;
  const need=[sj.yong,...(lackE!==sj.yong?[lackE]:[])];
  $('tips').innerHTML=`<h2>균형을 맞추는 법</h2><div class="sw">${need.map(e=>`<div class="swc e${e}"><small>${e===sj.yong?'가장 필요한 기운':'타고난 결에 드문 기운'}</small><h3 style="margin-top:4px">${ELM[e][0]}</h3><div class="dots"><i></i><i style="opacity:.6"></i><i style="opacity:.3"></i></div><p style="margin:0">색 ${ELM[e][1]} · 방향 ${ELM[e][2]} · 계절 ${ELM[e][3]}</p><p style="margin:6px 0 0">${ELM[e][4]}</p></div>`).join('')}</div><p style="margin-top:16px">반대로 ${ELM[sj.gi][0].split(', ')[0]}의 기운이 지나치면 균형이 흔들립니다. 그 기운이 강해지는 ${ELM[sj.gi][3]}에는 속도를 조금 늦추세요.</p>`;
- curA={o,sj,as,th,nameEls,name:o.sung+o.ireum};renderMatch();
+ curA={o,sj,as,th,nameEls,name:o.sung+o.ireum};if(matchOn)renderMatch();
  try{localStorage.setItem('fate5',JSON.stringify({f:Object.fromEntries(['sung','ireum','calS','calL','by','bm','bdd','leap','bd','bt','notime','city','lat','lon','utc','solar','zi','eum','sexM','sexF'].map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value])),hj:state.hj}))}catch(e){}
 }
 let radarData=null;
@@ -1880,7 +1882,7 @@ const dlg=$('dlg');
 const openF=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('openForm').addEventListener('click',openF);
 $('closeForm').addEventListener('click',()=>dlg.close());
-$('f').addEventListener('submit',e=>{e.preventDefault();if(compute()===false){$('by').focus();return}$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();window.scrollTo({top:0,behavior:'smooth'})});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(compute()===false){$('by').focus();return}$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();if($('wantMatch').checked){if(matchOn){setMatch(true);$('match').scrollIntoView({behavior:'smooth'})}else openP()}else{setMatch(false);window.scrollTo({top:0,behavior:'smooth'})}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sentence').textContent);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사하지 못했습니다'}setTimeout(()=>$('copy').textContent='문장 복사',1600)});
 $('notime').addEventListener('change',()=>{$('bt').disabled=$('notime').checked});$('bt').disabled=$('notime').checked;
 const trk=$('track'),step=d=>{const c=trk.querySelector('.st');if(c)trk.scrollBy({left:d*(c.offsetWidth+12),behavior:'smooth'})};
@@ -1890,7 +1892,7 @@ const links=[...document.querySelectorAll('#idx a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 // ---- 궁합
-let curA=null;
+let curA=null,matchOn=false;try{matchOn=localStorage.getItem('fate5m')==='1'}catch(e){}
 const HAPB=(a,b)=>(a+b)%12===1,CHUNG=(a,b)=>(a-b+12)%12===6,SAMB=(a,b)=>a!==b&&a%4===b%4,WONJ=(a,b)=>[[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]].some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
 const brRel=(a,b)=>HAPB(a,b)?'hap':SAMB(a,b)?'sam':CHUNG(a,b)?'chung':WONJ(a,b)?'won':a===b?'same':'';
 const elH=(s1,s2)=>{const a=s1%4,b=s2%4;return a===b?1:(a+b===2||a+b===4)&&a!==b&&(a%2===b%2)?.8:.35};
@@ -1954,17 +1956,19 @@ function drawMR(){const el=$('mradar');if(!el||!matchRadar)return;const W=el.cli
 const roM=new ResizeObserver(drawMR);
 const PIDS=['psung','pireum','psexM','psexF','pcalS','pcalL','pby','pbm','pbdd','pleap','pbt','pnotime','pcity'];
 $('pcity').innerHTML=CITIES.slice(0,-1).map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+function setMatch(on){matchOn=on;$('match').hidden=!on;$('navMatch').hidden=!on;$('wantMatch').checked=on;if(on)renderMatch();try{localStorage.setItem('fate5m',on?'1':'0')}catch(e){}}
 $('pcity').value='1';let pSaved=false;try{const s=JSON.parse(localStorage.getItem('fate5p')||'null');if(s){for(const[k,v]of Object.entries(s)){const el=$(k);if(!el)continue;if(el.type==='checkbox'||el.type==='radio')el.checked=v;else el.value=v}pSaved=true}}catch(e){}
 ['pcalS','pcalL','pby','pbm','pbdd','pleap'].forEach(id=>$(id).addEventListener(id.includes('cal')||id==='pleap'?'change':'input',()=>toSolar('p')));
 $('pnotime').addEventListener('change',()=>{$('pbt').disabled=$('pnotime').checked});$('pbt').disabled=$('pnotime').checked;
 const dlg2=$('dlg2'),openP=()=>{try{dlg2.showModal()}catch(e){dlg2.setAttribute('open','')}};
-$('openMatch').addEventListener('click',()=>{$('match').scrollIntoView({behavior:'smooth'});openP()});
+$('openMatch').addEventListener('click',()=>{if(matchOn)$('match').scrollIntoView({behavior:'smooth'});else openP()});
+$('offMatch').addEventListener('click',()=>{setMatch(false);window.scrollTo({top:0,behavior:'smooth'})});
 $('editP').addEventListener('click',openP);$('closeP').addEventListener('click',()=>dlg2.close());
-$('fp').addEventListener('submit',e=>{e.preventDefault();if(!toSolar('p')){$('pby').focus();return}pSaved=true;$('mSample').hidden=true;renderMatch();dlg2.close();$('match').scrollIntoView({behavior:'smooth'})});
+$('fp').addEventListener('submit',e=>{e.preventDefault();if(!toSolar('p')){$('pby').focus();return}pSaved=true;setMatch(true);dlg2.close();$('match').scrollIntoView({behavior:'smooth'})});
 
 renderHJ();compute();
 if(saved){$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기'}
-if(pSaved)$('mSample').hidden=true;
+setMatch(matchOn);
 }
 </script>
 <script>
