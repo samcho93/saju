@@ -1,11 +1,12 @@
 {
   "name": "다섯 갈래 운명 지도",
   "short_name": "운명 지도",
-  "description": "오늘의 운세와, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.",
+  "description": "오늘의 운세와 산가지 점, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.",
   "lang": "ko",
   "shortcuts": [
     {"name": "오늘의 운세", "url": "./#today", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "운명 지도", "url": "./#reading", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+    {"name": "운명 지도", "url": "./#reading", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "산가지 점", "url": "./#jeom", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ],
   "start_url": "./",
   "scope": "./",
