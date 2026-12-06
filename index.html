@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>다섯 갈래 운명 지도</title>
 <meta name="theme-color" content="#0f3b2e">
-<meta name="description" content="태어난 때와 곳, 이름, 지금 이 순간을 엮어 선천·후천·현재·미래와 궁합을 풀이합니다.">
+<meta name="description" content="오늘의 운세와, 태어난 때·곳·이름을 엮은 선천·후천·현재·미래 풀이와 궁합.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -160,6 +160,50 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
 .match .head p{margin:0;color:var(--mute)}
 .match ul{padding-left:1.2em;margin:0}.match li{margin-bottom:6px}
 @media(max-width:760px){.mtop{grid-template-columns:minmax(0,1fr)}}
+.home{min-height:100svh;background:var(--cv);color:#f5f1e8;padding-top:env(safe-area-inset-top,0px);padding-bottom:40px}
+a.brand{color:inherit;text-decoration:none}
+.home button,.tbar button{color:inherit}
+.hg{font-size:clamp(30px,5vw,46px);margin:clamp(28px,6vw,64px) 0 8px}
+.hsub{opacity:.85;margin:0 0 24px}
+.linkb{border:0;padding:0;min-height:auto;text-decoration:underline;font-weight:600;background:none}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:#f8f5ee;color:#17171c;text-decoration:none;min-height:260px;transition:transform .2s}
+.mcard:hover{transform:translateY(-3px)}
+.mcard .mt{font:800 clamp(24px,3vw,30px)/1.2 "Nanum Myeongjo",serif}
+.mcard .md{color:#5b5d64;font-size:15px}
+.mprev{margin-top:auto;padding-top:16px;border-top:1px solid #e3e2dd;display:flex;gap:14px;align-items:center;font-size:15px}
+.mprev p{margin:0}.mprev small{color:#5b5d64}
+.go2{position:absolute;top:22px;right:24px;font-size:22px}
+.ringw{position:relative;display:grid;place-items:center;flex:none}
+.ringw svg{display:block}
+.ringw>b{position:absolute;font:800 26px/1 "Nanum Myeongjo",serif}
+.ringw.big>b{font-size:48px;top:50%;transform:translateY(-62%)}
+.ringw.big small{position:absolute;top:62%;font-size:13px;opacity:.8}
+.tbar{background:var(--cv);color:#f5f1e8;padding-top:env(safe-area-inset-top,0px);padding-bottom:clamp(24px,4vw,44px)}
+.tnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:center;margin:20px 0}
+.tnav h1{font-size:clamp(28px,4vw,40px);margin:0}.tnav p{margin:4px 0 0;opacity:.85}
+.tnav button{width:48px;padding:0;border-color:rgba(255,255,255,.4)}
+.tnav button:disabled{opacity:.3}
+.ttop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;max-width:860px;margin:0 auto}
+.ttop .ringw{color:#f5f1e8}
+.tline{font:800 clamp(19px,2.2vw,24px)/1.6 "Nanum Myeongjo",serif;margin:0 0 10px}
+.tword{margin:0;opacity:.9}.tword b{color:var(--ca)}
+.tmain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:clamp(24px,4vw,48px);align-items:start}
+.tareas{display:grid;gap:12px}
+.tarea{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tarea .th{display:flex;align-items:center;gap:10px}.tarea .th b{font:800 19px/1.2 "Nanum Myeongjo",serif}
+.tarea .tv{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.meter2{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;margin:10px 0}
+.meter2 i{display:block;height:100%;border-radius:99px}
+.meter2 i{background:var(--cv)}
+:root[data-theme=dark] .meter2 i{background:var(--ca)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meter2 i{background:var(--ca)}}
+.lk b{text-wrap:balance}
+.tarea p{margin:0;font-size:15px}
+.lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.lk small{display:block;font-size:13px;color:var(--mute)}.lk b{font-weight:600}
+.solidlink{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+@media(max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}.mcard{min-height:200px}.ttop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.tmain{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before{display:none}.read{grid-template-columns:minmax(0,1fr)}.idx{position:static;flex-direction:row;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding-bottom:8px}.idx a{flex:none}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.radar{max-width:420px}.two{grid-template-columns:minmax(0,1fr)}.years{grid-template-columns:minmax(0,1fr)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}.st{flex:0 0 86%;scroll-snap-align:center}.nav2{display:flex}.life div{height:34px}.ages span:nth-child(even){visibility:hidden}.bar .sample{display:none}}
@@ -167,9 +211,33 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
 </style>
 </head>
 <body>
+<div id="vHome" class="home">
+ <div class="pad"><div class="wrap">
+  <div class="bar"><div class="brand"><i aria-hidden="true"><b style="background:#4fb88d"></b><b style="background:#ef6a5b"></b><b style="background:#e3b43a"></b><b style="background:#dfe5ec"></b><b style="background:#7a9be0"></b></i>운명 지도</div><button type="button" class="editMe">내 정보</button></div>
+  <h1 id="hGreet" class="hg">운명 지도</h1>
+  <p class="hsub" id="hSample">예시 정보로 보여 드립니다. <button type="button" class="linkb editMe">내 정보 입력하기</button></p>
+  <nav class="menu" aria-label="메뉴">
+   <a class="mcard" href="#today"><span class="mt">오늘의 운세</span><span class="md">오늘 하루의 흐름을 간단하게</span><div class="mprev" id="hToday"></div><span class="go2" aria-hidden="true">→</span></a>
+   <a class="mcard" href="#reading"><span class="mt">운명 지도</span><span class="md">선천에서 미래까지 전체 풀이와 궁합</span><div class="mprev" id="hMap"></div><span class="go2" aria-hidden="true">→</span></a>
+  </nav>
+ </div></div>
+</div>
+<div id="vToday" hidden>
+ <header class="tbar"><div class="pad"><div class="wrap">
+  <div class="bar"><a class="brand" href="#"><span aria-hidden="true">←</span> 처음으로</a><button type="button" class="editMe">내 정보</button></div>
+  <div class="tnav"><button type="button" id="tPrev" aria-label="전날">←</button><div><h1>오늘의 운세</h1><p id="tDate"></p></div><button type="button" id="tNext" aria-label="다음 날">→</button></div>
+  <div class="ttop" id="tTop"></div>
+ </div></div></header>
+ <main class="pad"><div class="wrap tmain">
+  <div class="tareas" id="tAreas"></div>
+  <div><div id="tLucky"></div><p class="note" id="tWho" style="margin-top:12px"></p><a class="solidlink" href="#reading">전체 풀이 보기 →</a></div>
+ </div>
+ <p class="caveat wrap">여러 전통 해석 규칙을 엮어 날마다 계산한 풀이입니다. 재미로 보고, 중요한 결정은 스스로 내려 주세요.</p></main>
+</div>
+<div id="vReading" hidden>
 <header class="cover" id="cover">
  <div class="pad"><div class="wrap">
-  <div class="bar"><div class="brand"><i aria-hidden="true"><b style="background:#4fb88d"></b><b style="background:#ef6a5b"></b><b style="background:#e3b43a"></b><b style="background:#dfe5ec"></b><b style="background:#7a9be0"></b></i>운명 지도</div>
+  <div class="bar"><a class="brand" href="#"><span aria-hidden="true">←</span> 처음으로</a>
    <div class="acts"><span class="sample" id="sampleTag">예시 풀이입니다</span><button type="button" id="openMatch">궁합 보기</button><button class="solid" type="button" id="openForm">내 정보로 풀기</button></div></div>
   <div class="hero">
    <div>
@@ -207,6 +275,7 @@ details summary{cursor:pointer;font-weight:500;padding:14px 0 4px}
  </div>
 </div></div>
 </main>
+</div>
 
 <dialog id="dlg" aria-labelledby="dlgT">
  <div class="dh"><b id="dlgT">내 정보로 풀기</b><button type="button" id="closeForm" aria-label="닫기">닫기</button></div>
@@ -1882,7 +1951,7 @@ const dlg=$('dlg');
 const openF=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('openForm').addEventListener('click',openF);
 $('closeForm').addEventListener('click',()=>dlg.close());
-$('f').addEventListener('submit',e=>{e.preventDefault();if(compute()===false){$('by').focus();return}$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();if($('wantMatch').checked){if(matchOn){setMatch(true);$('match').scrollIntoView({behavior:'smooth'})}else openP()}else{setMatch(false);window.scrollTo({top:0,behavior:'smooth'})}});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(compute()===false){$('by').focus();return}saved=true;if(location.hash!=='#reading'){$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();route();if($('wantMatch').checked&&!matchOn)openP();return}$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기';dlg.close();if($('wantMatch').checked){if(matchOn){setMatch(true);$('match').scrollIntoView({behavior:'smooth'})}else openP()}else{setMatch(false);window.scrollTo({top:0,behavior:'smooth'})}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sentence').textContent);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사하지 못했습니다'}setTimeout(()=>$('copy').textContent='문장 복사',1600)});
 $('notime').addEventListener('change',()=>{$('bt').disabled=$('notime').checked});$('bt').disabled=$('notime').checked;
 const trk=$('track'),step=d=>{const c=trk.querySelector('.st');if(c)trk.scrollBy({left:d*(c.offsetWidth+12),behavior:'smooth'})};
@@ -1966,9 +2035,61 @@ $('offMatch').addEventListener('click',()=>{setMatch(false);window.scrollTo({top
 $('editP').addEventListener('click',openP);$('closeP').addEventListener('click',()=>dlg2.close());
 $('fp').addEventListener('submit',e=>{e.preventDefault();if(!toSolar('p')){$('pby').focus();return}pSaved=true;setMatch(true);dlg2.close();$('match').scrollIntoView({behavior:'smooth'})});
 
+// ---- 첫 화면과 오늘의 운세
+let tOff=0;
+const HADO=[[3,8],[2,7],[5,10],[4,9],[1,6]],HOURS=['새벽 3~7시','오전 9시~오후 1시','오전 7~9시, 오후 1~3시','오후 3~7시','밤 9시~새벽 1시'];
+const WD='일월화수목금토';
+const AREA=[
+ ['일과 공부',['미뤄 둔 일을 밀어붙이기 좋습니다. 먼저 제안하면 결과가 따라옵니다.','정해진 일을 차분히 마치면 충분한 날입니다.','실수가 나기 쉬우니 중요한 일은 한 번 더 확인하세요.']],
+ ['재물',['들어오는 흐름이 있습니다. 미뤄 둔 정산이나 거래를 챙기세요.','큰 지출 없이 계획대로 쓰면 무난합니다.','충동 구매와 보증을 조심하세요. 지갑을 닫는 날입니다.']],
+ ['관계와 애정',['먼저 연락하면 반가운 답이 옵니다. 고백이나 화해에 좋습니다.','편한 사람과 가볍게 시간을 보내기 좋습니다.','말끝이 날카로워지기 쉬우니 한 박자 쉬고 답하세요.']],
+ ['건강',['몸이 가볍습니다. 운동을 시작하거나 늘리기 좋습니다.','평소 리듬대로 먹고 자면 충분합니다.','무리하면 탈이 나기 쉬우니 일찍 쉬세요.']],
+ ['마음',['마음이 맑아 결정을 내리기 좋습니다.','작은 기쁨을 챙기면 하루가 부드러워집니다.','생각이 많아지는 날입니다. 걷거나 적으면서 정리하세요.']]];
+function dayFortune(A,off){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+off,12),sj=A.sj,ds=sj.ds;
+ const jdn=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+2440588,di=(jdn+49)%60,s=di%10,b=di%12,es=Math.floor(s/2),eb=BEL[b];
+ const ts=tenGod(ds,s),tb=tenGod(ds,BMAIN[b]),fit=[es,eb].filter(e=>e===sj.yong||e===sj.hee).length-[es,eb].filter(e=>e===sj.gi).length;
+ const dbr=brRel(sj.P[2].b,b),bS={hap:1,sam:.6,same:.2,chung:-1,won:-.7,'':0}[dbr];
+ const T=themeVals(A.o,sj,A.as),ml=C.bodyLon('mo',C.jdOf(d.getTime())),mh=T.houseOf(ml),NB=A.as.b,AS={trine:1,sext:.7,conj:.5,opp:-.6,sq:-.8,'':0};
+ const mSu=AS[asp(ml,NB.su.l)],mMo=AS[asp(ml,NB.mo.l)],mVe=AS[asp(ml,NB.ve.l)];
+ const nf=A.nameEls.filter(e=>e===es||(es+1)%5===e).length-A.nameEls.filter(e=>(es+2)%5===e).length;
+ const key=`${A.name}${A.o.y}-${A.o.m}-${A.o.d}-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,rnd=seeded(key+'today'),card=DECK[Math.floor(rnd()*78)],rev=rnd()<.3;
+ const cl2=x=>Math.round(Math.max(18,Math.min(97,x)));
+ const total=cl2(60+fit*9+bS*7+(mSu+mMo)*4+(rev?-5:5)+nf*2);
+ const dom=TGD[ts],love=A.o.sex==='M'?['편재','정재']:['편관','정관'];
+ const sc=[cl2(total+(['work','learn','expr'].includes(dom)?7:0)+([3,6,9,10].includes(mh)?6:0)+(card.d==='work'?4:0)),
+  cl2(total+(dom==='money'?10:0)+([2,8].includes(mh)?6:0)+(ts==='겁재'?-9:0)+(card.d==='money'?4:0)),
+  cl2(total+(love.includes(ts)||love.includes(tb)?8:0)+([5,7,11].includes(mh)?6:0)+mVe*6+(dbr==='won'?-6:0)),
+  cl2(total+(dbr==='chung'?-12:0)+(mh===1?5:mh===6||mh===12?-5:0)+fit*2),
+  cl2(total+mMo*7+(dom==='learn'?6:0)+(mh===12?-5:mh===4?4:0)+(rev?-4:3))];
+ const lE=fit<0?sj.yong:(jdn%2?sj.yong:sj.hee);
+ const tone=total>=75?'흐름이 밝아 먼저 움직일수록 좋습니다.':total>=55?'무리하지 않으면 무난히 흘러갑니다.':'속도를 늦추고 가진 것을 지키세요.';
+ const best=sc.indexOf(Math.max(...sc)),worst=sc.indexOf(Math.min(...sc));
+ const line=`오늘은 ${DOM[dom]} 쪽으로 기운이 모이는 날입니다. ${tone} ${sc[best]>=70?`${J(AREA[best][0],'은/는')} 밝습니다. `:''}${sc[worst]<55?`${J(AREA[worst][0],'은/는')} 조심하세요.`:''}`;
+ return{d,total,sc,line,card,rev,lE,word:rev?card.r:card.u}}
+function band(v){return v>=75?0:v>=55?1:2}
+function ring(v,size,col){const r=size/2-9,c=2*Math.PI*r;return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
+function renderHome(){if(!curA)return;const f=dayFortune(curA,0),ca=getComputedStyle(document.documentElement).getPropertyValue('--ca').trim();
+ $('hGreet').textContent=saved?`${curA.name} 님, 어서 오세요`:'운명 지도';
+ $('hSample').hidden=saved;
+ $('hToday').innerHTML=`<div class="ringw">${ring(f.total,92,ca)}<b>${f.total}</b></div><div><small>${f.d.getMonth()+1}월 ${f.d.getDate()}일 (${WD[f.d.getDay()]})</small><p>${esc(f.line.split('. ')[0])}.</p></div>`;
+ $('hMap').innerHTML=`<p>${esc($('sentence').textContent)}</p>`}
+function renderToday(){if(!curA)return;const f=dayFortune(curA,tOff),ca=getComputedStyle(document.documentElement).getPropertyValue('--ca').trim(),cv=getComputedStyle(document.documentElement).getPropertyValue('--cv').trim();
+ $('tDate').textContent=`${f.d.getFullYear()}년 ${f.d.getMonth()+1}월 ${f.d.getDate()}일 ${WD[f.d.getDay()]}요일${tOff===0?' · 오늘':tOff===1?' · 내일':tOff===-1?' · 어제':''}`;
+ $('tPrev').disabled=tOff<=-7;$('tNext').disabled=tOff>=7;
+ $('tTop').innerHTML=`<div class="ringw big">${ring(f.total,168,ca)}<b>${f.total}</b><small>오늘의 점수</small></div><div><p class="tline">${esc(f.line)}</p><p class="tword">오늘의 한마디 · <b>${esc(f.word)}</b></p></div>`;
+ $('tAreas').innerHTML=AREA.map((a,i)=>{const v=f.sc[i],bd=band(v);return`<div class="tarea"><div class="th"><b>${a[0]}</b><span class="pill ${['t-up','t-mid','t-dn'][bd]}">${['좋음','보통','주의'][bd]}</span><span class="tv">${v}</span></div><div class="meter2"><i style="width:${v}%"></i></div><p>${a[1][bd]}</p></div>`}).join('');
+ const e=f.lE;$('tLucky').innerHTML=`<div class="swc e${e}"><small>오늘 힘이 되는 것</small><div class="lk"><span><small>색</small><b>${ELM[e][1]}</b></span><span><small>숫자</small><b>${HADO[e].join(', ')}</b></span><span><small>방향</small><b>${ELM[e][2]}</b></span><span><small>시간</small><b>${HOURS[e]}</b></span></div></div>`;
+ $('tWho').textContent=`${curA.name} 님${saved?'':' (예시 정보)'} · ${curA.o.y}. ${curA.o.m}. ${curA.o.d}.${curA.o.notime?'':' '+String(curA.o.hh).padStart(2,'0')+':'+String(curA.o.mi).padStart(2,'0')}`}
+const VIEWS={'':'vHome',today:'vToday',reading:'vReading'};
+function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';for(const[k,id]of Object.entries(VIEWS))$(id).hidden=k!==v;
+ if(v==='today')renderToday();if(v==='')renderHome();if(v==='reading'){drawRadar();drawMR()}window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('tPrev').addEventListener('click',()=>{tOff--;renderToday()});$('tNext').addEventListener('click',()=>{tOff++;renderToday()});
+document.querySelectorAll('.editMe').forEach(b=>b.addEventListener('click',()=>openF()));
 renderHJ();compute();
 if(saved){$('sampleTag').hidden=true;$('openForm').textContent='다시 풀기'}
 setMatch(matchOn);
+route();
 }
 </script>
 <script>
