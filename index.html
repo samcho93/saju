@@ -405,17 +405,12 @@ input:focus,select:focus{border-color:var(--brand);outline:0}
 @media(max-width:420px){.ncard{grid-template-columns:minmax(0,1fr) auto}.ncard select{grid-column:1;grid-row:2;justify-self:start}.ncard .sw3{grid-column:2;grid-row:1}}
 .native body,html.native body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.native input,html.native textarea{-webkit-user-select:text;user-select:text}
-.hdtop{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:start;margin-top:6px}
-.hdfig{--hdc:var(--cv);background:var(--soft);border-radius:20px;padding:16px 16px 12px}
-:root[data-theme=dark] .hdfig{--hdc:var(--ca)}
-.hdfig svg{display:block;width:100%;max-width:260px;margin:0 auto;height:auto}
-.hdleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;color:var(--mute);margin-top:8px}.hdleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hdtop{margin-top:6px;max-width:760px}
 .hdtype{margin:0 0 6px}.hdtype small{display:block;color:var(--mute);font-size:14px;font-weight:600}.hdtype b{font-size:clamp(26px,3.4vw,32px);font-weight:800;letter-spacing:-.03em;color:var(--cv)}
 :root[data-theme=dark] .hdtype b{color:var(--ca)}
 .hdkv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}.hdkv div{background:var(--soft);border-radius:14px;padding:12px 14px}.hdkv small{display:block;font-size:13px;color:var(--mute)}.hdkv b{font-weight:700;line-height:1.4;display:block}
 .jtip{margin:14px 0 0;background:var(--soft);border-radius:14px;padding:12px 14px}.jtip small{display:block;color:var(--mute);font-size:13px}.jtip b{display:block;font-size:17px;margin:2px 0}.jtip span{font-size:14px;color:var(--mute)}
 .hdday{margin-top:12px}
-@media(max-width:700px){.hdtop{grid-template-columns:minmax(0,1fr)}.hdfig svg{max-width:220px}}
 </style>
 </head>
 <body>
@@ -2719,23 +2714,11 @@ function humanD(jd){const s0=C.sunLon(jd),tgt=n360(s0-88);let dj=jd-88.5;
  const auth=type==='R'?'mo':def.has('so')?'so':def.has('sa')?'sa':def.has('sp')?'sp':def.has('he')?'he':def.has('g')?'g':'en';
  let comp=0;const seen=new Set();for(const c of def)if(!seen.has(c)){comp++;const q=[c];seen.add(c);while(q.length){const x=q.shift();for(const n of adj[x])if(!seen.has(n)){seen.add(n);q.push(n)}}}
  return{P,D,pg,dg,ch,def,type,auth,prof:[P.su.l,D.su.l],comp,cross:[P.su.g,P.ea.g,D.su.g,D.ea.g],dj}}
-// 몸 그림: 아홉 중심과 서른여섯 통로
-const HDXY={hd:[150,38],aj:[150,108],th:[150,188],g:[150,268],he:[214,296],sp:[48,368],sa:[150,372],so:[252,368],ro:[150,450]};
-function hdShape(c,x,y,on){const f=on?`fill="var(--hdc)" stroke="var(--hdc)"`:`fill="var(--card)" stroke="var(--mute)"`,w=`stroke-width="2" stroke-linejoin="round"`;
- const p=c==='hd'?`${x},${y-26} ${x+30},${y+22} ${x-30},${y+22}`:c==='aj'?`${x-30},${y-22} ${x+30},${y-22} ${x},${y+26}`:c==='g'?`${x},${y-32} ${x+32},${y} ${x},${y+32} ${x-32},${y}`:c==='he'?`${x},${y-16} ${x+20},${y+14} ${x-20},${y+14}`:c==='sp'?`${x-24},${y-32} ${x+28},${y} ${x-24},${y+32}`:c==='so'?`${x+24},${y-32} ${x-28},${y} ${x+24},${y+32}`:null;
- return p?`<polygon points="${p}" ${f} ${w}/>`:`<rect x="${x-28}" y="${y-28}" width="56" height="56" rx="8" ${f} ${w}/>`}
-function hdBody(h){const pairs={};HDCH.forEach(([a,b])=>{const k=[GATE_OF[a],GATE_OF[b]].sort().join();(pairs[k]=pairs[k]||[]).push([a,b])});let lines='';
- for(const list of Object.values(pairs))list.forEach(([a,b],i)=>{const[ax,ay]=HDXY[GATE_OF[a]],[bx,by]=HDXY[GATE_OF[b]],len=Math.hypot(bx-ax,by-ay),off=(i-(list.length-1)/2)*9,nx=-(by-ay)/len*off,ny=(bx-ax)/len*off,mx=(ax+bx)/2+nx,my=(ay+by)/2+ny;
-  for(const[g,x,y]of[[a,ax+nx,ay+ny],[b,bx+nx,by+ny]]){const p=h.pg.has(g),d=h.dg.has(g),seg=`x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}"`;
-   lines+=`<line ${seg} stroke="var(--mute)" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>`;
-   if(d)lines+=`<line ${seg} stroke="var(--brand)" stroke-width="${p?7:5}" stroke-linecap="round"/>`;if(p)lines+=`<line ${seg} stroke="var(--ink)" stroke-width="${d?3:5}" stroke-linecap="round"/>`}});
- return`<svg viewBox="0 0 300 490" role="img" aria-label="아홉 중심 가운데 ${h.def.size}곳이 늘 켜져 있는 몸 그림">${lines}${Object.entries(HDXY).map(([c,[x,y]])=>hdShape(c,x,y,h.def.has(c))).join('')}</svg>`}
 const jo=(w,p)=>J(w,p).slice(w.length);
 function renderHD(A){const h=A.hd,t=HDT[h.type],a=HDA[h.auth],on=[...h.def],off=Object.keys(HDC).filter(c=>!h.def.has(c));
  const cr=h.cross.map(g=>GK[g]);
  $('decide').innerHTML=`<h2>움직이고 결정하는 법</h2>
- <div class="hdtop"><div class="hdfig">${hdBody(h)}<div class="hdleg"><span><i style="background:var(--ink)"></i>드러난 나</span><span><i style="background:var(--brand)"></i>몸에 밴 나</span><span><i style="background:var(--hdc)"></i>늘 켜진 곳</span></div></div>
- <div class="hdtx"><p class="hdtype"><small>에너지 유형</small><b>${t[0]}</b></p><p class="lede">${t[4]}</p>
+ <div class="hdtop"><div class="hdtx"><p class="hdtype"><small>에너지 유형</small><b>${t[0]}</b></p><p class="lede">${t[4]}</p>
  <div class="hdkv"><div><small>움직이는 법</small><b>${t[1]}</b></div><div><small>결정하는 법</small><b>${a[0]}</b></div><div><small>잘 가고 있다는 신호</small><b>${t[2]}</b></div><div><small>어긋났다는 신호</small><b>${t[3]}</b></div></div>
  <p>${a[1]}</p></div></div>
  <div class="two" style="margin-top:20px"><div><h3>나의 역할</h3><p>겉으로는 <b>${HDL[h.prof[0]]}</b> 모습으로, 안쪽에서는 <b>${HDL[h.prof[1]]}</b> 모습으로 살아갑니다. ${HDDEFX[h.comp]||''}</p>
