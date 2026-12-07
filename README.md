@@ -57,7 +57,7 @@ npm run android      # Android Studio 열기
 
 ## 계산 근거
 
-- 절기와 천체 위치는 천문 근사식으로 계산합니다 (행성 오차 약 1° 이내).
+- 절기와 해·달·행성 위치는 Astronomy Engine으로 계산합니다 (오차 약 1′ 이내).
 - 한국 출생은 1954~61년 표준시(UTC+8:30)와 1948~51 · 1955~60 · 1987~88년 서머타임을 보정합니다.
 - 한자 획수는 KS X 1001 한자 4,888자를 Unicode Unihan의 부수 정보로 원획 환산했습니다.
 - 풀이는 여러 전통 해석 규칙을 엮은 것이며, 과학적으로 예측력이 입증된 방법이 아닙니다.
@@ -68,3 +68,4 @@ npm run android      # Android Studio 열기
 - Unicode Unihan Database (Unicode License): 한자 부수·획수 데이터.
 - 글꼴: Pretendard (SIL Open Font License, 앱에 포함), Nanum Myeongjo (SIL Open Font License, Google Fonts).
 - Capacitor (MIT License).
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 (MIT License, Copyright (c) 2019-2023 Don Cross): 해·달·행성 위치 계산. `index.html` 안에 포함되어 있습니다.
