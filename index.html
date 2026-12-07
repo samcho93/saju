@@ -2649,9 +2649,11 @@ function renderToday(){if(!curA)return;const f=dayFortune(curA,tOff),ca=getCompu
  if(curA.hd){const h=curA.hd;$('tLucky').insertAdjacentHTML('beforeend',`<div class="swc hdday" style="--e:var(--cv)"><small>오늘 고민이 생기면</small><p style="margin:4px 0 0"><b>${HDA[h.auth][2]}.</b> ${HDT[h.type][2]}.</p></div>`)}
  $('tWho').textContent=`${curA.name} 님${saved?'':' (예시 정보)'} · ${curA.o.y}. ${curA.o.m}. ${curA.o.d}.${curA.o.notime?'':' '+String(curA.o.hh).padStart(2,'0')+':'+String(curA.o.mi).padStart(2,'0')}`}
 const VIEWS={'':'vHome',today:'vToday',newyear:'vToday',reading:'vReading',jeom:'vJeom'};
-function route(){const h=location.hash.replace('#','');const v=VIEWS[h]?h:'';document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.tab===(v==='newyear'?'today':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const id of new Set(Object.values(VIEWS)))$(id).hidden=id!==VIEWS[v];
+function route(){let h=location.hash.replace('#','');if(h&&!VIEWS[h]&&$(h)&&$('vReading').contains($(h))){const s=h;history.replaceState(null,'','#reading');route();setTimeout(()=>goSec(s),60);return}const v=VIEWS[h]?h:'';document.querySelectorAll('.tabbar a').forEach(a=>{const on=a.dataset.tab===(v==='newyear'?'today':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});for(const id of new Set(Object.values(VIEWS)))$(id).hidden=id!==VIEWS[v];
  if(VIEWS[v]==='vToday'){tOff=0;renderToday()}if(v==='')renderHome();if(v==='reading'){drawRadar();drawMR()}window.scrollTo(0,0);if(v==='newyear'&&!$('tNY').hidden)setTimeout(()=>$('tNY').scrollIntoView({behavior:'smooth'}),60)}
 addEventListener('hashchange',route);
+function goSec(id){const el=$(id);if(!el)return;const ab=document.querySelector('.appbar'),top=el.getBoundingClientRect().top+scrollY-(ab?ab.offsetHeight:0)-12;scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('idx').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goSec(a.getAttribute('href').slice(1))});
 $('tPrev').addEventListener('click',()=>{tOff--;renderToday()});$('tNext').addEventListener('click',()=>{tOff++;renderToday()});
 document.querySelectorAll('.editMe').forEach(b=>b.addEventListener('click',()=>openF()));
 // ---- 네이티브 앱 (Capacitor): 웹과 PWA에서는 아무 일도 하지 않는다
