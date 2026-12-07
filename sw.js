@@ -1,5 +1,5 @@
 // 운명 지도 service worker: the app shell works offline; web fonts are cached after first use.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './fonts/PretendardVariable.woff2'];
